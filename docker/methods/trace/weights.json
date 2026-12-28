@@ -1,0 +1,14 @@
+[
+  {
+    "id": "trace/lpips-alexnet",
+    "sha256": "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02",
+    "bytes": 244408911,
+    "target": "torch/hub/checkpoints/alexnet-owt-7be5be79.pth",
+    "public_url": "https://download.pytorch.org/models/alexnet-owt-7be5be79.pth",
+    "license": "BSD-3-Clause (torchvision model zoo; ImageNet-trained weights, see torchvision terms)",
+    "required": true,
+    "consumer": "TRACE mapping/utils.py constructs CUDA LPIPS at import; the checkpoint is shared with R3CON",
+    "image_lookup": "TORCH_HOME=/data/methods/r3con/torch (standalone); /opt/torch-home (campaign)",
+    "same_bytes_as": "docker/methods/r3con/weights.json LPIPS AlexNet"
+  }
+]

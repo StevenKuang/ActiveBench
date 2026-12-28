@@ -1,0 +1,307 @@
+habitat:
+  scene_path: ${HABITAT_SIM_ROOT}/data/scene_datasets/mp3d_example/17DRP5sb8fy/17DRP5sb8fy.glb
+  scene_dataset_config_file: ${HABITAT_SIM_ROOT}/data/scene_datasets/mp3d_example/mp3d.scene_dataset_config.json
+  width: 640
+  height: 480
+  hfov: 75.1781789379499
+  enable_physics: true
+seed: 0
+trajectory_seed: 0
+start_pose:
+- -1.5914372987697496
+- 1.1051933982666953
+- -0.17351867917526076
+- 0
+- 0
+distractors:
+- name: mp3d_17DRP5sb8fy_object_1
+  object_template: ${HABITAT_SIM_ROOT}/data/versioned_data/replica_cad_dataset/configs/objects/frl_apartment_basket.object_config.json
+  object_diag_m: 0.5376898107556121
+  trajectory:
+    type: waypoint_patrol
+    mode: loop
+    waypoints:
+    - - 2.0675143826175706
+      - 0.37707598378372553
+      - -4.125
+    - - 2.9144434861949344
+      - 0.8583286001239925
+      - -1.7249999999999996
+    - - 2.174999999999999
+      - 1.8133850823320712
+      - -1.7249999999999996
+    speed: 0.08
+    phase: 0
+    face_motion: false
+- name: object_2
+  object_template: ${HABITAT_SIM_ROOT}/data/versioned_data/replica_cad_dataset/configs/objects/frl_apartment_book_06.object_config.json
+  object_diag_m: 0.34025320410728455
+  trajectory:
+    type: waypoint_patrol
+    waypoints:
+    - - 4.067176461904616
+      - 0.6578641565054311
+      - 1.704275033363138
+    - - 3.568975827739866
+      - 0.2513265953882975
+      - 0.5625
+    - - 0.65924208115024
+      - 0.4122171608278443
+      - 0.5279242806826626
+    - - -0.3008725824184513
+      - 1.6448869821358527
+      - -0.22341736291916325
+    - - 2.2587138010332923
+      - 1.4861787959749795
+      - 0.25864744971754206
+    - - 3.8764114048648466
+      - 1.3097879942689916
+      - -0.07240082862623609
+    speed: 0.35
+    mode: loop
+    phase: 0
+    face_motion: true
+motion:
+  pitch_enforcement: saturate_v1
+  speed: 0.5
+  yaw_rate_deg: 60
+  pitch_rate_deg: 60
+  body_radius_m: 0.15
+  pitch_min_deg: -90
+  pitch_max_deg: 25
+episode:
+  max_captures: 100000
+  max_sim_time: 300
+  capture_cost: 0
+  capture_interval: null
+  reconstruction_interval: 0.1
+  stream_observations: true
+  provide_depth: true
+  collision: swept3d_v1
+  clock_mode: realtime_wall_v1
+  input_mode: minimal
+  realtime:
+    scheduling: overlap
+    decision_hz: 2
+    control_hz: 100
+    rgb_hz: 10
+    imu_hz: 100
+    max_source_age_s: 300.0
+    action_ttl_s: 300.0
+    max_pending_messages: 256
+    max_pending_bytes: 8388608
+    setup_timeout_s: 120
+    cleanup_grace_s: 60.0
+    cleanup_term_s: 1
+    cleanup_kill_s: 1
+    capture_persistence_policy: causal_required_async_sensor_v1
+    evaluator_writer_max_jobs: 16
+    evaluator_writer_max_bytes: 134217728
+    evaluator_mask_storage_policy: bundle_npz_v1
+    planning_state_policy: freshest_valid_anchor_v1
+    embodiment_policy: native_optional_v1
+    legacy_drain_timeout_s: 120
+    sensor_writer_max_jobs: 32
+    sensor_writer_max_bytes: 134217728
+    sensor_writer_io_workers: 16
+    evaluator_writer_io_workers: 8
+    terminal_owner_policy: inherited_no_new_privs_v2
+    storage_writer_timing_max_events: 200000
+    pose_source_age_policy: no_upper_bound_v1
+    max_rgb_queue: 3602
+    anchor_motion_policy: anchored
+  collision_config:
+    body_radius_m: 0.15
+    contact_margin_m: 0.005
+    proxy_path: ${ACTIVEBENCH_ROOT}/scenes/mp3d_17DRP5sb8fy/collision/mp3d-fine015.npz
+    proxy_sha256: 95bc6adc74b93b9672bf0263ffc78a593d9cd300186c99abfa763213528618cb
+  collision_response: reject_whole_action_v1
+campaign:
+  protocol: activebench-editor-ros-v1
+  scene: mp3d_17DRP5sb8fy
+  difficulty: d2
+  has_ceiling: true
+imu:
+  frequency: 100
+  accelerometer_noise_density: 0.002
+  gyroscope_noise_density: 0.0002
+  accelerometer_random_walk: 0.0004
+  gyroscope_random_walk: 1.0e-05
+  synthesis: causal_delayed_centered_v2
+humans:
+- appearance: female_3
+  asset: ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/female_3/female_3.urdf
+  motion: ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/female_3/female_3_motion_data_smplx.pkl
+  root_height: 0.9
+  gait_phase: 0
+  grounding:
+    schema: native_gait_skin_floor_v1
+    offsets_y_m:
+    - -0.03772086396069427
+    - -0.036005793082029475
+    - -0.03403111113050837
+    - -0.031886171179933295
+    - -0.029601545773640554
+    - -0.02702346803381539
+    - -0.024186187498126285
+    - -0.021309987346358087
+    - -0.018621388385502428
+    - -0.016538271491823017
+    - -0.015461351889211222
+    - -0.015191345384210847
+    - -0.015156250524596807
+    - -0.015583379783162911
+    - -0.016042671100662573
+    - -0.012961013136636279
+    - -0.009394156626866799
+    - -0.0047467847379963355
+    - -0.00019617999886519216
+    - 0.004161633873793086
+    - 0.007250237056759592
+    - 0.00942777915360571
+    - 0.010708447168390912
+    - 0.010548690073058153
+    - 0.009013237320493925
+    - 0.006275776893374772
+    - 0.002245039958689473
+    - -0.0034347537490268015
+    - -0.007773620741839807
+    - -0.012608726055709639
+    - -0.01265535208501556
+    - -0.012928015036645752
+    - -0.013259817818042021
+    - -0.013612795441294526
+    - -0.01398624142830599
+    - -0.014350427766274496
+    - -0.014777875880306364
+    - -0.015281994353253017
+    - -0.015650538669241917
+    - -0.016021745341971885
+    - -0.0165372390747389
+    - -0.017196864838678026
+    - -0.017883047670295325
+    - -0.018363311622624605
+    - -0.01879757296940662
+    - -0.019531485843391302
+    - -0.02022042896818708
+    - -0.020847969558042013
+    - -0.021747898446065686
+    - -0.02264609125264661
+    - -0.023346853943674913
+    - -0.024170341812773406
+    - -0.024980797772318545
+    - -0.025665669811416308
+    - -0.026430851732166406
+    - -0.02725233764278327
+    - -0.028033290613966172
+    - -0.028897455028740533
+    - -0.02979444382504237
+    - -0.03054129395282949
+    - -0.03137493041651787
+    - -0.03195493656576776
+    - -0.03185191424329544
+    - -0.0318651137038129
+    - -0.03183278990426633
+    - -0.0315505269644063
+    - -0.0313256821313919
+    - -0.03117854084935821
+    - -0.030495917775346992
+    - -0.02917814081430807
+    - -0.027708189394410946
+    - -0.02560561685946238
+    - -0.02431642441291352
+    - -0.023412399460755122
+    - -0.021478568889666896
+    - -0.01855798836275707
+    - -0.014973650670340219
+    - -0.01105722313878125
+    - -0.006774461216290188
+    - -0.0022909670957072304
+    - 0.002704264750407322
+    - 0.00832640148414345
+    - 0.014153627611415856
+    - 0.019375893801041807
+    - 0.023158739437017968
+    - 0.02560503417825403
+    - 0.027512254128341105
+    - 0.030680647940176237
+    - 0.031450878448599395
+    - 0.03085185587953246
+    - 0.02917665616901103
+    - 0.02705761191315294
+    - 0.024198347432250383
+    - 0.020818769075836605
+    - 0.017284178973502165
+    - 0.013541127718917427
+    - 0.009711693277786067
+    - 0.005923934963612104
+    - 0.0017144471281554182
+    - -0.003299173352060532
+    - -0.008388346525015659
+    - -0.012463027410597115
+    - -0.01565820009011791
+    - -0.018436546535648437
+    - -0.020121673699094785
+    - -0.02024592282655277
+    - -0.020480306352814583
+    - -0.020720013685998677
+    - -0.02088530047608822
+    - -0.021196391683148064
+    - -0.021377316337853964
+    - -0.021369197067808588
+    - -0.021528444999185548
+    - -0.021912954736779885
+    - -0.022299348627229362
+    - -0.02264766593321786
+    - -0.022698990718423222
+    - -0.02274598736918334
+    - -0.02277010915359676
+    - -0.02279178702475444
+    - -0.022799615313984417
+    - -0.022852017299446182
+    - -0.022852068059953694
+    - -0.02269819768076365
+    - -0.022158796475953278
+    - -0.019057907666447015
+    - -0.016792017242575594
+    - -0.015523890931283878
+    - -0.015267312863348384
+    - -0.015911119983858715
+    asset_hashes:
+      ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/female_3/female_3.urdf: cc68554b8b64773c9ebe7da14f09d42215e09692ad2d76c3f9020c31b57e6682
+      ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/female_3/female_3.ao_config.json: c6f05389a1273193fd236025cb273796fb3280aebc063f2800f2b7b3caedb2c1
+      ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/female_3/female_3.glb: caead476e6be05411be3cb9495a915d09e0721bd475cbee629125b2ed1f4133d
+      ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/female_3/female_3_motion_data_smplx.pkl: 601b8b210e00c73bf26e6ec9d5e2573d2e8b1f815a2e2e172fc1ae53262c69d8
+    reference_root_height_m: 0.9
+  body_radius: 0.5280744942439696
+  body_height: 1.65653181854617
+  name: mp3d_17DRP5sb8fy_human_1
+  trajectory:
+    type: recorded_crowd
+    path: ${ACTIVEBENCH_ROOT}/scenes/mp3d_17DRP5sb8fy/episodes/trajectories/d2/humans.npz
+    sha256: 1a7e0d2fcc51d3b20575ab95c8d33485c72d66e7687f194f76b15a5a2834ca91
+    index: 0
+- name: human_2
+  asset: ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/female_0/female_0.urdf
+  motion: ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/female_0/female_0_motion_data_smplx.pkl
+  appearance: female_0
+  gait_phase: 0
+  trajectory:
+    type: recorded_crowd
+    path: ${ACTIVEBENCH_ROOT}/scenes/mp3d_17DRP5sb8fy/episodes/trajectories/d2/humans.npz
+    sha256: 1a7e0d2fcc51d3b20575ab95c8d33485c72d66e7687f194f76b15a5a2834ca91
+    index: 1
+  body_radius: 0.5019077324799819
+  body_height: 1.608043785095215
+  root_height: 0.9
+editor:
+  schema: activebench_campaign_editor_v1
+  project_sha256: 76058b02219dda246764863c807795c8dfb2a025b64e1fd3aac43e75b802fb8a
+  startup_clearance_window_s: 30
+  collision_validation:
+    status: pending
+    clearance_verified: false
+    requires_prepare_collision: false
+    reasons:
+    - start_and_actor_sweeps_not_validated
+  difficulty_ordering: unmeasured; evaluate occlusion after edits

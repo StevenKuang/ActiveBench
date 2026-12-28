@@ -1,0 +1,50 @@
+{
+  "scene_id": "mp3d_17DRP5sb8fy",
+  "python": "~/.venvs/habitat-ros312/bin/python",
+  "source_scene": "${HABITAT_SIM_ROOT}/data/scene_datasets/mp3d_example/17DRP5sb8fy/17DRP5sb8fy.glb",
+  "script_sha256": "3e98c595a4e2ae9cba7fb18c82f836ba86233d6acbd9b30813caf6840c3c3160",
+  "source_project_sha256": "cd6798ebfb17df59ba543ef5ee64c7728a110d413108a7e56984814d545881e1",
+  "measurement_recipe": "original_downward_renderer_floor_v1_parameterized_grid",
+  "source_measurement_script": "measure_geometry.py",
+  "source_measurement_script_sha256": "61a0f2a87b0b76f5a5cb33319c6f3f2ee6769921209f3ec8d201553dbececc22",
+  "grid_spacing_m": 0.075,
+  "navmesh_sha256": "4bfb6dbbecc7a7605f6d6457f5ff1bbb8f2e5b6c6399301658d65d884413afeb",
+  "total_navigable_area_m2": 52.03893280029297,
+  "main_island_area_m2": 50.89643096923828,
+  "island": 1,
+  "navmesh_floor_m": 0.07244700193405151,
+  "measured_visual_floor_offset_m": -0.07594869136810312,
+  "cell_m": 0.075,
+  "origin_xz_m": [
+    -11.625,
+    -5.3999999999999995
+  ],
+  "shape": [
+    220,
+    112
+  ],
+  "views": 40,
+  "nav_cells": 9064,
+  "supported_floor_cells": 8767,
+  "regions": [
+    {
+      "id": 3,
+      "safe_core_area_m2": 2.2387499999999996,
+      "center_xz_m": [
+        -4.548806532663317,
+        -2.152575376884422
+      ]
+    },
+    {
+      "id": 4,
+      "safe_core_area_m2": 1.625625,
+      "center_xz_m": [
+        0.3952422145328711,
+        0.5050173010380625
+      ]
+    }
+  ],
+  "support_scope": "Original renderer depth, overlapping downward views; robust scalar support raster. Not a watertight mesh certificate.",
+  "gs_geometry": false,
+  "elapsed_s": 2.505074393004179
+}

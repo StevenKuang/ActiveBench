@@ -1,0 +1,147 @@
+schema_version: 1
+# The ActiveBench default campaign (configs/campaign/default.yaml) uses four packaged scenes:
+# apartment_1 (habitat_test, sealed v5), mp3d_17DRP5sb8fy (mp3d example), interior_0007_840137 and
+# interior_0044_839926 (interiorgs, habitat-gs data root). Their manifests, proxies and episodes are
+# under scenes/<scene_id>/; verify or install them with `python scripts/install_scenes.py`
+# (docs/DEPLOYMENT.md). Paths here stay relative to the Habitat data root passed by each tool.
+
+suites:
+  core_v2:
+    - dataset: habitat_test
+      split: benchmark
+    - dataset: mp3d
+      split: example
+
+datasets:
+  habitat_test:
+    capability: habitat
+    root: scene_datasets/habitat-test-scenes
+    install:
+      habitat_uid: habitat_test_scenes
+      note: >-
+        Public Habitat-Sim test assets; suitable for smoke tests, not paper-scale reporting.
+        ActiveBench replaces apartment_1.glb in place by the derived, void-sealed v5 stage
+        (python scripts/install_scenes.py install; original kept under ACTIVEBENCH_DATA).
+    scenes:
+      - name: apartment_1
+        scene_path: apartment_1.glb
+        # Derived asset: original sha256 c0b1314d... -> sealed v5 (scenes/apartment_1/scene.yaml).
+        derived:
+          asset: apartment_1_sealed_v5
+          sha256: c5a7fa4302dd116e8319b4cb0dcb318b4fb36103f3d038027fe6ca07ad5b92fb
+          from_sha256: c0b1314d1b948170e4110d1cf1a001c54ef02788092d49586ad73591b871785e
+          builder: scenes/apartment_1/seal/build_sealed_v5.py
+          collision_proxy: scenes/apartment_1/collision/apartment_1-v5-open-v2.npz
+      - name: skokloster_castle
+        scene_path: skokloster-castle.glb
+      - name: van_gogh_room
+        scene_path: van-gogh-room.glb
+    splits:
+      smoke: [van_gogh_room]
+      benchmark: [van_gogh_room, apartment_1, skokloster_castle]
+
+  interiorgs:
+    capability: habitat
+    # Relative to the habitat-gs data root (HABITAT_GS_ROOT/data); Gaussian stages need habitat-gs.
+    root: scene_datasets/gs_scenes
+    scene_dataset_config_file: train_activebench_noncollide.scene_dataset_config.json
+    discovery: {scene_glob: "train/*/*.gs.ply", name_from: parent}
+    install:
+      note: >-
+        Public HF dataset RukawaY/gs_scenes (InteriorGS scenes; check the InteriorGS terms).
+        python scripts/install_scenes.py install --fetch downloads the two default scenes and
+        installs the packaged non-collidable dataset config.
+    splits:
+      default: [interior_0007_840137, interior_0044_839926]
+
+  replica_cad:
+    capability: habitat
+    root: replica_cad
+    scene_dataset_config_file: replicaCAD.scene_dataset_config.json
+    scene_paths_are_handles: true
+    install:
+      habitat_uid: replica_cad_dataset
+      note: Public Habitat dataset; six furnished variants share one apartment geometry.
+    scenes:
+      - {name: apt_0, scene_path: apt_0}
+      - {name: apt_1, scene_path: apt_1}
+      - {name: apt_2, scene_path: apt_2}
+      - {name: apt_3, scene_path: apt_3}
+      - {name: apt_4, scene_path: apt_4}
+      - {name: apt_5, scene_path: apt_5}
+    splits:
+      smoke: [apt_0]
+      apartments: [apt_0, apt_1, apt_2, apt_3, apt_4, apt_5]
+
+  replica:
+    capability: habitat
+    root: scene_datasets/replica
+    discovery:
+      scene_glob: "*/habitat/replicaSDK_stage.stage_config.json"
+      name_from: grandparent
+    install:
+      note: Public but about 34 GB compressed; use the official Replica release and Habitat configs.
+    splits:
+      r3con: [hotel_0, office_0, office_1, office_2, office_3, office_4, room_0, room_1, room_2]
+
+  mp3d:
+    capability: habitat
+    root: scene_datasets
+    discovery:
+      scene_glob: "mp3d/*/*.glb"
+      name_from: parent
+    install:
+      note: Full MP3D requires acceptance of Matterport3D terms and its official downloader.
+    scenes:
+      - name: mp3d_17DRP5sb8fy
+        scene_path: mp3d_example/17DRP5sb8fy/17DRP5sb8fy.glb
+        scene_dataset_config_file: mp3d_example/mp3d.scene_dataset_config.json
+        # Default-campaign collision proxy: scenes/mp3d_17DRP5sb8fy/collision/mp3d-fine015.npz.
+    splits:
+      example: [mp3d_17DRP5sb8fy]
+
+  hm3d:
+    capability: habitat
+    root: scene_datasets/hm3d
+    discovery:
+      scene_glob: "**/*.basis.glb"
+      name_from: parent
+    install:
+      habitat_uid: hm3d_example
+      note: Example is public; full splits require Matterport API credentials and HM3D terms.
+    splits:
+      smoke: [00770-NBg5UqG3di3]
+      example: [00337-CFVBbU9Rsyb, 00770-NBg5UqG3di3, 00861-GLAQ4DNUx5U]
+      gavis:
+        - 00208-SQqGpSHzfSr
+        - 00299-bdp1XNEdvmW
+        - 00321-JWWJBQWHv64
+        - 00323-yHLr6bvWsVm
+        - 00415-rBmEe6ab5VP
+        - 00441-4MRLu1yET6a
+        - 00446-tL6i2PtktSh
+        - 00670-mDdyQ6azhVD
+
+  gibson:
+    capability: habitat
+    root: scene_datasets/gibson
+    discovery:
+      scene_glob: "**/*.glb"
+    install:
+      note: Requires acceptance of the Gibson dataset terms; no anonymous Habitat download UID.
+    splits:
+      gavis: [annawan, bremerton, creede, eagerville, eastville, helix, hometown, quantico]
+
+  macarons_plus_plus:
+    capability: mesh_only
+    root: ~/Projects/MAGICIAN/data/Macarons++
+    asset_glob: "*/*.obj"
+    install:
+      note: Fifteen meshes are installed, but they need Habitat stage conversion and navmeshes before activebench use.
+
+  gavis_barboursville:
+    capability: posed_capture
+    root: ~/Projects/gavis/data/Barboursville/partial
+    asset_glob: "transforms.json"
+    install:
+      note: Posed RGB-D training data only; it is not an interactive simulator scene.

@@ -1,0 +1,2281 @@
+{
+  "schema": "activebench_collision_proxy_preparation_receipt_v1",
+  "path": "${ACTIVEBENCH_ROOT}/scenes/mp3d_17DRP5sb8fy/collision/mp3d_17DRP5sb8fy-rebuilt-v1.npz",
+  "sha256": "8a9f509376f0067c253f553a0db9de75f61706cc9c704d1c9430c4ba2c22ba40",
+  "source": {
+    "config_path": "${ACTIVEBENCH_DATA}/campaign_v8_swept3d_20261016/overnight01/configs/mp3d_17DRP5sb8fy__d0__s0.yaml",
+    "config_sha256": "dc4ad86167e0563b0f3f5a77af2f3f01e027d4729d9f3f6f77719c4fcd55a432",
+    "scene_path": "${HABITAT_SIM_ROOT}/data/versioned_data/mp3d_example_scene_1.1/17DRP5sb8fy/17DRP5sb8fy.glb",
+    "scene_sha256": "334456925e056c83a9a7a5c768b3d37cdd23425d8ca20743bfce015be3f56b04",
+    "clean_static_gt": true,
+    "dynamic_actors_removed": true,
+    "runtime": {
+      "python_executable": "~/.venvs/habitat-ros312/bin/python",
+      "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "packages": {
+        "numpy": "1.26.4",
+        "numba": "0.68.0",
+        "scipy": "1.11.4",
+        "habitat-sim": "0.3.3"
+      },
+      "modules": {
+        "habitat_sim": {
+          "path": "~/.venvs/habitat-ros312/lib/python3.12/site-packages/habitat_sim/__init__.py",
+          "sha256": "f014ad277154612c4cb47b1fa814a6fcd23e1012f143e8c2e9aafe3f4042441c"
+        },
+        "habitat_sim._ext.habitat_sim_bindings": {
+          "path": "~/.venvs/habitat-ros312/lib/python3.12/site-packages/habitat_sim/_ext/habitat_sim_bindings.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "c88612c6c46b08d4089c37a7de1468eb476f62a93b02fdc85ed2dbef6c28e379"
+        },
+        "magnum": {
+          "path": "~/.venvs/habitat-ros312/lib/python3.12/site-packages/magnum/__init__.py",
+          "sha256": "40742a78e5d00e78f796258c17cfdc3b986ecd2044e8d8d0a9a40537929e9094"
+        },
+        "activebench.collision_proxy": {
+          "path": "collision_proxy.py",
+          "sha256": "108f7e7ee7586616f91f16117809addd27a8215cd50704a7e41d150f93cf6043"
+        },
+        "activebench.collision": {
+          "path": "collision.py",
+          "sha256": "c46bdd45c661da58c6da772e904b260725de7e1c248f42e4e08aaf796505c5c4"
+        },
+        "activebench.sim": {
+          "path": "sim.py",
+          "sha256": "992357e8d2423b224368cbf1cc2df388abb88990e815afe014484867c176b141"
+        },
+        "activebench.common.habitat_env": {
+          "path": "habitat_env.py",
+          "sha256": "e378da810e2acdb654849c3fc46cb7cf71ee8423eac341ded0e617b7b476b33d"
+        },
+        "activebench.common.camera": {
+          "path": "camera.py",
+          "sha256": "8837d390071a400bd7a4e703cbfd371c16c359b9ed55462ed202f02d00b9ca08"
+        },
+        "activebench.convention": {
+          "path": "convention.py",
+          "sha256": "6fe194eec27ae87250d0c5bec6c0c1bb90a0f351ab1cff11df377ac0f8ef2bf7"
+        },
+        "activebench.configuration": {
+          "path": "configuration.py",
+          "sha256": "abf3001f03928e672dd91aacd09d3c45f55c1b7e2e1ad5b9e67c9ea6c10eb1f6"
+        },
+        "activebench.gs_collision_proxy": {
+          "path": "gs_collision_proxy.py",
+          "sha256": "ccda4cbb4eb201a9436da2da5cc6b421998554d9838216c9e56eba85815a55fa"
+        },
+        "numba._dispatcher": {
+          "path": "~/.venvs/habitat-ros312/lib/python3.12/site-packages/numba/_dispatcher.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "438fa071b4a496b4b60144bc039c14b4595b933476fa5124b360fd8fd13fcbc6"
+        }
+      },
+      "script_sha256": "5e7817f2503044230cb3f71011cd6eefa1009dea67567ba496bef1359bc2a8aa"
+    },
+    "collision_geometry_truth": "mesh_depth_voxel_approximation",
+    "scene_files": {
+      "${HABITAT_SIM_ROOT}/data/versioned_data/mp3d_example_scene_1.1/17DRP5sb8fy/17DRP5sb8fy.glb": "334456925e056c83a9a7a5c768b3d37cdd23425d8ca20743bfce015be3f56b04",
+      "${HABITAT_SIM_ROOT}/data/versioned_data/mp3d_example_scene_1.1/17DRP5sb8fy/17DRP5sb8fy.navmesh": "0f36abb98ee3545d7e1f5103882269206feaaea05dcb54014333290b1d2b00c8",
+      "${HABITAT_SIM_ROOT}/data/versioned_data/mp3d_example_scene_1.1/mp3d.scene_dataset_config.json": "b56050135d429839ca7066f335de51897d27e9741810bff8e13972fe539b0f5f"
+    },
+    "scene_dataset_config": {
+      "path": "${HABITAT_SIM_ROOT}/data/versioned_data/mp3d_example_scene_1.1/mp3d.scene_dataset_config.json",
+      "sha256": "b56050135d429839ca7066f335de51897d27e9741810bff8e13972fe539b0f5f"
+    },
+    "navmesh": {
+      "path": "${HABITAT_SIM_ROOT}/data/versioned_data/mp3d_example_scene_1.1/17DRP5sb8fy/17DRP5sb8fy.navmesh",
+      "sha256": "0f36abb98ee3545d7e1f5103882269206feaaea05dcb54014333290b1d2b00c8"
+    }
+  },
+  "proxyrecipe": {
+    "schema": "activebench_clean_gt_depth_rayfusion_v1",
+    "world_axes": "Habitat Y-up, xyz array axes",
+    "depth": "planar camera Z converted to metric world ray distance",
+    "max_depth_metric": "euclidean_ray_range",
+    "max_depth_m": 8.0,
+    "surface_band_halfwidth_m": 0.05,
+    "voxel_size_m": 0.05,
+    "ray_stride": 1,
+    "render_wh": [
+      320,
+      240
+    ],
+    "hfov_deg": 90.0,
+    "K": [
+      [
+        160.00000000000003,
+        0.0,
+        159.5
+      ],
+      [
+        0.0,
+        160.00000000000003,
+        119.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "source_aabb_yup": [
+      [
+        -11.593441009521484,
+        -0.12755346298217773,
+        -5.392021179199219
+      ],
+      [
+        4.757026672363281,
+        2.678783416748047,
+        2.8866195678710938
+      ]
+    ],
+    "grid_origin_yup": [
+      -11.850000000000001,
+      -0.4,
+      -5.65
+    ],
+    "grid_shape": [
+      338,
+      67,
+      176
+    ],
+    "body_radius_m": 0.15,
+    "contact_margin_m": 0.005,
+    "unknown_blocked": true,
+    "origin_spacing_m": 1.5,
+    "max_cells": 256000000,
+    "max_origins": 2048,
+    "seed": 0,
+    "relative_heights_m": [
+      0.5,
+      1.3995529980659485,
+      1.5,
+      2.5
+    ],
+    "lattice_phase_xz_m": [
+      0.9554425309821815,
+      0.40468007064580547
+    ],
+    "start_floor": [
+      0.08399999886751175,
+      0.07244700193405151,
+      0.5540000200271606
+    ],
+    "snap_tolerance_m": 0.2,
+    "yaws_rad": [
+      0.0,
+      1.5707963267948966,
+      3.141592653589793,
+      4.71238898038469
+    ],
+    "pitches_rad": [
+      -1.0471975511965976,
+      0.0,
+      1.0471975511965976
+    ],
+    "actual_start_pose": [
+      0.084,
+      1.472,
+      0.554,
+      0.0,
+      0.0
+    ],
+    "navmesh_use": "scan placement only; no occupancy inferred",
+    "occupied_precedence": true,
+    "invalid_depth": "no update",
+    "behind_surface": "unknown unless independently observed",
+    "outside_proxy": "unknown",
+    "starting_bubble_override": false,
+    "scan_records": [
+      {
+        "origin_yup": [
+          0.084,
+          1.472,
+          0.554
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          5.789697170257568,
+          3.2975716590881348,
+          1.5427764654159546,
+          4.477073669433594,
+          0.7061188220977783,
+          1.4789916276931763
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -10.893440246582031,
+          0.5724470019340515,
+          -2.5420210361480713
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          0.7454792857170105
+        ]
+      },
+      {
+        "origin_yup": [
+          -10.893440246582031,
+          1.472,
+          -2.5420210361480713
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          1.0101503133773804
+        ]
+      },
+      {
+        "origin_yup": [
+          -10.893440246582031,
+          1.5724470019340515,
+          -2.5420210361480713
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          1.029287338256836
+        ]
+      },
+      {
+        "origin_yup": [
+          -10.893440246582031,
+          2.5724470019340515,
+          -2.5420210361480713
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -9.544557571411133,
+          0.5724470019340515,
+          -4.192021369934082
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          0.748753011226654,
+          1.3895925283432007
+        ]
+      },
+      {
+        "origin_yup": [
+          -9.544557571411133,
+          1.472,
+          -4.192021369934082
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          0.748753011226654,
+          1.3224908113479614
+        ]
+      },
+      {
+        "origin_yup": [
+          -9.544557571411133,
+          1.5724470019340515,
+          -4.192021369934082
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          0.748753011226654,
+          1.3212827444076538
+        ]
+      },
+      {
+        "origin_yup": [
+          -9.544557571411133,
+          2.5724470019340515,
+          -4.192021369934082
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -9.544557571411133,
+          0.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.5262073278427124,
+          1.3712278604507446,
+          3.697984218597412,
+          10.378833770751953,
+          1.6385924816131592,
+          0.5812382698059082
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -9.544557571411133,
+          1.472,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.48714256286621094,
+          1.5951571464538574,
+          3.8695013523101807,
+          10.383330345153809,
+          0.7391406297683716,
+          1.4807798862457275
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -9.544557571411133,
+          1.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          2.8860344886779785,
+          1.597055196762085,
+          3.869769334793091,
+          10.38268756866455,
+          0.6387102007865906,
+          1.5812506675720215
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -9.544557571411133,
+          2.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -9.544557571411133,
+          0.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          2.0257158279418945,
+          1.6988036632537842,
+          2.2001395225524902,
+          1.2768468856811523,
+          1.9550870656967163,
+          0.5830906629562378
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -9.544557571411133,
+          1.472,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          1.9849724769592285,
+          1.7518229484558105,
+          2.3696200847625732,
+          1.2883678674697876,
+          1.0556859970092773,
+          1.4825987815856934
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -9.544557571411133,
+          1.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          4.385441780090332,
+          1.7539474964141846,
+          2.3698880672454834,
+          1.2891994714736938,
+          0.9552632570266724,
+          1.5830409526824951
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -9.544557571411133,
+          2.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -9.544557571411133,
+          0.5724470019340515,
+          1.9046800136566162
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          3.5252530574798584,
+          1.6159136295318604,
+          0.702223539352417,
+          1.2773425579071045,
+          1.953561782836914,
+          0.5657064914703369
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -9.544557571411133,
+          1.472,
+          1.9046800136566162
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          3.4828083515167236,
+          1.8766859769821167,
+          0.869763195514679,
+          1.2687840461730957,
+          1.0540345907211304,
+          1.4649027585983276
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -9.544557571411133,
+          1.5724470019340515,
+          1.9046800136566162
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          5.7821149826049805,
+          1.8753224611282349,
+          0.8700112700462341,
+          1.2682085037231445,
+          0.9535963535308838,
+          1.5653027296066284
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -9.544557571411133,
+          2.5724470019340515,
+          1.9046800136566162
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -8.044557571411133,
+          0.5724470019340515,
+          -4.192021369934082
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          0.7614350914955139,
+          2.8409759998321533
+        ]
+      },
+      {
+        "origin_yup": [
+          -8.044557571411133,
+          1.472,
+          -4.192021369934082
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.7614350914955139,
+          2.8178341388702393,
+          3.5521223545074463,
+          1.3351305723190308,
+          0.757057785987854,
+          1.448061466217041
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -8.044557571411133,
+          1.5724470019340515,
+          -4.192021369934082
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.7614350914955139,
+          2.8185441493988037,
+          3.551445960998535,
+          1.3320035934448242,
+          0.6566208004951477,
+          1.548500657081604
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -8.044557571411133,
+          2.5724470019340515,
+          -4.192021369934082
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -8.044557571411133,
+          0.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.5443879961967468,
+          2.8622045516967773,
+          0.4538942575454712,
+          8.879741668701172,
+          1.647668480873108,
+          0.5771056413650513
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -8.044557571411133,
+          1.472,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          2.9034149646759033,
+          3.0932326316833496,
+          0.4556966722011566,
+          8.88303279876709,
+          0.7481520175933838,
+          1.4766614437103271
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -8.044557571411133,
+          1.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          2.9035658836364746,
+          3.0945448875427246,
+          0.455087274312973,
+          8.882562637329102,
+          0.6477104425430298,
+          1.5771182775497437
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -8.044557571411133,
+          2.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -8.008610725402832,
+          0.5724470019340515,
+          0.22494472563266754
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.6042855381965637,
+          3.306344509124756,
+          0.3676002323627472,
+          4.7003374099731445,
+          1.6615219116210938,
+          0.5723627805709839
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -8.008610725402832,
+          1.472,
+          0.22494472563266754
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.5861688852310181,
+          3.2726142406463623,
+          0.7243058085441589,
+          4.697179317474365,
+          0.761967658996582,
+          1.4718940258026123
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -8.008610725402832,
+          1.5724470019340515,
+          0.22494472563266754
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.5853345394134521,
+          3.267961025238037,
+          0.7233190536499023,
+          4.696258544921875,
+          0.661516547203064,
+          1.5723295211791992
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -8.008610725402832,
+          2.5724470019340515,
+          0.22494472563266754
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -7.993439674377441,
+          0.5724470019340515,
+          1.9046800136566162
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          0.702488124370575
+        ]
+      },
+      {
+        "origin_yup": [
+          -7.993439674377441,
+          1.472,
+          1.9046800136566162
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          0.6963679790496826
+        ]
+      },
+      {
+        "origin_yup": [
+          -7.993439674377441,
+          1.5724470019340515,
+          1.9046800136566162
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          0.6955769062042236
+        ]
+      },
+      {
+        "origin_yup": [
+          -7.993439674377441,
+          2.5724470019340515,
+          1.9046800136566162
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -6.544557571411133,
+          0.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          3.7982802391052246,
+          4.353126049041748,
+          0.46200236678123474,
+          7.379864692687988,
+          1.971050500869751,
+          0.5800265669822693
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -6.544557571411133,
+          1.472,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          3.805776357650757,
+          4.591135025024414,
+          0.4649870693683624,
+          7.38311243057251,
+          1.0715922117233276,
+          1.4794871807098389
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -6.544557571411133,
+          1.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          3.8028433322906494,
+          4.592391490936279,
+          0.4653494954109192,
+          7.38311243057251,
+          0.971155047416687,
+          1.5799254179000854
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -6.544557571411133,
+          2.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -6.544557571411133,
+          0.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.9420046210289001,
+          1.580475926399231,
+          0.5421801209449768,
+          2.172701597213745,
+          1.5536341667175293,
+          0.5665680766105652
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -6.544557571411133,
+          1.472,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.9225388765335083,
+          1.5715930461883545,
+          0.5427624583244324,
+          2.194786310195923,
+          0.6541145443916321,
+          1.4661060571670532
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -6.544557571411133,
+          1.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.9196211099624634,
+          1.572476863861084,
+          0.5422081351280212,
+          2.1694986820220947,
+          0.5536743402481079,
+          1.5665597915649414
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -6.544557571411133,
+          2.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -5.044557571411133,
+          0.5724470019340515,
+          -2.595319986343384
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          1.527869701385498,
+          1.0607788562774658,
+          1.9065642356872559,
+          2.3023719787597656,
+          1.9796088933944702,
+          0.5533547401428223
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -5.044557571411133,
+          1.472,
+          -2.595319986343384
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          2.6106162071228027,
+          1.5477149486541748,
+          1.9098849296569824,
+          2.691227912902832,
+          1.0800775289535522,
+          1.4528264999389648
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -5.044557571411133,
+          1.5724470019340515,
+          -2.595319986343384
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          2.6126484870910645,
+          1.5482004880905151,
+          1.9098414182662964,
+          2.6886403560638428,
+          0.9796326160430908,
+          1.5532745122909546
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -5.044557571411133,
+          2.5724470019340515,
+          -2.595319986343384
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -5.044557571411133,
+          0.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          3.0224077701568604,
+          5.8431315422058105,
+          0.406708687543869,
+          5.880405902862549,
+          1.9812219142913818,
+          0.5697078704833984
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -5.044557571411133,
+          1.472,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          4.1122050285339355,
+          6.0889105796813965,
+          0.40993234515190125,
+          5.883292198181152,
+          1.0817489624023438,
+          1.4691743850708008
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -5.044557571411133,
+          1.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          4.114322662353516,
+          6.090236663818359,
+          0.40988028049468994,
+          5.88308572769165,
+          0.9813115000724792,
+          1.5696228742599487
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -5.044557571411133,
+          2.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -5.044557571411133,
+          0.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.9592613577842712,
+          3.0734565258026123,
+          0.5646213293075562,
+          0.672806978225708,
+          1.5552616119384766,
+          0.5473450422286987
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -5.044557571411133,
+          1.472,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.9567068219184875,
+          3.067948579788208,
+          1.0487438440322876,
+          0.6949775815010071,
+          0.6557840704917908,
+          1.4468376636505127
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -5.044557571411133,
+          1.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.9566086530685425,
+          3.06654691696167,
+          1.0509511232376099,
+          0.6698575019836426,
+          0.5553457736968994,
+          1.5472724437713623
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -5.044557571411133,
+          2.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -3.543138265609741,
+          0.5724470019340515,
+          -4.068352699279785
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.7995284199714661,
+          1.5549733638763428,
+          3.4237465858459473,
+          2.5749166011810303,
+          1.9618083238601685,
+          0.5377177000045776
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -3.543138265609741,
+          1.472,
+          -4.068352699279785
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          1.1344425678253174,
+          3.056546449661255,
+          3.4254939556121826,
+          4.389112949371338,
+          1.06231689453125,
+          1.437035083770752
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -3.543138265609741,
+          1.5724470019340515,
+          -4.068352699279785
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          1.1417536735534668,
+          3.059612274169922,
+          3.4248647689819336,
+          4.389457702636719,
+          0.9618846774101257,
+          1.537460446357727
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -3.543138265609741,
+          2.5724470019340515,
+          -4.068352699279785
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -3.544557571411133,
+          0.5724470019340515,
+          -2.595319986343384
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          2.269637107849121,
+          2.558151960372925,
+          1.9508813619613647,
+          0.8122871518135071,
+          1.9730207920074463,
+          0.5537803769111633
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -3.544557571411133,
+          1.472,
+          -2.595319986343384
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          2.605952739715576,
+          3.047607421875,
+          1.952584147453308,
+          1.1955238580703735,
+          1.0735464096069336,
+          1.4532040357589722
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -3.544557571411133,
+          1.5724470019340515,
+          -2.595319986343384
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          2.612485885620117,
+          3.04805064201355,
+          1.9519709348678589,
+          1.1973668336868286,
+          0.9731097221374512,
+          1.5536197423934937
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -3.544557571411133,
+          2.5724470019340515,
+          -2.595319986343384
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -3.544557571411133,
+          0.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          3.766474485397339,
+          7.328608512878418,
+          0.4510122239589691,
+          4.3806328773498535,
+          1.974692702293396,
+          0.5705836415290833
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -3.544557571411133,
+          1.472,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          4.103755950927734,
+          7.586770534515381,
+          0.45274901390075684,
+          4.383493900299072,
+          1.075156331062317,
+          1.4701014757156372
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -3.544557571411133,
+          1.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          4.110592842102051,
+          7.588143348693848,
+          0.45209023356437683,
+          4.383265018463135,
+          0.9747152924537659,
+          1.570548415184021
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -3.544557571411133,
+          2.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -3.544557571411133,
+          0.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.9707392454147339,
+          0.7959251403808594,
+          1.1079519987106323,
+          0.23799633979797363,
+          1.5635230541229248,
+          0.5572900772094727
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -3.544557571411133,
+          1.472,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.9670742154121399,
+          0.7913972735404968,
+          1.139481544494629,
+          0.23612625896930695,
+          0.6640353798866272,
+          1.4568253755569458
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -3.544557571411133,
+          1.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.9669516086578369,
+          0.7891674637794495,
+          1.137827754020691,
+          0.235891193151474,
+          0.5635971426963806,
+          1.5572681427001953
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -3.544557571411133,
+          2.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -2.018869400024414,
+          0.5724470019340515,
+          -4.105595111846924
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.38322028517723083,
+          3.0377304553985596,
+          3.782608985900879,
+          1.0033420324325562,
+          1.9705179929733276,
+          0.5602751970291138
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -2.018869400024414,
+          1.472,
+          -4.105595111846924
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.38926374912261963,
+          4.58073091506958,
+          5.644010066986084,
+          2.864941358566284,
+          1.0710928440093994,
+          1.4596138000488281
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -2.018869400024414,
+          1.5724470019340515,
+          -4.105595111846924
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.3882189095020294,
+          4.5822319984436035,
+          5.51470422744751,
+          2.865333080291748,
+          0.9706493616104126,
+          1.560033917427063
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -2.018869400024414,
+          2.5724470019340515,
+          -4.105595111846924
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -2.0359973907470703,
+          0.5724470019340515,
+          -2.5950682163238525
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          1.8934175968170166,
+          4.06419038772583,
+          2.2712347507476807,
+          0.5987966656684875,
+          1.9743210077285767,
+          0.5679202079772949
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -2.0359973907470703,
+          1.472,
+          -2.5950682163238525
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          1.8997852802276611
+        ]
+      },
+      {
+        "origin_yup": [
+          -2.0359973907470703,
+          1.5724470019340515,
+          -2.5950682163238525
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          1.8992692232131958
+        ]
+      },
+      {
+        "origin_yup": [
+          -2.0359973907470703,
+          2.5724470019340515,
+          -2.5950682163238525
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -2.044557571411133,
+          0.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          3.392935037612915,
+          8.81442928314209,
+          0.7714520692825317,
+          2.880732297897339,
+          1.9719772338867188,
+          0.5697794556617737
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -2.044557571411133,
+          1.472,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          3.399465799331665,
+          9.08457088470459,
+          2.6341018676757812,
+          2.883504867553711,
+          1.0724689960479736,
+          1.4692902565002441
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -2.044557571411133,
+          1.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          3.3991215229034424,
+          9.08604621887207,
+          2.6066410541534424,
+          2.8833563327789307,
+          0.9720271825790405,
+          1.5697256326675415
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -2.044557571411133,
+          2.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -2.044557571411133,
+          0.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.3736993968486786,
+          1.1728581190109253,
+          0.4996674656867981,
+          6.133205890655518,
+          1.5402977466583252,
+          0.5706806778907776
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -2.044557571411133,
+          1.472,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          4.899507999420166,
+          1.168081283569336,
+          1.1342124938964844,
+          6.607089996337891,
+          0.6410799622535706,
+          1.4701786041259766
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -2.044557571411133,
+          1.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          4.898935794830322,
+          1.1668058633804321,
+          1.1185742616653442,
+          6.607089996337891,
+          0.5406669974327087,
+          1.5706219673156738
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -2.044557571411133,
+          2.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -0.5445574522018433,
+          0.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.41307225823402405,
+          10.300457000732422,
+          3.1925909519195557,
+          1.3810137510299683,
+          1.9734617471694946,
+          0.5765563249588013
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -0.5445574522018433,
+          1.472,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          4.136028289794922,
+          10.582428932189941,
+          3.195509672164917,
+          1.3835649490356445,
+          1.073931336402893,
+          1.476050853729248
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -0.5445574522018433,
+          1.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          4.135008811950684
+        ]
+      },
+      {
+        "origin_yup": [
+          -0.5445574522018433,
+          2.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -0.5445574522018433,
+          0.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          1.912541151046753,
+          2.6727495193481445,
+          1.6928555965423584,
+          4.63335657119751,
+          1.6128997802734375,
+          0.5794135928153992
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -0.5445574522018433,
+          1.472,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          5.6347222328186035,
+          2.667989492416382,
+          1.6947537660598755,
+          5.10727071762085,
+          0.713451623916626,
+          1.4788872003555298
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -0.5445574522018433,
+          1.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          5.6328301429748535,
+          2.6666321754455566,
+          1.6934537887573242,
+          5.10727071762085,
+          0.6130135655403137,
+          1.5793304443359375
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          -0.5445574522018433,
+          2.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          -0.5445574522018433,
+          0.5724470019340515,
+          1.9046800136566162
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          3.4119791984558105,
+          0.29252588748931885
+        ]
+      },
+      {
+        "origin_yup": [
+          -0.5445574522018433,
+          1.472,
+          1.9046800136566162
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          7.132635116577148,
+          0.28965577483177185
+        ]
+      },
+      {
+        "origin_yup": [
+          -0.5445574522018433,
+          1.5724470019340515,
+          1.9046800136566162
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          7.130513668060303,
+          0.2884525954723358
+        ]
+      },
+      {
+        "origin_yup": [
+          -0.5445574522018433,
+          2.5724470019340515,
+          1.9046800136566162
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          1.1065597534179688,
+          0.5724470019340515,
+          -4.192021369934082
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          0.8221145272254944
+        ]
+      },
+      {
+        "origin_yup": [
+          1.1065597534179688,
+          1.472,
+          -4.192021369934082
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          0.8344092965126038
+        ]
+      },
+      {
+        "origin_yup": [
+          1.1065597534179688,
+          1.5724470019340515,
+          -4.192021369934082
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          0.8158738017082214
+        ]
+      },
+      {
+        "origin_yup": [
+          1.1065597534179688,
+          2.5724470019340515,
+          -4.192021369934082
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          0.9554425477981567,
+          0.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.8715253472328186,
+          4.172544479370117,
+          1.6894803047180176,
+          3.133441209793091,
+          1.607629656791687,
+          0.5837114453315735
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          0.9554425477981567,
+          1.472,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.8612709045410156,
+          4.167983531951904,
+          1.6919848918914795,
+          3.6072640419006348,
+          0.708088755607605,
+          1.4832017421722412
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          0.9554425477981567,
+          1.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.8600258827209473,
+          4.166534423828125,
+          1.6913198232650757,
+          3.6072640419006348,
+          0.6076428294181824,
+          1.5836386680603027
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          0.9554425477981567,
+          2.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          0.9554425477981567,
+          0.5724470019340515,
+          1.9046800136566162
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          2.3714287281036377,
+          1.7922641038894653
+        ]
+      },
+      {
+        "origin_yup": [
+          0.9554425477981567,
+          1.472,
+          1.9046800136566162
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          2.3610830307006836,
+          1.789568543434143
+        ]
+      },
+      {
+        "origin_yup": [
+          0.9554425477981567,
+          1.5724470019340515,
+          1.9046800136566162
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          2.359821081161499,
+          1.788404941558838
+        ]
+      },
+      {
+        "origin_yup": [
+          0.9554425477981567,
+          2.5724470019340515,
+          1.9046800136566162
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          2.455442428588867,
+          0.5724470019340515,
+          -4.095319747924805
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          1.2138350009918213,
+          1.4684029817581177,
+          3.5135884284973145,
+          1.3059378862380981,
+          1.920773983001709,
+          0.5741177201271057
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          2.455442428588867,
+          1.472,
+          -4.095319747924805
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          1.2771092653274536,
+          1.4594868421554565,
+          3.5174190998077393,
+          2.1896016597747803,
+          1.0212489366531372,
+          1.4736263751983643
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          2.455442428588867,
+          1.5724470019340515,
+          -4.095319747924805
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          1.2741607427597046,
+          1.458687424659729,
+          3.5174925327301025,
+          2.1922051906585693,
+          0.9208073019981384,
+          1.5740702152252197
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          2.455442428588867,
+          2.5724470019340515,
+          -4.095319747924805
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          2.455442428588867,
+          0.5724470019340515,
+          -2.595319986343384
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          2.712723970413208,
+          2.1777780055999756,
+          2.0138256549835205,
+          1.6592215299606323,
+          1.9197629690170288,
+          0.5695898532867432
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          2.455442428588867,
+          1.472,
+          -2.595319986343384
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          2.7767012119293213,
+          1.385221242904663,
+          2.0174825191497803,
+          2.0566065311431885,
+          1.0202925205230713,
+          1.469071626663208
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          2.455442428588867,
+          1.5724470019340515,
+          -2.595319986343384
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          2.773854970932007,
+          1.3800256252288818,
+          2.0175552368164062,
+          2.074021816253662,
+          0.9198580980300903,
+          1.5695199966430664
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          2.455442428588867,
+          2.5724470019340515,
+          -2.595319986343384
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          2.455442428588867,
+          0.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          4.211296558380127,
+          1.3354812860488892,
+          0.5140445232391357,
+          0.8354397416114807,
+          1.6328513622283936,
+          0.5755278468132019
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          2.455442428588867,
+          1.472,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          4.276345252990723,
+          1.328838586807251,
+          0.5175361633300781,
+          2.020836114883423,
+          0.7337070107460022,
+          1.474882960319519
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          2.455442428588867,
+          1.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          4.273622035980225,
+          1.329565167427063,
+          0.5175889134407043,
+          2.010688304901123,
+          0.6333048343658447,
+          1.5753116607666016
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          2.455442428588867,
+          2.5724470019340515,
+          -1.0953199863433838
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          2.455442428588867,
+          0.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.4394666254520416,
+          5.672634601593018,
+          0.30986371636390686,
+          1.6335668563842773,
+          1.4454790353775024,
+          0.5919535756111145
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          2.455442428588867,
+          1.472,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.3855336904525757,
+          5.667843818664551,
+          0.32680755853652954,
+          2.107287883758545,
+          0.5476720333099365,
+          1.4914026260375977
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          2.455442428588867,
+          1.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.3852079212665558,
+          5.66650390625,
+          0.32654672861099243,
+          2.1073145866394043,
+          0.44741958379745483,
+          1.5918426513671875
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          2.455442428588867,
+          2.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          2.556560516357422,
+          0.5724470019340515,
+          1.9046800136566162
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          1.1198586225509644
+        ]
+      },
+      {
+        "origin_yup": [
+          2.556560516357422,
+          1.472,
+          1.9046800136566162
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          1.1140213012695312
+        ]
+      },
+      {
+        "origin_yup": [
+          2.556560516357422,
+          1.5724470019340515,
+          1.9046800136566162
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          1.1139843463897705
+        ]
+      },
+      {
+        "origin_yup": [
+          2.556560516357422,
+          2.5724470019340515,
+          1.9046800136566162
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      },
+      {
+        "origin_yup": [
+          3.955442428588867,
+          0.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": [
+          0.4773734211921692,
+          7.172274589538574,
+          1.6303601264953613
+        ]
+      },
+      {
+        "origin_yup": [
+          3.955442428588867,
+          1.472,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.4720837473869324,
+          7.167984485626221,
+          1.6372333765029907,
+          0.6073657274246216,
+          0.6156567335128784,
+          1.4734452962875366
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          3.955442428588867,
+          1.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": true,
+        "reason": "six_axis_depth_necessary_clearance_pass",
+        "axis_min_depths_m": [
+          0.4708331227302551,
+          7.166453838348389,
+          1.6378086805343628,
+          0.6073657274246216,
+          0.5152110457420349,
+          1.5738635063171387
+        ],
+        "limitation": "depth checks do not prove watertight geometry or global inside/outside classification"
+      },
+      {
+        "origin_yup": [
+          3.955442428588867,
+          2.5724470019340515,
+          0.404680073261261
+        ],
+        "qualified": false,
+        "reason": "six_axis_depth_clearance_not_established",
+        "checked_axis_min_depths_m": []
+      }
+    ],
+    "debug_max_views": null,
+    "origin_qualification": "six-axis depth necessary-clearance heuristic; not guaranteed inside/outside",
+    "geometry_model": "clean_depth_rayfusion_v1",
+    "report_group": "mesh",
+    "occupied_geometry_start_clear": true,
+    "scan_complete": true,
+    "debug_only": false,
+    "rendered_views": 1484,
+    "qualified_for_runtime": true
+  },
+  "coverage": {
+    "total_cells": 3985696,
+    "unknown": 1867141,
+    "free": 1578790,
+    "occupied": 539765
+  },
+  "fusion_counts": {
+    "valid_rays": 70525354,
+    "invalid_rays": 437846,
+    "range_clipped_rays": 59871,
+    "voxel_visits": 3675773339,
+    "new_free": 1756273,
+    "new_occupied": 539765
+  },
+  "qualified_origins": 77,
+  "start_sphere_clear": true,
+  "start_gate": "passed",
+  "elapsed_s": 22.43529058099739,
+  "status": "qualified",
+  "qualified_for_runtime": true,
+  "collider_start_sweep": {
+    "fraction": 1.0,
+    "blocked": false,
+    "kind": null,
+    "obstacle_id": null,
+    "contact_fraction": null,
+    "collision_point": null,
+    "collision_point_scope": "evaluator_only_body_center_at_first_contact",
+    "dynamic_model": null
+  },
+  "geometry_scope": "approximate clean mesh-depth voxel proxy, not exact mesh collision"
+}

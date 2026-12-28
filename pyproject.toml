@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "activebench"
+version = "0.0.0a0"
+description = "ActiveBench: time-constrained active reconstruction with dynamic distractors"
+readme = "README.md"
+requires-python = ">=3.9,<3.13"
+license = {text = "MIT"}
+dependencies = [
+  "numpy>=1.23",
+  "PyYAML>=6.0",
+  "matplotlib>=3.6"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+imu = ["scipy>=1.9"]
+viewer = ["Pillow>=9.0", "imageio-ffmpeg>=0.5"]
+
+[project.scripts]
+activebench = "activebench.__main__:main"
+activebench-view = "activebench.visualization.__main__:main"
+campaign-editor = "campaign_editor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["activebench", "activebench.*", "campaign_editor", "campaign_editor.*"]
+
+[tool.setuptools.package-data]
+"campaign_editor" = [
+  "static/*.html", "static/*.js", "static/*.css",
+  "static/assets/drone/drone.glb", "static/assets/drone/model.json",
+  "static/assets/drone/LICENSE.txt", "static/assets/drone/SOURCE.md"
+]
+"activebench.visualization" = ["rviz/*.rviz"]
+
+[tool.setuptools.data-files]
+"share/activebench" = ["THIRD_PARTY.md"]
+"share/activebench/webdemo" = [
+  "webdemo/playback.js", "webdemo/flight.html.in", "webdemo/flight.js", "webdemo/flight.css"
+]
+"share/activebench/webdemo/apartment" = [
+  "webdemo/apartment/manifest.json", "webdemo/apartment/points.bin",
+  "webdemo/apartment/rgb.mp4", "webdemo/apartment/*.webp"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

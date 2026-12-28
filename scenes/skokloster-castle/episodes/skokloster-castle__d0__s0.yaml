@@ -1,0 +1,95 @@
+habitat:
+  scene_path: ${HABITAT_SIM_ROOT}/data/activebench_stages/skokloster-castle-metric/skokloster-castle-metric.stage_config.json
+  scene_dataset_config_file: default
+  width: 640
+  height: 480
+  hfov: 75.1781789379499
+  enable_physics: true
+seed: 0
+trajectory_seed: 0
+start_pose:
+- -4.492720584165204
+- 0.26074909598439977
+- 5.691203366344225
+- 4.71238898038469
+- 0
+distractors: []
+motion:
+  pitch_enforcement: saturate_v1
+  speed: 0.5
+  yaw_rate_deg: 60
+  pitch_rate_deg: 60
+  body_radius_m: 0.15
+  pitch_min_deg: -90
+  pitch_max_deg: 25
+episode:
+  max_captures: 100000
+  max_sim_time: 300
+  capture_cost: 0
+  capture_interval: null
+  reconstruction_interval: 0.1
+  stream_observations: true
+  provide_depth: true
+  collision: swept3d_v1
+  clock_mode: realtime_wall_v1
+  input_mode: minimal
+  realtime:
+    scheduling: overlap
+    decision_hz: 2
+    control_hz: 100
+    rgb_hz: 10
+    imu_hz: 100
+    max_source_age_s: 300
+    action_ttl_s: 300
+    max_pending_messages: 256
+    max_pending_bytes: 8388608
+    setup_timeout_s: 120
+    cleanup_grace_s: 60
+    cleanup_term_s: 1
+    cleanup_kill_s: 1
+    capture_persistence_policy: causal_required_async_sensor_v1
+    evaluator_writer_max_jobs: 16
+    evaluator_writer_max_bytes: 134217728
+    evaluator_mask_storage_policy: bundle_npz_v1
+    planning_state_policy: freshest_valid_anchor_v1
+    embodiment_policy: native_optional_v1
+    legacy_drain_timeout_s: 120
+    sensor_writer_max_jobs: 32
+    sensor_writer_max_bytes: 134217728
+    sensor_writer_io_workers: 16
+    evaluator_writer_io_workers: 8
+    terminal_owner_policy: inherited_no_new_privs_v2
+    storage_writer_timing_max_events: 200000
+    pose_source_age_policy: no_upper_bound_v1
+    max_rgb_queue: 3602
+    anchor_motion_policy: anchored
+  collision_config:
+    body_radius_m: 0.15
+    contact_margin_m: 0.005
+    proxy_path: ${ACTIVEBENCH_ROOT}/scenes/skokloster-castle/collision/skokloster-castle-metric-v1.npz
+    proxy_sha256: 97c4f1343393a42fafb4704868906cbe51f5bc85721d30180f7f00263ea6d91e
+  collision_response: reject_whole_action_v1
+campaign:
+  protocol: activebench-editor-ros-v1
+  scene: skokloster-castle
+  difficulty: d0
+  has_ceiling: true
+imu:
+  frequency: 100
+  accelerometer_noise_density: 0.002
+  gyroscope_noise_density: 0.0002
+  accelerometer_random_walk: 0.0004
+  gyroscope_random_walk: 1.0e-05
+  synthesis: causal_delayed_centered_v2
+humans: []
+editor:
+  schema: activebench_campaign_editor_v1
+  project_sha256: 665ff04838e0f4a48ae7cf7beba5ca3a658c063d054a8f5ca999dd6a4da2412d
+  startup_clearance_window_s: 30
+  collision_validation:
+    status: pending
+    clearance_verified: false
+    requires_prepare_collision: false
+    reasons:
+    - start_and_actor_sweeps_not_validated
+  difficulty_ordering: unmeasured; evaluate occlusion after edits

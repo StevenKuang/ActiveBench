@@ -1,0 +1,6 @@
+# Non-PyPI components of the gavis environment, rebuilt from source in the image.
+# name  url  commit  notes
+gavis                        https://github.com/xsj01/gavis.git                              85a7197ccc6dafd48feb6655706eb8dd9bef3eff  method source, not pip-installed; + patches/gavis-activebench_fix1.patch (sha256 fdfb79d5183d760f49548a6d13adddcfb8747780c8487c8da36e1279c94a62f2) applied as an uncommitted working-tree change
+diff_gaussian_rasterization  https://github.com/graphdeco-inria/diff-gaussian-rasterization  9c5c2028f6fbee2be239bc4c9421ff894fe4fbe0  dr_aa branch; submodule third_party/glm @ 5c46b9c07008ae65cb81ab79cd677ecc1934b903 (scripts/dependencies/sources.json "gavis-dgr")
+gavis_rasterization          https://github.com/xsj01/gavis_rasterizer.git                   9fe5f62ddc8fd9b26e206da0bbb2a912d2d2a329  glm is vendored in-tree (stale .gitmodules); sources.json "gavis-rasterizer"; import alias shim gavis_rasterizer.py (sha256 7405d87cad5c56d695121ec0001bcc7904ae5f3ff19b6252262fbab73a5d12af)
+simple_knn                   https://github.com/YixunLiang/simple-knn.git                    a019aef2d544fb8739f977ce09e6e22a90f58e39  from the reference env's direct_url.json vcs_info

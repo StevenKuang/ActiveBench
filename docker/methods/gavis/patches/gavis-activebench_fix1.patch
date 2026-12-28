@@ -1,0 +1,65 @@
+diff --git a/gavis/train_utils.py b/gavis/train_utils.py
+index 1f09ad5..39b7eae 100644
+--- a/gavis/train_utils.py
++++ b/gavis/train_utils.py
+@@ -165,6 +165,26 @@ def _pcd_from_depths(
+     return BasicPointCloud(points=pts, colors=rgb, normals=np.zeros_like(pts))
+ 
+ 
++def _camera_extent(poses, single_center_fallback=None):
++    cam_centers = np.stack(
++        [np.asarray(p, dtype=np.float64)[:3, 3] for p in poses], axis=0
++    )
++    avg_cam_center = cam_centers.mean(axis=0)
++    extent = float(1.1 * np.linalg.norm(cam_centers - avg_cam_center, axis=1).max())
++    # ACTIVEBENCH_FIX1 (2026-09-29): a single camera center has zero extent,
++    # making every positive-size Gaussian exceed the world-size prune limit.
++    # Opt in to the same scene scale already used by the position optimizer;
++    # Check centers directly as a floating mean can invent a tiny baseline for
++    # repeated identical positions. No tolerance is applied to real baselines.
++    coincident = np.all(cam_centers == cam_centers[0])
++    if (extent == 0.0 or coincident) and single_center_fallback is not None:
++        extent = float(single_center_fallback)
++        if not np.isfinite(extent) or extent <= 0:
++            raise ValueError("single-center extent fallback must be finite and positive")
++        print(f"[gavis-fix1] zero camera extent; using existing scene scale {extent:.9g}", flush=True)
++    return extent
++
++
+ def train_gaussian_model(
+     images: List[np.ndarray],
+     poses: List[np.ndarray],
+@@ -195,6 +215,7 @@ def train_gaussian_model(
+     out_ply: Optional[str] = None,
+     device: str = "cuda",
+     verbose: bool = True,
++    single_center_extent_fallback: bool = False,
+ ) -> GaussianModel:
+     """Train a 3D Gaussian Splatting model from RGB images + c2w poses.
+ 
+@@ -239,6 +260,10 @@ def train_gaussian_model(
+     use_isotropic_loss : bool, default True
+         If True, add ``10 * mean |scaling - mean(scaling)|`` to the loss
+         — an isotropic-scaling penalty on the gaussians.
++    single_center_extent_fallback : bool, default False
++        ACTIVEBENCH_FIX1: only for zero camera extent, use half the longest
++        AABB side for densification/pruning, matching the existing position
++        optimizer scale. Opt-in local repair; no change to nonzero extents.
+     """
+     aabb = np.asarray(aabb, dtype=np.float64)
+     assert aabb.shape == (3, 2)
+@@ -280,12 +305,8 @@ def train_gaussian_model(
+     scene_size = float(np.max(aabb[:, 1] - aabb[:, 0]))
+     # cameras_extent: 1.1 x max distance from the mean camera center. Used
+     # by ``densify_and_prune`` as the spatial scale.
+-    cam_centers = np.stack(
+-        [np.asarray(p, dtype=np.float64)[:3, 3] for p in poses], axis=0
+-    )
+-    avg_cam_center = cam_centers.mean(axis=0)
+-    cameras_extent = float(
+-        1.1 * np.linalg.norm(cam_centers - avg_cam_center, axis=1).max()
++    cameras_extent = _camera_extent(
++        poses, scene_size * 0.5 if single_center_extent_fallback else None
+     )
+ 
+     # 1. Initial gaussians: from depth unprojection if available, else

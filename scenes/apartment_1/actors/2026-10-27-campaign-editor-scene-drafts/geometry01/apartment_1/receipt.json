@@ -1,0 +1,36 @@
+{
+  "scene_id": "apartment_1",
+  "python": "~/.venvs/habitat-ros312/bin/python",
+  "source_scene": "${HABITAT_SIM_ROOT}/data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+  "navmesh_sha256": "b72da7725d916f1a455fabd15480c22bffed7797b44dc7ecf1925f1438cc590d",
+  "total_navigable_area_m2": 52.87541580200195,
+  "main_island_area_m2": 51.1821174621582,
+  "island": 0,
+  "navmesh_floor_m": -1.600250005722046,
+  "measured_visual_floor_offset_m": -0.08110508918762216,
+  "cell_m": 0.15,
+  "origin_xz_m": [
+    -1.05,
+    -2.6999999999999997
+  ],
+  "shape": [
+    55,
+    74
+  ],
+  "views": 33,
+  "nav_cells": 2249,
+  "supported_floor_cells": 1533,
+  "regions": [
+    {
+      "id": 1,
+      "safe_core_area_m2": 7.875,
+      "center_xz_m": [
+        1.1888571428571428,
+        4.732714285714286
+      ]
+    }
+  ],
+  "support_scope": "Original renderer depth, overlapping downward views; robust scalar support raster. Not a watertight mesh certificate.",
+  "gs_geometry": false,
+  "elapsed_s": 1.2650847359909676
+}

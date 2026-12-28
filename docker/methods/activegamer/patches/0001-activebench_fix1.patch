@@ -1,0 +1,72 @@
+diff --git a/src/planner/rotation_planner_v2.py b/src/planner/rotation_planner_v2.py
+index a1c37a1..2e1afb3 100644
+--- a/src/planner/rotation_planner_v2.py
++++ b/src/planner/rotation_planner_v2.py
+@@ -24,7 +24,9 @@ def lerp_quaternions(start_quat, end_quat, max_angle_deg):
+     max_angle_rad = np.deg2rad(max_angle_deg)
+ 
+     # Calculate the minimum steps required
+-    min_steps = int(np.ceil(total_angle_rad / max_angle_rad))
++    # ACTIVEBENCH_FIX1 (2026-09-28): identical orientations need a constant
++    # interval with both endpoints; zero steps divides by zero below.
++    min_steps = max(1, int(np.ceil(total_angle_rad / max_angle_rad)))
+ 
+     quaternions = []
+     for i in range(min_steps + 1):
+@@ -514,4 +516,4 @@ if __name__ == "__main__":
+ 
+     # Generate and visualize poses
+     poses = smoothen_trajectory(start_pose, end_pose, positions, max_angle_deg=10, gravity_vector=[0, 0, -1])
+-    visualize_trajectory_with_orientation(poses)
+\ No newline at end of file
++    visualize_trajectory_with_orientation(poses)
+diff --git a/src/slam/splatam/exploration_map.py b/src/slam/splatam/exploration_map.py
+index 370f2ca..eece8aa 100644
+--- a/src/slam/splatam/exploration_map.py
++++ b/src/slam/splatam/exploration_map.py
+@@ -144,25 +144,26 @@ class ExplorationMap:
+         if occupied_voxel_coords.size(0) == 0:
+             return query_points, query_points.new_empty((0, 3))
+ 
+-        ### Step 2: Expand query points and occupied voxel coordinates for broadcasting ###
+-        query_points_exp = query_points.unsqueeze(1).float()  ### Shape (M, 1, 3)
+-        occupied_voxel_coords_exp = occupied_voxel_coords.unsqueeze(0)  ### Shape (1, num_occupied, 3)
+-
+-        ### Step 3: Calculate squared Euclidean distances between each query point and each occupied voxel ###
+-        min_distances = []
+-        # batch_size = 10000
+-        num_repeat = query_points.shape[0] // batch_size
+-        num_repeat = num_repeat + 1 if num_repeat * batch_size < query_points.shape[0] else num_repeat
+-        if num_repeat > 0:
+-            for i in range(num_repeat):
+-                dist = torch.norm(query_points_exp[batch_size*i:batch_size*(i+1)] - occupied_voxel_coords_exp, dim=2)
+-                min_distances.append(dist.min(dim=1)[0])
+-            min_distances = torch.cat(min_distances, dim=0)
+-        else:
+-            distances = torch.norm(query_points_exp - occupied_voxel_coords_exp, dim=2)  ### Shape (M, num_occupied)
+-
+-            ### Step 4: Find the minimum distance and the corresponding nearest occupied voxel for each query point ###
+-            min_distances, _ = distances.min(dim=1)  ### Shape (M,)
++        # ACTIVEBENCH_FIX1 (2026-09-28): bound the dense distance workspace.
++        # A fixed 10,000-query batch requested another 6.29 GiB on our GS scene.
++        # Keep the exact norm/min and query order; split both axes if needed.
++        # 2**24 float32 pairs need about 256 MiB for xyz differences + norms.
++        if query_points.shape[0] == 0:
++            return query_points, query_points.new_empty((0, 3))
++        max_pairs = 2**24
++        query_batch = max(1, min(batch_size, max_pairs // min(len(occupied_voxel_coords), max_pairs)))
++        occupied_batch = max(1, max_pairs // query_batch)
++        queries = query_points.float()
++        occupied = occupied_voxel_coords.float()
++        min_distances = torch.empty(len(queries), device=queries.device, dtype=queries.dtype)
++        for start in range(0, len(queries), query_batch):
++            query = queries[start:start + query_batch]
++            nearest = torch.full((len(query),), float('inf'), device=query.device, dtype=query.dtype)
++            for offset in range(0, len(occupied), occupied_batch):
++                dist = torch.norm(query[:, None, :] - occupied[None, offset:offset + occupied_batch, :], dim=2)
++                nearest = torch.minimum(nearest, dist.min(dim=1)[0])
++                del dist
++            min_distances[start:start + len(query)] = nearest
+ 
+         ### Step 5: find the indices for truncated free region and neglected free regions ###
+         valid_free_indices_mask = (min_distances * self.voxel_size) > dist_thre

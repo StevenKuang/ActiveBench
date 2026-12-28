@@ -1,0 +1,45 @@
+{
+ "schema": "apartment_void_seal_glb_v1",
+ "source": "${HABITAT_SIM_ROOT}/data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+ "source_sha256": "c0b1314d1b948170e4110d1cf1a001c54ef02788092d49586ad73591b871785e",
+ "output": "${ACTIVEBENCH_DATA}/apartment_void_seal_20261105/apartment_1_sealed_v5.glb",
+ "output_sha256": "c5a7fa4302dd116e8319b4cb0dcb318b4fb36103f3d038027fe6ca07ad5b92fb",
+ "faces": 14505,
+ "material": "scene_tiles_v1",
+ "geometry": "extrude_v1",
+ "triangles": 13834,
+ "parts": [
+  {
+   "name": "void_seal_wall",
+   "faces": 2479,
+   "tile_m": 1.2878,
+   "wrap": 33648,
+   "base_color_factor": [
+    0.64,
+    0.64,
+    0.64,
+    1.0
+   ],
+   "texture": "apartment_1 atlas candidate 1 (wall_tile.json), shading removed"
+  },
+  {
+   "name": "void_seal_floor",
+   "faces": 4438,
+   "tile_m": 0.8949,
+   "wrap": 33648,
+   "base_color_factor": [
+    0.64,
+    0.64,
+    0.64,
+    1.0
+   ],
+   "texture": "apartment_1 atlas candidate 11 (wall_tile.json), shading removed"
+  }
+ ],
+ "appended": {
+  "node": "void_seal (root, no transform)",
+  "material": "unlit, double sided"
+ },
+ "original_bytes_kept": "original JSON entries unchanged; binary chunk prefix identical",
+ "navmesh": "symlink to ${HABITAT_SIM_ROOT}/data/scene_datasets/habitat-test-scenes/apartment_1.navmesh"
+}

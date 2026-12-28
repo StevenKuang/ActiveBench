@@ -1,0 +1,257 @@
+Panels:
+- Class: rviz_common/Displays
+  Name: Displays
+- Class: rviz_common/Views
+  Name: Views
+Visualization Manager:
+  Class: ''
+  Global Options:
+    Background Color: 25; 29; 35
+    Fixed Frame: map_est_gravity
+    Frame Rate: 20
+  Displays:
+  - Class: rviz_default_plugins/Image
+    Name: Shared episode clock and action status
+    Enabled: true
+    Topic:
+      Value: /activebench/observer/hud
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Transport Hint: raw
+    Normalize Range: false
+    Queue Size: 1
+  - Class: rviz_default_plugins/Image
+    Name: Displayed keyframe renderability - blue high, red low, gray unknown
+    Enabled: true
+    Topic:
+      Value: /activebench/observer/estimated/renderability_image
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Transport Hint: raw
+    Normalize Range: false
+    Queue Size: 1
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Renderability measured viewpoint (cyan; source time labelled)
+    Enabled: false
+    Topic:
+      Value: /activebench/observer/estimated/query
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Queue Size: 1
+  - Class: rviz_default_plugins/Grid
+    Name: Estimated gravity meter grid (no GT alignment)
+    Enabled: true
+    Cell Size: 1
+    Plane Cell Count: 30
+    Color: 90; 98; 108
+    Alpha: 0.25
+    Plane: XY
+    Reference Frame: <Fixed Frame>
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Action candidates - yellow feasible, gray rejected, magenta selected, green
+      executing
+    Enabled: true
+    Topic:
+      Value: /activebench/observer/estimated/candidates
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Queue Size: 1
+  - Class: rviz_default_plugins/Path
+    Name: Estimated camera path (orange)
+    Enabled: true
+    Topic:
+      Value: /activebench/observer/estimated/estimated_path
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 1
+    Buffer Length: 1
+    Color: 245; 140; 30
+    Line Style: Billboards
+    Line Width: 0.035
+    Pose Style: None
+    Alpha: 1
+  - Class: rviz_default_plugins/Path
+    Name: Executed GT path, SE3-aligned to the estimate (cyan; viewer-only)
+    Enabled: true
+    Topic:
+      Value: /activebench/observer/estimated/gt_path_aligned
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 1
+    Buffer Length: 1
+    Color: 68; 211; 224
+    Line Style: Billboards
+    Line Width: 0.025
+    Pose Style: None
+    Alpha: 1
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Current camera and diagnostic status
+    Enabled: true
+    Topic:
+      Value: /activebench/observer/estimated/voxels
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Queue Size: 1
+  - Class: rviz_default_plugins/PointCloud2
+    Name: Internal Gaussian map - RGB centers (sampled)
+    Enabled: true
+    Topic:
+      Value: /activebench/observer/estimated/gaussians
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Queue Size: 1
+    Style: Points
+    Size (Pixels): 3
+    Color Transformer: RGB8
+    Position Transformer: XYZ
+    Alpha: 1
+    Decay Time: 0
+    Selectable: true
+    Use Fixed Frame: true
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Gaussian shape - anisotropic 2-sigma preview (sampled)
+    Enabled: false
+    Topic:
+      Value: /activebench/observer/estimated/gaussian_ellipsoids
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Queue Size: 1
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Keyframes - cyan latest training, green training, yellow supervision
+    Enabled: true
+    Topic:
+      Value: /activebench/observer/estimated/keyframes
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Queue Size: 1
+  - Class: rviz_default_plugins/Image
+    Name: Displayed keyframe RGB (same source as renderability)
+    Enabled: true
+    Topic:
+      Value: /activebench/observer/estimated/keyframe/rgb
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Transport Hint: raw
+    Normalize Range: false
+    Queue Size: 1
+  - Class: rviz_default_plugins/Image
+    Name: Displayed keyframe uncertainty proxy - red high, green low, gray unknown
+    Enabled: true
+    Topic:
+      Value: /activebench/observer/estimated/keyframe/uncertainty
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Transport Hint: raw
+    Normalize Range: false
+    Queue Size: 1
+  - Class: rviz_default_plugins/PointCloud2
+    Name: Planner reliability - green high, red low, gray unknown
+    Enabled: false
+    Topic:
+      Value: /activebench/observer/estimated/reliability
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Queue Size: 1
+    Style: Points
+    Size (Pixels): 3
+    Color Transformer: RGB8
+    Position Transformer: XYZ
+    Alpha: 1
+    Decay Time: 0
+    Selectable: true
+    Use Fixed Frame: true
+  - Class: rviz_default_plugins/PointCloud2
+    Name: Measured renderability - green high, red low, gray unknown
+    Enabled: false
+    Topic:
+      Value: /activebench/observer/estimated/renderability
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Queue Size: 1
+    Style: Points
+    Size (Pixels): 5
+    Color Transformer: RGB8
+    Position Transformer: XYZ
+    Alpha: 1
+    Decay Time: 0
+    Selectable: true
+    Use Fixed Frame: true
+  - Class: rviz_default_plugins/PointCloud2
+    Name: Legacy derived surface (optional)
+    Enabled: false
+    Topic:
+      Value: /activebench/observer/estimated/surface
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Queue Size: 1
+    Style: Points
+    Size (Pixels): 3
+    Size (m): 0.035
+    Color Transformer: FlatColor
+    Color: 205; 220; 220
+    Alpha: 0.9
+    Decay Time: 0
+    Position Transformer: XYZ
+    Selectable: true
+    Use Fixed Frame: true
+  - Class: rviz_default_plugins/Pose
+    Name: Optional last-valid PoseStamped (no deletion; default axes use markers)
+    Enabled: false
+    Topic:
+      Value: /activebench/observer/estimated/map_pose
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 1
+    Shape: Axes
+    Axes Length: 0.35
+    Axes Radius: 0.025
+  Tools:
+  - Class: rviz_default_plugins/Interact
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/FocusCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Estimated world (independent gravity frame)
+      Distance: 14
+      Pitch: 0.8
+      Yaw: 0.6
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+      Target Frame: map_est_gravity
+      Near Clip Distance: 0.01
+Window Geometry:
+  Width: 1280
+  Height: 900

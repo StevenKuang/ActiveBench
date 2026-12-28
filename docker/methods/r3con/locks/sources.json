@@ -1,0 +1,20 @@
+{
+  "R3CON": {
+    "url": "https://github.com/jkff00/R3CON.git",
+    "base_commit": "d980adcbd4a00c32942e4e1fbfa3c0a1857435a7",
+    "patch": "patches/0001-Raise-unreachable-NBV-failure-in-headless-planner.patch",
+    "patched_commit": "a1b38bd18fe44c594ce12e933330d02dd0d5fe05",
+    "patched_tree": "e9f2897faff6c24842892b561656c9ca4b295996",
+    "note": "The patch is `git format-patch` of the commit c3f5778 of the reference checkout (~/Projects/R3CON), with a neutral author line; its diff is byte-identical to scripts/dependencies/R3CON.patch. Applied with git am under the neutral identity and the fixed date of the Dockerfile it gives commit a1b38bd1, whose tree e9f2897f is the tree of c3f5778: the same code under another commit id (a commit id also covers author and committer). The reference checkout's remaining dirty files are build outputs (.o, _C.so, .ninja_*) and __pycache__ only; no source edits."
+  },
+  "r3con-glm": {
+    "url": "https://github.com/g-truc/glm.git",
+    "commit": "6f14f4792a0cde5d0cf2c910506724d61cb95834",
+    "note": "Untracked clone at envs/360-dn-diff-gaussian-rasterization/third_party/glm in the reference checkout (clean at this commit). Build-time headers for diff_gauss only."
+  },
+  "diff-gaussian-rasterization_2d": {
+    "url": "https://github.com/liren-jin/diff-gaussian-rasterization_2d.git",
+    "commit": "53be5e91b2d81081ae0829d5b5c16d47b98293fb",
+    "note": "From the reference env's direct_url.json (pip VCS install). glm is vendored as a tree in this commit (no submodule checkout needed). It was the upstream default-branch HEAD on 2026-11-06."
+  }
+}

@@ -1,0 +1,50 @@
+# Debug benchmark episode: apartment_1 with two patrolling distractors.
+habitat:
+  scene_path: ${HABITAT_SIM_ROOT}/data/scene_datasets/habitat-test-scenes/apartment_1.glb
+  width: 640
+  height: 480
+  hfov: 90.0
+  sensor_height: 1.5
+  enable_physics: true
+
+seed: 7
+trajectory_seed: 7
+
+# Start near the scene default; [x, y, z, yaw, pitch]
+start_pose: [0.0, 1.5, 0.0, 0.0, 0.0]
+
+distractors:
+  - name: can_patrol
+    object_template: ${HABITAT_SIM_ROOT}/data/versioned_data/habitat_example_objects_0.2/chefcan.object_config.json
+    trajectory:
+      type: waypoint_patrol
+      waypoints:
+        - [1.5, 1.2, -2.0]
+        - [-1.5, 1.2, -2.0]
+        - [-1.5, 1.2, 0.5]
+        - [1.5, 1.2, 0.5]
+      speed: 0.6
+      mode: loop
+  - name: box_orbit
+    object_template: ${HABITAT_SIM_ROOT}/data/versioned_data/habitat_example_objects_0.2/cheezit.object_config.json
+    trajectory:
+      type: circle
+      center: [0.0, 1.4, -1.0]
+      radius: 1.2
+      angular_speed: 0.8
+
+motion:
+  speed: 0.5          # m/s
+  yaw_rate_deg: 60.0
+  pitch_rate_deg: 60.0
+
+episode:
+  max_captures: 12
+  max_sim_time: 300.0
+  capture_cost: 0.5
+  capture_interval: null   # set to seconds to capture en route
+  provide_depth: true
+
+eval:
+  num_poses: 8
+  seed: 1234

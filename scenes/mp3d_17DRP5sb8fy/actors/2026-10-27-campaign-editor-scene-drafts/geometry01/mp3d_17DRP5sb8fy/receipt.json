@@ -1,0 +1,44 @@
+{
+  "scene_id": "mp3d_17DRP5sb8fy",
+  "python": "~/.venvs/habitat-ros312/bin/python",
+  "source_scene": "${HABITAT_SIM_ROOT}/data/scene_datasets/mp3d_example/17DRP5sb8fy/17DRP5sb8fy.glb",
+  "navmesh_sha256": "4bfb6dbbecc7a7605f6d6457f5ff1bbb8f2e5b6c6399301658d65d884413afeb",
+  "total_navigable_area_m2": 52.03893280029297,
+  "main_island_area_m2": 50.89643096923828,
+  "island": 1,
+  "navmesh_floor_m": 0.07244700193405151,
+  "measured_visual_floor_offset_m": -0.07596025466918954,
+  "cell_m": 0.15,
+  "origin_xz_m": [
+    -11.7,
+    -5.3999999999999995
+  ],
+  "shape": [
+    111,
+    57
+  ],
+  "views": 37,
+  "nav_cells": 2255,
+  "supported_floor_cells": 2168,
+  "regions": [
+    {
+      "id": 2,
+      "safe_core_area_m2": 2.1824999999999997,
+      "center_xz_m": [
+        -4.537113402061855,
+        -2.2067010309278348
+      ]
+    },
+    {
+      "id": 3,
+      "safe_core_area_m2": 1.5975,
+      "center_xz_m": [
+        0.44577464788732435,
+        0.5408450704225363
+      ]
+    }
+  ],
+  "support_scope": "Original renderer depth, overlapping downward views; robust scalar support raster. Not a watertight mesh certificate.",
+  "gs_geometry": false,
+  "elapsed_s": 2.0268439339706674
+}

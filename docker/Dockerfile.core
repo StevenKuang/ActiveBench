@@ -1,0 +1,104 @@
+# ActiveBench platform image: simulator, realtime ROS 2 runtime, campaign tools and the
+# inline methods `random-public-v1` and `random`. No method environment is included; baselines
+# and RAUM are separate images layered on top of this one (see docker/README.md).
+#
+#   podman build -f docker/Dockerfile.core -t activebench-core .
+#
+# Reference machine: Ubuntu 24.04, system CPython 3.12, ROS 2 Jazzy, habitat-sim 0.3.3
+# (facebookresearch/habitat-sim acbe6f49, headless EGL + Bullet, no CUDA) in a venv
+# with system site packages. The versions below are the reference machine's.
+
+ARG ROS_IMAGE=docker.io/library/ros:jazzy-ros-base-noble
+
+# --------------------------------------------------------------------------- system
+FROM ${ROS_IMAGE} AS system
+ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 LC_ALL=C.UTF-8
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ca-certificates git curl \
+      python3.12 python3.12-venv python3.12-dev python3-pip \
+      python3-numpy python3-scipy python3-yaml python3-matplotlib python3-attr \
+      python3-opencv python3-psutil \
+      ros-jazzy-rclpy ros-jazzy-std-msgs ros-jazzy-sensor-msgs ros-jazzy-geometry-msgs \
+      ros-jazzy-nav-msgs ros-jazzy-visualization-msgs ros-jazzy-rmw-fastrtps-cpp \
+      libegl1 libgl1 libopengl0 libglvnd0 libgles2 zlib1g \
+ && rm -rf /var/lib/apt/lists/*
+# Headless NVIDIA EGL: the NVIDIA container runtime mounts libEGL_nvidia but not the
+# glvnd vendor file, without which EGL silently selects Mesa (software). Do not request
+# the `display` capability: nodes without /dev/nvidia-modeset refuse the container.
+RUN mkdir -p /usr/share/glvnd/egl_vendor.d \
+ && printf '{"file_format_version":"1.0.0","ICD":{"library_path":"libEGL_nvidia.so.0"}}\n' \
+      > /usr/share/glvnd/egl_vendor.d/10_nvidia.json
+ENV NVIDIA_VISIBLE_DEVICES=all \
+    NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics,video
+
+# Simulator venv (also the ROS sidecar for inline methods). Pins from the reference venv.
+RUN /usr/bin/python3 -m venv --system-site-packages /opt/venvs/habitat-ros312 \
+ && /opt/venvs/habitat-ros312/bin/python -m pip install --no-cache-dir \
+      pip==25.2 wheel==0.48.0 ninja==1.13.2 coverage==7.16.2 \
+      pillow==10.4.0 numba==0.68.0 llvmlite==0.50.0 numpy-quaternion==2024.0.13 \
+      GitPython==3.2.1 gitdb==4.0.12 smmap==5.0.3 imageio==2.38.1 imageio-ffmpeg==0.6.0 \
+      tqdm==4.70.1
+
+# ---------------------------------------------------------------- habitat-sim build
+FROM system AS habitat-build
+ARG HABITAT_SIM_COMMIT=acbe6f4922e68145e401e55c30f9dfea460a3f24
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      build-essential gcc-11 g++-11 cmake \
+      libegl-dev libgl-dev libglvnd-dev zlib1g-dev \
+ && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+# The 14 submodules the headless build needs, at the superproject's gitlinks.
+# Eigen is fetched from its GitHub mirror (GitLab was unreliable on the reference build).
+RUN git clone https://github.com/facebookresearch/habitat-sim.git \
+ && cd habitat-sim && git checkout ${HABITAT_SIM_COMMIT} \
+ && git config submodule.src/deps/eigen.url https://github.com/eigenteam/eigen-git-mirror.git \
+ && git submodule update --init \
+      src/deps/rapidjson src/deps/magnum src/deps/corrade src/deps/magnum-plugins \
+      src/deps/pybind11 src/deps/eigen src/deps/assimp src/deps/recastnavigation \
+      src/deps/magnum-integration src/deps/magnum-bindings src/deps/tinyobjloader \
+      src/deps/bullet3 src/deps/openexr src/deps/zstd \
+ && git submodule status
+ARG BUILD_JOBS=16
+RUN cd habitat-sim && CC=gcc-11 CXX=g++-11 /opt/venvs/habitat-ros312/bin/python setup.py \
+      --headless --with-bullet --no-update-submodules --no-lto --build-type Release \
+      --skip-install-magnum build_ext --build-temp /build/habitat -j${BUILD_JOBS}
+RUN cd habitat-sim \
+ && /opt/venvs/habitat-ros312/bin/python -m pip wheel --no-build-isolation --no-deps \
+      /build/habitat/deps/magnum-bindings/src/python -w /wheels \
+ && /opt/venvs/habitat-ros312/bin/python setup.py \
+      --headless --with-bullet --no-update-submodules --no-lto --build-type Release \
+      --skip-install-magnum build_ext --build-temp /build/habitat \
+      build_py bdist_wheel --skip-build --dist-dir /wheels \
+ && sha256sum /wheels/*.whl > /wheels/SHA256SUMS && cat /wheels/SHA256SUMS
+
+# ------------------------------------------------------------------------ runtime
+FROM system AS core
+COPY --from=habitat-build /wheels /opt/wheels/habitat
+RUN /opt/venvs/habitat-ros312/bin/python -m pip install --no-cache-dir --no-deps /opt/wheels/habitat/*.whl
+# ActiveBench source. For development bind-mount a checkout over /opt/activebench.
+COPY src /opt/activebench/src
+COPY configs /opt/activebench/configs
+COPY scenes /opt/activebench/scenes
+COPY scripts /opt/activebench/scripts
+COPY examples /opt/activebench/examples
+COPY webdemo /opt/activebench/webdemo
+COPY docs /opt/activebench/docs
+COPY results /opt/activebench/results
+COPY pyproject.toml README.md LICENSE THIRD_PARTY.md env.sh /opt/activebench/
+COPY docker /opt/activebench/docker
+COPY docker/entrypoint.sh /usr/local/bin/activebench-env
+RUN chmod 0755 /usr/local/bin/activebench-env && mkdir -p /data /out
+# The package's metadata and the `activebench` command (`activebench --version` prints 0.0.0a0, not "unknown");
+# the code still runs from /opt/activebench/src, which PYTHONPATH puts first.
+RUN /opt/venvs/habitat-ros312/bin/python -m pip install --no-cache-dir --no-deps --no-build-isolation /opt/activebench \
+ && rm -rf /opt/activebench/build /opt/activebench/src/*.egg-info
+# Data roots: mount the external data (docs/DEPLOYMENT.md) at /data.
+ENV ACTIVEBENCH_ROOT=/opt/activebench \
+    ACTIVEBENCH_DATA=/data/data \
+    HABITAT_SIM_ROOT=/data/habitat-sim \
+    HABITAT_GS_ROOT=/data/habitat-gs \
+    PYTHONPATH=/opt/activebench/src \
+    PYTHONDONTWRITEBYTECODE=1
+WORKDIR /opt/activebench
+ENTRYPOINT ["/usr/local/bin/activebench-env"]
+CMD ["bash"]

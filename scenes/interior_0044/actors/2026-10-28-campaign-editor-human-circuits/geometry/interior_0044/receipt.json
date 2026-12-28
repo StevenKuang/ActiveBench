@@ -1,0 +1,137 @@
+{
+  "schema": "campaign_editor_physical_floor_separate_nav_v1",
+  "scene_id": "interior_0044",
+  "python": "~/.venvs/habitat-ros312/bin/python",
+  "source_project": {
+    "path": "source.yaml",
+    "sha256": "fedd677852b75b6edd6ba1a5ccd8384b94043369be8d6610a612e691fcf8799b"
+  },
+  "inputs": {
+    "path": "inputs-fine.json",
+    "sha256": "8a3ff05f1564fe593a77424d0ca3697ba484d29b1fa305ef78508f1bbb5ea1eb"
+  },
+  "script": {
+    "path": "measure_physical_floor.py",
+    "sha256": "062891d72bffe1e7b11c6b9073ca7b3d43a1509dd8a4af0692d980c275704d8b"
+  },
+  "source_scene": "${HABITAT_GS_ROOT}/data/scene_datasets/gs_scenes/train/interior_0044_839926/interior_0044_839926.gs.ply",
+  "source_scene_sha256": "986dd9f8ca23acd4a6ac042ab19371c87aaa6d20f8827959d5348eec757587a9",
+  "source_navmesh": {
+    "path": "${HABITAT_GS_ROOT}/data/scene_datasets/gs_scenes/train/interior_0044_839926/interior_0044_839926.navmesh",
+    "sha256": "df2f95c278543e1f960e1ae2197cfcd40a94589e59fe4c7b6159ca2051356b20"
+  },
+  "island": 0,
+  "main_island_area_m2": 208.33380126953125,
+  "total_navigable_area_m2": 209.9800567626953,
+  "navmesh_floor_m": 0.20000000298023224,
+  "nav_settings_reported": {
+    "agent_radius_m": 0.10000000149011612,
+    "agent_height_m": 1.5,
+    "cell_size_m": 0.05000000074505806
+  },
+  "center_sampling": {
+    "xz_snap_tolerance_m": 0.0001,
+    "floor_tolerance_m": 0.22,
+    "dominant_island_only": true,
+    "rejections": {
+      "xz_shift": 43142,
+      "wrong_island": 286
+    }
+  },
+  "native_scope": "Original baked NavMesh center eligibility only; no whole-body footprint erosion is inferred from this mask.",
+  "gs_geometry": true,
+  "floor_y_m": -0.00010426430526422337,
+  "plane": {
+    "source_horizontal_candidates": 136953,
+    "source_floor_points": 132379,
+    "measured_floor_plane_y_m": -0.00010426430526422337,
+    "source_floor_xz_span_m": [
+      20.16675853729248,
+      21.4825758934021
+    ],
+    "histogram_window_count": 132364,
+    "plane_source_y_range_m": [
+      -0.014993404969573021,
+      0.014828762039542198
+    ]
+  },
+  "proxy": {
+    "path": "${ACTIVEBENCH_ROOT}/scenes/interior_0044/collision/interior_0044-rebuilt-v1.npz",
+    "sha256": "5c676d4392983175685b2d89dc36a25fc6e0e7a8bce5d01a69a737469aa096ae",
+    "source_navmesh_in_proxy": {
+      "path": "${HABITAT_GS_ROOT}/data/scene_datasets/gs_scenes/train/interior_0044_839926/interior_0044_839926.navmesh",
+      "sha256": "df2f95c278543e1f960e1ae2197cfcd40a94589e59fe4c7b6159ca2051356b20"
+    },
+    "scope": "Frozen original-Gaussian collision surrogate; current source NavMesh center eligibility is separately fingerprinted."
+  },
+  "source_measurement": {
+    "grid": {
+      "path": "support.npz",
+      "sha256": "b585726426589c2487b948fed81784d4799bf82c3d6943118bfc41c671208ee7"
+    },
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "6ccdfaf41d2408dd73d6c3efe255434d95f3b3a5985015e7db635dad0a2f9074"
+    }
+  },
+  "source_helpers": {
+    "path": "measure_gs_support.py",
+    "sha256": "715eb6161d6feb80f8bcd935d816b0b2571be4c54a07b4cd900fd69d96477f65"
+  },
+  "fit_statistics": {
+    "source_vertices": 143843,
+    "triangles": 287667,
+    "accepted_triangles": 287092,
+    "rejected_long_edges": 575,
+    "rejected_height_range": 0,
+    "full_grid_inferred_floor_cells": 53580,
+    "source_vertex_indices_sha256": "b8a400500fd68fd77641ff6a0b3af882c67e87b897384e86b1aff7037027203b",
+    "accepted_maximum_edge_m": 0.749077595440718,
+    "accepted_maximum_height_range_m": 0.02943687979131937
+  },
+  "parameters": {
+    "source_peak_alpha_min": 0.5,
+    "vertical_covariance_sigma_max_m": 0.03,
+    "plane_band_halfwidth_m": 0.015,
+    "maximum_triangle_edge_m": 0.75,
+    "maximum_triangle_height_range_m": 0.03,
+    "cell_queries": "All four corners and center, each in an accepted original-source Delaunay triangle",
+    "proxy_prism_above_floor_m": [
+      0.12,
+      1.8
+    ],
+    "proxy_rule": "Every voxel box intersecting entire raster-cell prism must be strictly FREE; UNKNOWN is rejected",
+    "local_route_flatness_gate_m": 0.03
+  },
+  "free_rejections": {
+    "occupied": 16031,
+    "unknown": 9
+  },
+  "standing_free_scope": "Strict full-cell upright FREE columns in frozen 3D Gaussian collision surrogate; no exact mesh GT claim.",
+  "support_scope": "Explicit inferred local planar floor from original opaque near-plane Gaussians, now evaluated over full grid independently of native center eligibility. 0007 uses declared 1.5m maximum source-triangle edges; its old .75m failures remain preserved. No watertight physical support claim.",
+  "cell_m": 0.075,
+  "origin_xz_m": [
+    0.75,
+    -24.0
+  ],
+  "shape": [
+    272,
+    296
+  ],
+  "nav_cells": 37084,
+  "physical_floor_cells": 53580,
+  "free_floor_cells": 37540,
+  "free_floor_outside_baked_nav_cells": 4884,
+  "geometry": {
+    "path": "${ACTIVEBENCH_ROOT}/scenes/interior_0044/actors/2026-10-28-campaign-editor-human-circuits/geometry/interior_0044/support.npz",
+    "sha256": "4f6ecac1a0407363734490ae6860f6047f4681e3a3cc219135db193cfa30fce5"
+  },
+  "elapsed_s": 2.9050033109997457,
+  "contract": {
+    "center_nav": "Original native center eligibility; never eroded by whole-body floor coverage.",
+    "nav_y": "Native queried center heights only; no values fabricated outside native mask.",
+    "nav_distance": "Native center-region distance; not a true physical clearance claim.",
+    "physical_floor": "Original measured or explicitly source-fitted full-cell floor support.",
+    "free_floor": "physical_floor AND standing_free; oriented body/turn footprints must be validated against this full mask."
+  }
+}

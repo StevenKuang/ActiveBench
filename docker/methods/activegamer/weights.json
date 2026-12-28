@@ -1,0 +1,13 @@
+[
+  {
+    "id": "torchvision-alexnet-imagenet1k-v1",
+    "local_source": "~/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth",
+    "sha256": "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02",
+    "bytes": 244408911,
+    "target": "torch/hub/checkpoints/alexnet-owt-7be5be79.pth",
+    "public_url": "https://download.pytorch.org/models/alexnet-owt-7be5be79.pth",
+    "license": "torchvision BSD-3-Clause; weights trained on ImageNet-1k (ImageNet terms: non-commercial research and education)",
+    "required_at": "import of ActiveGAMER src/slam/splatam/eval_helper.py (module-level torchmetrics LPIPS(net_type='alex').cuda())",
+    "image_lookup": "TORCH_HOME=/data/methods/activegamer/torch -> torch.hub checkpoints dir /data/methods/activegamer/torch/hub/checkpoints/"
+  }
+]

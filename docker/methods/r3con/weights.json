@@ -1,0 +1,13 @@
+[
+  {
+    "id": "r3con/lpips-alexnet",
+    "local_source": "~/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth",
+    "sha256": "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02",
+    "bytes": 244408911,
+    "target": "torch/hub/checkpoints/alexnet-owt-7be5be79.pth",
+    "public_url": "https://download.pytorch.org/models/alexnet-owt-7be5be79.pth",
+    "license": "torchvision pretrained weights (BSD-3-Clause code; ImageNet-trained, ImageNet terms of access apply)",
+    "consumer": "R3CON mapping/utils.py builds torchmetrics LPIPS(net_type='alex') on CUDA at module import; torchvision loads this file from $TORCH_HOME/hub/checkpoints. The image sets TORCH_HOME=/data/methods/r3con/torch. The LPIPS linear heads ship inside the torchmetrics wheel.",
+    "configs_backend_assets_id": "r3con/lpips-alexnet"
+  }
+]

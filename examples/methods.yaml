@@ -1,0 +1,16 @@
+# Optional campaign catalog for the paper environment. Set up /work/agent first.
+# Source paths are relative to this file. Python paths refer to the runtime.
+schema_version: 1
+methods:
+  minimal_agent:
+    agent: minimal_agent/agent.py:build
+    python: /work/agent/bin/python
+    options: {turn_deg: 18}
+  rgbd_agent:
+    agent: rgbd_agent/agent.py:build
+    python: /work/agent/bin/python
+    options: {step_m: 0.2}
+  streaming_agent:
+    agent: streaming_agent/agent.py:build
+    python: /work/agent/bin/python
+    options: {turn_deg: 25}

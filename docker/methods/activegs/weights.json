@@ -1,0 +1,15 @@
+[
+  {
+    "id": "activegs/lpips-alexnet",
+    "local_source": "~/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth",
+    "sha256": "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02",
+    "bytes": 244408911,
+    "target": "torch/hub/checkpoints/alexnet-owt-7be5be79.pth",
+    "public_url": "https://download.pytorch.org/models/alexnet-owt-7be5be79.pth",
+    "license": "BSD-3-Clause (torchvision model zoo; ImageNet-trained weights, see torchvision terms)",
+    "required": true,
+    "consumer": "active-gs mapping/utils.py builds torchmetrics LearnedPerceptualImagePatchSimilarity(net_type='alex') at import time; torchvision loads the AlexNet backbone via torch.hub from $TORCH_HOME/hub/checkpoints",
+    "image_lookup": "ENV TORCH_HOME=/data/methods/activegs/torch",
+    "same_bytes_as": "docker/methods/r3con/weights.json r3con/lpips-alexnet"
+  }
+]

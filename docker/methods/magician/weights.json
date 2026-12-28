@@ -1,0 +1,35 @@
+[
+  {
+    "id": "magician-trained-macarons",
+    "local_source": "~/Projects/MAGICIAN/weights/macarons/trained_macarons.pth",
+    "sha256": "34c5247f13bedda08bb57e7e7e7a5baba53af6da7faf3d5f6bb57a27c2dbb59c",
+    "bytes": 72493981,
+    "target": "weights/macarons/trained_macarons.pth",
+    "image_path": "/opt/methods/MAGICIAN/weights/macarons/trained_macarons.pth",
+    "loaded_by": "src/activebench/adapters/magician.py _init_stack: torch.load(repo/weights/macarons/trained_macarons.pth, weights_only=False)['model_state_dict']",
+    "public_url": "https://drive.google.com/drive/folders/1wyc9_QFmcxOz4oerE8kCQ3I8LO5zioZL",
+    "license": "unspecified: shiyao-li/MAGICIAN has no LICENSE file; MACARONS weights redistributed by the MAGICIAN authors via Google Drive. Stage privately; do not redistribute."
+  },
+  {
+    "id": "magician-pretrained-macarons",
+    "local_source": "~/Projects/MAGICIAN/weights/macarons/pretrained_macarons.pth",
+    "sha256": "c7d66c9f46ac07e676a0a956390460c067aa5ed9bc5ebbaa298300a85d9e54ad",
+    "bytes": 72484701,
+    "target": "weights/macarons/pretrained_macarons.pth",
+    "image_path": "/opt/methods/MAGICIAN/weights/macarons/pretrained_macarons.pth",
+    "loaded_by": "macarons/utility/macarons_utils.py load_pretrained_macarons(params.pretrained_model_path='pretrained_macarons.pth') -> <repo>/weights/macarons/",
+    "public_url": "https://drive.google.com/drive/folders/1wyc9_QFmcxOz4oerE8kCQ3I8LO5zioZL",
+    "license": "unspecified: shiyao-li/MAGICIAN has no LICENSE file; distributed via the authors' Google Drive. Stage privately; do not redistribute."
+  },
+  {
+    "id": "magician-depth-resnet-imagenet",
+    "local_source": "~/Projects/MAGICIAN/weights/resnet/depth_with_resnet_imagenet_weights.pth",
+    "sha256": "58bf0958e5e1541165beb9d6022abab3b35337dc1232eac28f5ff436f9fc24aa",
+    "bytes": 58731792,
+    "target": "weights/resnet/depth_with_resnet_imagenet_weights.pth",
+    "image_path": "/opt/methods/MAGICIAN/weights/resnet/depth_with_resnet_imagenet_weights.pth",
+    "loaded_by": "macarons/networks/Macarons.py create_macarons_model: torch.load(<repo>/weights/resnet/depth_with_resnet_imagenet_weights.pth, weights_only=False) (a pickled nn.Module; needs the macarons package importable)",
+    "public_url": "https://drive.google.com/drive/folders/1wyc9_QFmcxOz4oerE8kCQ3I8LO5zioZL",
+    "license": "unspecified: shiyao-li/MAGICIAN has no LICENSE file; contains an ImageNet-pretrained torchvision ResNet18 feature extractor (torchvision weights BSD-3). Stage privately; do not redistribute."
+  }
+]

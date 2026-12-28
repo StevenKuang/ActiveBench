@@ -1,0 +1,64 @@
+{
+  "schema": "campaign_editor_physical_floor_separate_nav_v1",
+  "scene_id": "skokloster-castle",
+  "python": "~/.venvs/habitat-ros312/bin/python",
+  "source_project": {
+    "path": "project-expanded.yaml",
+    "sha256": "2accd7048b806a190552cc51e59a63f9fc57b5a1b6ab4e2021fbc709386dd28a"
+  },
+  "inputs": {
+    "path": "inputs.json",
+    "sha256": "3a83731ad6bb49c973eededd5096d18024dd4252c94160e2f799fba63af50533"
+  },
+  "script": {
+    "path": "measure_physical_floor.py",
+    "sha256": "062891d72bffe1e7b11c6b9073ca7b3d43a1509dd8a4af0692d980c275704d8b"
+  },
+  "source_scene": "${HABITAT_SIM_ROOT}/data/activebench_stages/skokloster-castle-metric/skokloster-castle-metric.stage_config.json",
+  "source_scene_sha256": "4b38c1de0b6c635d60fe15d06f599d2c55456845cc890140c9b64ec9edbd3614",
+  "gs_geometry": false,
+  "floor_y_m": 0.0101742982864379,
+  "parameters": {
+    "minimum_observations": 3,
+    "dominant_floor_band_m": 0.1,
+    "top_minus_median_max_m": 0.06,
+    "local_route_flatness_gate_m": 0.03
+  },
+  "source_measurement": {
+    "grid": {
+      "path": "support.npz",
+      "sha256": "e2e2a9c704b319446de59ebed72d4c2815e1bf21dfb491bcc45e1eda1697a1fa"
+    },
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "3332ed5bc4c5574b4134949a43a46c70ce0f2a267e6f803d061b703de22b674c"
+    }
+  },
+  "standing_free_scope": "2.5D original downward-renderer floor visibility proxy only; no watertight mesh or exact 3D clearance claim.",
+  "support_scope": "Actual original-renderer depth samples, including observations outside baked NavMesh centers. No missing floor is filled. Native center eligibility remains separate.",
+  "cell_m": 0.0375,
+  "origin_xz_m": [
+    -6.1499999999999995,
+    0.6
+  ],
+  "shape": [
+    309,
+    414
+  ],
+  "nav_cells": 57686,
+  "physical_floor_cells": 69110,
+  "free_floor_cells": 69110,
+  "free_floor_outside_baked_nav_cells": 11460,
+  "geometry": {
+    "path": "${ACTIVEBENCH_ROOT}/scenes/skokloster-castle/actors/2026-11-11-scene-extension/geometry-mesh-v1b/skokloster-castle/support.npz",
+    "sha256": "ddeddd414ba068561abfea004866541946dc8bc918050c6627d3e95b7e6e1266"
+  },
+  "elapsed_s": 0.0738834310323,
+  "contract": {
+    "center_nav": "Original native center eligibility; never eroded by whole-body floor coverage.",
+    "nav_y": "Native queried center heights only; no values fabricated outside native mask.",
+    "nav_distance": "Native center-region distance; not a true physical clearance claim.",
+    "physical_floor": "Original measured or explicitly source-fitted full-cell floor support.",
+    "free_floor": "physical_floor AND standing_free; oriented body/turn footprints must be validated against this full mask."
+  }
+}

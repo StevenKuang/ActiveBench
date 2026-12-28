@@ -1,0 +1,64 @@
+{
+  "schema": "campaign_editor_physical_floor_separate_nav_v1",
+  "scene_id": "apartment_1",
+  "python": "~/.venvs/habitat-ros312/bin/python",
+  "source_project": {
+    "path": "source.yaml",
+    "sha256": "fedd677852b75b6edd6ba1a5ccd8384b94043369be8d6610a612e691fcf8799b"
+  },
+  "inputs": {
+    "path": "inputs-fine.json",
+    "sha256": "8a3ff05f1564fe593a77424d0ca3697ba484d29b1fa305ef78508f1bbb5ea1eb"
+  },
+  "script": {
+    "path": "measure_physical_floor.py",
+    "sha256": "062891d72bffe1e7b11c6b9073ca7b3d43a1509dd8a4af0692d980c275704d8b"
+  },
+  "source_scene": "${HABITAT_SIM_ROOT}/data/versioned_data/habitat_test_scenes/apartment_1.glb",
+  "source_scene_sha256": "c0b1314d1b948170e4110d1cf1a001c54ef02788092d49586ad73591b871785e",
+  "gs_geometry": false,
+  "floor_y_m": -1.6816709399223329,
+  "parameters": {
+    "minimum_observations": 3,
+    "dominant_floor_band_m": 0.1,
+    "top_minus_median_max_m": 0.06,
+    "local_route_flatness_gate_m": 0.03
+  },
+  "source_measurement": {
+    "grid": {
+      "path": "support.npz",
+      "sha256": "78ef90f50e715af782c5641fa540f9154f068c9b69400b3e05a5f82758185cb0"
+    },
+    "receipt": {
+      "path": "receipt.json",
+      "sha256": "a18d84c8fafb99f34701ca40062871d25f4c45cf152de4c16719cc5e4ea90d14"
+    }
+  },
+  "standing_free_scope": "2.5D original downward-renderer floor visibility proxy only; no watertight mesh or exact 3D clearance claim.",
+  "support_scope": "Actual original-renderer depth samples, including observations outside baked NavMesh centers. No missing floor is filled. Native center eligibility remains separate.",
+  "cell_m": 0.075,
+  "origin_xz_m": [
+    -0.975,
+    -2.625
+  ],
+  "shape": [
+    107,
+    145
+  ],
+  "nav_cells": 9049,
+  "physical_floor_cells": 10584,
+  "free_floor_cells": 10584,
+  "free_floor_outside_baked_nav_cells": 1617,
+  "geometry": {
+    "path": "${ACTIVEBENCH_ROOT}/scenes/apartment_1/actors/2026-10-28-campaign-editor-human-circuits/geometry/apartment_1/support.npz",
+    "sha256": "76c713d9f24ef4c58ef95668255c72eee286e4a5154c753545d962e330540eed"
+  },
+  "elapsed_s": 0.08857993799983888,
+  "contract": {
+    "center_nav": "Original native center eligibility; never eroded by whole-body floor coverage.",
+    "nav_y": "Native queried center heights only; no values fabricated outside native mask.",
+    "nav_distance": "Native center-region distance; not a true physical clearance claim.",
+    "physical_floor": "Original measured or explicitly source-fitted full-cell floor support.",
+    "free_floor": "physical_floor AND standing_free; oriented body/turn footprints must be validated against this full mask."
+  }
+}

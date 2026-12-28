@@ -1,0 +1,263 @@
+habitat:
+  scene_path: ${HABITAT_GS_ROOT}/data/scene_datasets/gs_scenes/val/interior_0637_841444_sealed_v2/interior_0637_841444_sealed_v2.gs.ply
+  scene_dataset_config_file: ${HABITAT_GS_ROOT}/data/scene_datasets/gs_scenes/val_activebench_noncollide.scene_dataset_config.json
+  width: 640
+  height: 480
+  hfov: 75.1781789379499
+  enable_physics: true
+  workspace_aabb:
+  - - -16.95
+    - 0
+    - -3.95
+  - - 2.7
+    - 3
+    - 8.9
+seed: 0
+trajectory_seed: 0
+start_pose:
+- -4.384205406790469
+- 0.37775407037212605
+- 1.3
+- 3.141592653589793
+- 0.0
+motion:
+  pitch_enforcement: saturate_v1
+  speed: 0.5
+  yaw_rate_deg: 60
+  pitch_rate_deg: 60
+  body_radius_m: 0.15
+  pitch_min_deg: -90
+  pitch_max_deg: 25
+episode:
+  max_captures: 100000
+  max_sim_time: 300
+  capture_cost: 0
+  capture_interval: null
+  reconstruction_interval: 0.1
+  stream_observations: true
+  provide_depth: true
+  collision: swept3d_v1
+  clock_mode: realtime_wall_v1
+  input_mode: minimal
+  realtime:
+    scheduling: overlap
+    decision_hz: 2
+    control_hz: 100
+    rgb_hz: 10
+    imu_hz: 100
+    max_source_age_s: 300
+    action_ttl_s: 300
+    max_pending_messages: 256
+    max_pending_bytes: 8388608
+    setup_timeout_s: 120
+    cleanup_grace_s: 60
+    cleanup_term_s: 1
+    cleanup_kill_s: 1
+    capture_persistence_policy: causal_required_async_sensor_v1
+    evaluator_writer_max_jobs: 16
+    evaluator_writer_max_bytes: 134217728
+    evaluator_mask_storage_policy: bundle_npz_v1
+    planning_state_policy: freshest_valid_anchor_v1
+    embodiment_policy: native_optional_v1
+    legacy_drain_timeout_s: 120
+    sensor_writer_max_jobs: 32
+    sensor_writer_max_bytes: 134217728
+    sensor_writer_io_workers: 16
+    evaluator_writer_io_workers: 8
+    terminal_owner_policy: inherited_no_new_privs_v2
+    storage_writer_timing_max_events: 200000
+    pose_source_age_policy: no_upper_bound_v1
+    max_rgb_queue: 3602
+    anchor_motion_policy: anchored
+  collision_config:
+    body_radius_m: 0.15
+    contact_margin_m: 0.005
+    proxy_path: ${ACTIVEBENCH_ROOT}/scenes/interior_0637/collision/interior_0637-sealed-v2.npz
+    proxy_sha256: f29f5a6b4aa235c885a7503ab0353361aa87e88c99dfb4721efbc6ad84317c67
+  collision_response: reject_whole_action_v1
+campaign:
+  protocol: activebench-editor-ros-v1
+  scene: interior_0637
+  has_ceiling: true
+  difficulty: d3
+distractors:
+- name: object_1
+  object_template: ${HABITAT_SIM_ROOT}/data/versioned_data/replica_cad_dataset/configs/objects/frl_apartment_kitchen_utensil_03.object_config.json
+  object_diag_m: 0.13517388701438904
+  trajectory:
+    type: waypoint_patrol
+    waypoints:
+    - - -6.13251314661333
+      - 0.9799394685960499
+      - 8.244003141495782
+    - - -4.22879320011837
+      - 0.9799394685960499
+      - 8.283133919562149
+    - - -3.942787482127914
+      - 0.9799394685960499
+      - 8.173119113906987
+    - - -3.8472989682762573
+      - 0.9799394685960499
+      - 7.607721035281758
+    - - -4.16965570437566
+      - 0.9799394685960499
+      - 7.220408154263308
+    - - -4.303764119733793
+      - 0.9799394685960499
+      - 7.875451367688267
+    speed: 1
+    mode: loop
+    phase: 0
+    face_motion: true
+  scale: 2
+- name: object_2
+  object_template: ${HABITAT_SIM_ROOT}/data/versioned_data/replica_cad_dataset/configs/objects/frl_apartment_indoor_plant_01.object_config.json
+  object_diag_m: 2.089801788330078
+  trajectory:
+    type: waypoint_patrol
+    waypoints:
+    - - -1.9141401950504138
+      - 0.49945195008796894
+      - 1.2806529154075637
+    - - -1.999012640644441
+      - 0.49945195008796894
+      - 4.811307627563695
+    speed: 0.35
+    mode: pingpong
+    phase: 0
+    face_motion: true
+- name: object_3
+  object_template: ${HABITAT_SIM_ROOT}/data/versioned_data/replica_cad_dataset/configs/objects/frl_apartment_lamp_01.object_config.json
+  object_diag_m: 0.9321632981300354
+  trajectory:
+    type: waypoint_patrol
+    waypoints:
+    - - -10.014532852014042
+      - 1.9361667306343167
+      - 0.3112648661449974
+    - - -8.514532852014044
+      - 1.9361667306343167
+      - 1.3112648661449975
+    - - -7.879173542329613
+      - 1.9361667306343167
+      - 3.302596742621213
+    - - -11.083470653730418
+      - 1.9361667306343167
+      - 3.362944422731297
+    - - -11.863228415364045
+      - 1.9361667306343167
+      - 1.5425649632326337
+    speed: 0.9
+    mode: loop
+    phase: 0
+    face_motion: true
+- name: object_4
+  object_template: ${HABITAT_SIM_ROOT}/data/versioned_data/replica_cad_dataset/configs/objects/frl_apartment_umbrella.object_config.json
+  object_diag_m: 1.1763262748718262
+  trajectory:
+    type: waypoint_patrol
+    waypoints:
+    - - -7.083345532582788
+      - 0.44903289344792285
+      - -0.8958146013827598
+    - - -6.976416862662537
+      - 2.050594256207236
+      - -0.8958146013827598
+    - - -5.594227921970475
+      - 0.832759762097482
+      - -0.8958146013827598
+    - - -6.126748703734435
+      - 2.055414429017868
+      - -0.8958146013827598
+    speed: 1
+    mode: pingpong
+    phase: 0
+    face_motion: true
+  scale: 0.65
+- name: object_5
+  object_template: ${HABITAT_SIM_ROOT}/data/versioned_data/replica_cad_dataset/configs/objects/frl_apartment_bin_02.object_config.json
+  object_diag_m: 1.05528724193573
+  trajectory:
+    type: waypoint_patrol
+    waypoints:
+    - - -14.962917437982425
+      - 0.36206309053368513
+      - 0.49822934686096887
+    - - -16.24364273955218
+      - 0.36206309053368513
+      - 1.6918485394015574
+    speed: 0.5
+    mode: pingpong
+    phase: 0
+    face_motion: true
+imu:
+  frequency: 100
+  accelerometer_noise_density: 0.002
+  gyroscope_noise_density: 0.0002
+  accelerometer_random_walk: 0.0004
+  gyroscope_random_walk: 1.0e-05
+  synthesis: causal_delayed_centered_v2
+humans:
+- name: human_1
+  asset: ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/female_0/female_0.urdf
+  motion: ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/female_0/female_0_motion_data_smplx.pkl
+  appearance: female_0
+  gait_phase: 3
+  trajectory:
+    type: recorded_crowd
+    path: ${ACTIVEBENCH_ROOT}/scenes/interior_0637/episodes/trajectories/d3/humans.npz
+    sha256: e72d397f6a7827999ff05e6ef0b6698d2e016ebebe5821310516feb534fb94be
+    index: 0
+  body_radius: 0.5019077324799819
+  body_height: 1.608043785095215
+  root_height: 0.9
+- name: human_2
+  asset: ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/female_3/female_3.urdf
+  motion: ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/female_3/female_3_motion_data_smplx.pkl
+  appearance: female_3
+  gait_phase: 0
+  trajectory:
+    type: recorded_crowd
+    path: ${ACTIVEBENCH_ROOT}/scenes/interior_0637/episodes/trajectories/d3/humans.npz
+    sha256: e72d397f6a7827999ff05e6ef0b6698d2e016ebebe5821310516feb534fb94be
+    index: 1
+  body_radius: 0.5280744942439696
+  body_height: 1.6089652729034425
+  root_height: 0.9
+- name: human_3
+  asset: ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/male_1/male_1.urdf
+  motion: ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/male_1/male_1_motion_data_smplx.pkl
+  appearance: male_1
+  gait_phase: 0
+  trajectory:
+    type: recorded_crowd
+    path: ${ACTIVEBENCH_ROOT}/scenes/interior_0637/episodes/trajectories/d3/humans.npz
+    sha256: e72d397f6a7827999ff05e6ef0b6698d2e016ebebe5821310516feb534fb94be
+    index: 2
+  body_radius: 0.5912096952120749
+  body_height: 1.6952114057540895
+  root_height: 0.9
+- name: human_4
+  asset: ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/male_3/male_3.urdf
+  motion: ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/male_3/male_3_motion_data_smplx.pkl
+  appearance: male_3
+  gait_phase: 0
+  trajectory:
+    type: recorded_crowd
+    path: ${ACTIVEBENCH_ROOT}/scenes/interior_0637/episodes/trajectories/d3/humans.npz
+    sha256: e72d397f6a7827999ff05e6ef0b6698d2e016ebebe5821310516feb534fb94be
+    index: 3
+  body_radius: 0.5656627267826796
+  body_height: 1.665389771461487
+  root_height: 0.9
+editor:
+  schema: activebench_campaign_editor_v1
+  project_sha256: 665ff04838e0f4a48ae7cf7beba5ca3a658c063d054a8f5ca999dd6a4da2412d
+  startup_clearance_window_s: 30
+  collision_validation:
+    status: pending
+    clearance_verified: false
+    requires_prepare_collision: false
+    reasons:
+    - start_and_actor_sweeps_not_validated
+  difficulty_ordering: unmeasured; evaluate occlusion after edits

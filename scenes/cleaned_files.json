@@ -1,0 +1,331 @@
+{
+ "schema": "activebench_cleaned_files_v1",
+ "content_digest": "activebench_numeric_content_v1",
+ "note": "Packaged files that the published repository carries with cleaned metadata: the paths of the machine and checkout they were built in, recorded inside the file, are written in path-root notation or reduced to a file name, and two notes of a campaign document are reworded. paper_sha256 is the identity that episodes, campaign documents and the paper's plans name; sha256 is the published file; content_digest (activebench.file_identity) is the same for both. Made by the development repository's scripts/release_scene_files.py.",
+ "files": [
+  {
+   "path": "configs/campaign/extension.yaml",
+   "kind": "campaign document of the two added scenes",
+   "paper_sha256": "29bd3d0a7caf0f7295fbd666ef261140294fbc1bb6bc0e0e0a4baf4a939c1b59",
+   "sha256": "3bcf54c787c081b30a8dc88e23bb65d8e96684b84620c711f571ec9cc849b9d8",
+   "bytes": 219053,
+   "content_digest": "af8018938e39c1731c0cace70d41514f22885cdc564b36db91611eaa3e2c3dd4",
+   "metadata": "two notes reworded (a research-round path, a plan reference); the roster names RAUM by its registry key raum"
+  },
+  {
+   "path": "scenes/apartment_1/actors/2026-10-28-campaign-editor-human-circuits/gait-heading-alignment01.json",
+   "kind": "actor geometry receipt of the campaign editor",
+   "paper_sha256": "5e657ebadadd9b176ddd277250b9a124501a6b8230e2a1a143d3a29fd9d44504",
+   "sha256": "d6817255001bad0254e46c1eaec30793683bdad9d9fb0fb842cc93fbeab5af46",
+   "bytes": 198049,
+   "content_digest": "5ec1183e39a0bbe08819ca901f1fb8faa764f33ada895b94906341f4bc81927e",
+   "metadata": "5 local paths of the authoring checkout or machine: 0 to the packaged file, 5 to the file name"
+  },
+  {
+   "path": "scenes/apartment_1/actors/2026-10-28-campaign-editor-human-circuits/geometry/apartment_1/receipt.json",
+   "kind": "actor geometry receipt of the campaign editor",
+   "paper_sha256": "7bbd4fd89fc5d8c878b38c62188f2972d266072d0add6593135e830f61d4ee12",
+   "sha256": "750cc1f2f5028bd85c52bb7bd5c4282b4d55fd76708aaf1005f82518f4c4113b",
+   "bytes": 2623,
+   "content_digest": "a2b07de4a5fae89c8d1acb783c22757d670d7e33e39c3fed5d8572ff21267bb6",
+   "metadata": "6 local paths of the authoring checkout or machine: 1 to the packaged file, 5 to the file name"
+  },
+  {
+   "path": "scenes/apartment_1/collision/apartment_1-open-v2.npz",
+   "kind": "collision proxy",
+   "paper_sha256": "f7b6b9f5149e65484308b7606f0efc90ee25db9bd175d15f1be88c0e170e7e14",
+   "sha256": "61ac7e2f48704581454d2e7a4cb6db4455deb4ebf6aa6b41b24100d06ef8102d",
+   "bytes": 86363,
+   "content_digest": "379f96174bbeddbfae9b59e916a1ecd205c9c8f15b4ad14f0f07fa29e3a3d145",
+   "metadata": "source.npy: 18 path strings in path-root notation (the source block of the receipt next to it); every other member byte-identical"
+  },
+  {
+   "path": "scenes/apartment_1/collision/apartment_1-rebuilt-v1.npz",
+   "kind": "collision proxy",
+   "paper_sha256": "3632925f5297baf497b1e352cfa250d007f4d500d627f3f43e5bdff24e80c0d6",
+   "sha256": "226cc05404a5cc53e6e83f84865f3d0832ab7cdfb0625df13c232ac3521499dc",
+   "bytes": 56165,
+   "content_digest": "149cf19678e939a90c0897ddbf9a106ec279767c47dfd226ca02e945e1561e7f",
+   "metadata": "source.npy: 18 path strings in path-root notation (the source block of the receipt next to it); every other member byte-identical"
+  },
+  {
+   "path": "scenes/apartment_1/collision/apartment_1-rebuilt-v1.receipt.json",
+   "kind": "build receipt of the collision proxy",
+   "paper_sha256": "18e0333706cf29e90a26baf6fee4f9635d8e543a5cf2418fc9c57f29443bf70d",
+   "sha256": "324da65ec9620f1fdc00527c0db3c182699fcf7b84690fc97de18ef5ff1003a4",
+   "bytes": 51152,
+   "content_digest": "b133298a98066e95feb2f98f71dddd905c6fb07d9b9afb4662dc4eb833da859b",
+   "metadata": "9 local paths of the authoring checkout or machine: 1 to the packaged file, 8 to the file name"
+  },
+  {
+   "path": "scenes/apartment_1/collision/apartment_1-v5-open-v2.npz",
+   "kind": "collision proxy",
+   "paper_sha256": "a2ce05cb1e5635231c6791608964de886e94f536ce4912edc8256f53dd66725c",
+   "sha256": "294792228f9fef3173266fa8bf91e994c5d019b305ee3f93f6c024c79bf0bff3",
+   "bytes": 85551,
+   "content_digest": "fb47370fa41edb70aec40c4d99c586756c89a88d95e492fde911db0a2af3248e",
+   "metadata": "source.npy: 18 path strings in path-root notation (the source block of the receipt next to it); every other member byte-identical"
+  },
+  {
+   "path": "scenes/apartment_1/collision/apartment_1_sealed_v1-open-v2.npz",
+   "kind": "collision proxy",
+   "paper_sha256": "5c2167748eaeacb982844c5448398238604a490c16554ddd3e13849576584399",
+   "sha256": "678bd32c740615f2e9588ca163bdcbacb0fd199bc21b179e6b73c85904ba9dbd",
+   "bytes": 91994,
+   "content_digest": "d0bdee8377fe78ee4d749976d02045321fe2a8d9c53033005e1626bf6076a124",
+   "metadata": "source.npy: 18 path strings in path-root notation (the source block of the receipt next to it); every other member byte-identical"
+  },
+  {
+   "path": "scenes/apartment_1/collision/apartment_1_sealed_v2-open-v2.npz",
+   "kind": "collision proxy",
+   "paper_sha256": "437e960cdb99dba64da82cea7f7cc6ca7aa3a4919cb398931b9ae9f2bdf82ef2",
+   "sha256": "143a133e9817f84f3ac48380bf95ae6b285b7f7fe42ac5970667c53929f11f41",
+   "bytes": 91988,
+   "content_digest": "d0bdee8377fe78ee4d749976d02045321fe2a8d9c53033005e1626bf6076a124",
+   "metadata": "source.npy: 18 path strings in path-root notation (the source block of the receipt next to it); every other member byte-identical"
+  },
+  {
+   "path": "scenes/apartment_1/collision/apartment_1_sealed_v4-open-v2.npz",
+   "kind": "collision proxy",
+   "paper_sha256": "c2952672df34f1c8799338000889afc7240ac70a6d6cdea7f672fc1a51ba2333",
+   "sha256": "c8350ef66b2564b4275b550e6e28c1a488b753fa30243a527bb0431c2812bb2d",
+   "bytes": 93656,
+   "content_digest": "c0c93bd61a428412b8566c22eaa6b22d0318b2e3338384d3f5d685e202f957d3",
+   "metadata": "source.npy: 18 path strings in path-root notation (the source block of the receipt next to it); every other member byte-identical"
+  },
+  {
+   "path": "scenes/apartment_1/collision/apartment_1_sealed_v5-open-v2.npz",
+   "kind": "collision proxy",
+   "paper_sha256": "76325b9a3af6cb06bd0c0138d7c3dda841805cffdf7330bec1849cd44a139845",
+   "sha256": "aaa286c807d14c0e5203ed449a6f67a67191b6e2d01c0aa391733ba4ab357523",
+   "bytes": 85573,
+   "content_digest": "fb47370fa41edb70aec40c4d99c586756c89a88d95e492fde911db0a2af3248e",
+   "metadata": "source.npy: 18 path strings in path-root notation (the source block of the receipt next to it); every other member byte-identical"
+  },
+  {
+   "path": "scenes/interior_0007/actors/2026-10-28-campaign-editor-human-circuits/gait-heading-alignment01.json",
+   "kind": "actor geometry receipt of the campaign editor",
+   "paper_sha256": "5e657ebadadd9b176ddd277250b9a124501a6b8230e2a1a143d3a29fd9d44504",
+   "sha256": "d6817255001bad0254e46c1eaec30793683bdad9d9fb0fb842cc93fbeab5af46",
+   "bytes": 198049,
+   "content_digest": "5ec1183e39a0bbe08819ca901f1fb8faa764f33ada895b94906341f4bc81927e",
+   "metadata": "5 local paths of the authoring checkout or machine: 0 to the packaged file, 5 to the file name"
+  },
+  {
+   "path": "scenes/interior_0007/actors/2026-10-28-campaign-editor-human-circuits/geometry/interior_0007/receipt.json",
+   "kind": "actor geometry receipt of the campaign editor",
+   "paper_sha256": "ba797084c850fb15467b04715a1ed834b3ac47d25729d5cb8e7a4b8269545507",
+   "sha256": "4bb3709913f7d0075ceee2b6997b38e09ac44edaea1c2be24e2c7181a8c51746",
+   "bytes": 5602,
+   "content_digest": "c2e0ce4a05ac846421c8410c215fe725ba74c80ef878b5020bb233a40558304f",
+   "metadata": "8 local paths of the authoring checkout or machine: 2 to the packaged file, 6 to the file name"
+  },
+  {
+   "path": "scenes/interior_0007/collision/interior_0007-rebuilt-v1.npz",
+   "kind": "collision proxy",
+   "paper_sha256": "3a276723951d07286f0c1510a2ba12f2ca439938764752509b6c61bdd901f845",
+   "sha256": "b45838a5a6c8f6212a0141dfc4a338ff2f868c587d3e9423db92eb6bba04b8a5",
+   "bytes": 1023662,
+   "content_digest": "56ae309c6fb677bc1732da005c90b15c3bc85642c903e8d3582ae16f1fcbfe79",
+   "metadata": "source.npy: 20 path strings in path-root notation (the source block of the receipt next to it); every other member byte-identical"
+  },
+  {
+   "path": "scenes/interior_0007/collision/interior_0007-rebuilt-v1.receipt.json",
+   "kind": "build receipt of the collision proxy",
+   "paper_sha256": "9b48e8ffeeb80dfb3c54e68b7618355104a7c1e62c2923f145066938b0c04508",
+   "sha256": "10adf8430d8872a81b78820ed5de4cc876c86f4c0c6196a08012228c22dfc005",
+   "bytes": 164486,
+   "content_digest": "7cdbf26303126433ef2de764cf75d3e3640abc4ca2e1987ebaa329e2efe4f900",
+   "metadata": "9 local paths of the authoring checkout or machine: 1 to the packaged file, 8 to the file name"
+  },
+  {
+   "path": "scenes/interior_0007/collision/interior_0007-rebuilt-v3.npz",
+   "kind": "collision proxy",
+   "paper_sha256": "b17e3adcc3f675082e02a18d8032bb9a21015f32884117dc68631259b876caf6",
+   "sha256": "32d8b4922d97340c944a98e52bee2894337ce0179afa68de33845ef50e7aa4a3",
+   "bytes": 872551,
+   "content_digest": "d623d024a769afda68f029d939ca7461be0d9a6a93726f1471783f0b98aa6307",
+   "metadata": "source.npy: 20 path strings in path-root notation (the source block of the receipt next to it); every other member byte-identical"
+  },
+  {
+   "path": "scenes/interior_0007/collision/interior_0007-rebuilt-v4.npz",
+   "kind": "collision proxy",
+   "paper_sha256": "c8709cfa937d2937c6d1250746096c1ced81f744bcacf6690b4047ae9e7d02d9",
+   "sha256": "c79910a9ed11ebde65a8817324e94d2ca4a325b5d554bffe26a9be38f0089ef2",
+   "bytes": 1075904,
+   "content_digest": "39642a29e6ce405eece21870c46941165757d199fad0b583580f3ae69c64196a",
+   "metadata": "source.npy: 20 path strings in path-root notation (the source block of the receipt next to it); every other member byte-identical"
+  },
+  {
+   "path": "scenes/interior_0007/collision/interior_0007-rebuilt-v5.npz",
+   "kind": "collision proxy",
+   "paper_sha256": "8239de7f7658cffaa26a48d805d7f3b597a2a49a2b61e5e3d25879fcb31f9858",
+   "sha256": "e00bdc067afd313112640958eeb706ad9090a3215f35a58d5f72ffb1f1713bf7",
+   "bytes": 621377,
+   "content_digest": "b1ebab4515d5f2c425067693dedd42d7bd74c0e433d52ed51a72e01cd2f262af",
+   "metadata": "source.npy: 20 path strings in path-root notation (the source block of the receipt next to it); every other member byte-identical"
+  },
+  {
+   "path": "scenes/interior_0044/actors/2026-10-28-campaign-editor-human-circuits/gait-heading-alignment01.json",
+   "kind": "actor geometry receipt of the campaign editor",
+   "paper_sha256": "5e657ebadadd9b176ddd277250b9a124501a6b8230e2a1a143d3a29fd9d44504",
+   "sha256": "d6817255001bad0254e46c1eaec30793683bdad9d9fb0fb842cc93fbeab5af46",
+   "bytes": 198049,
+   "content_digest": "5ec1183e39a0bbe08819ca901f1fb8faa764f33ada895b94906341f4bc81927e",
+   "metadata": "5 local paths of the authoring checkout or machine: 0 to the packaged file, 5 to the file name"
+  },
+  {
+   "path": "scenes/interior_0044/actors/2026-10-28-campaign-editor-human-circuits/geometry/interior_0044/receipt.json",
+   "kind": "actor geometry receipt of the campaign editor",
+   "paper_sha256": "4adc7b0d48dc852edcc1abdb81627e679fee34318b036cbcf01b1767be6f0810",
+   "sha256": "2dc18a1f0320155c7ec24111fd6d4894dda0b39e1923b34f924339be09cb574d",
+   "bytes": 5610,
+   "content_digest": "488984cb0b19c8259ba6965b4c5a3ed91ae7d0c356e7c0b90f8f8dc522054904",
+   "metadata": "8 local paths of the authoring checkout or machine: 2 to the packaged file, 6 to the file name"
+  },
+  {
+   "path": "scenes/interior_0044/collision/interior_0044-rebuilt-v1.npz",
+   "kind": "collision proxy",
+   "paper_sha256": "5c676d4392983175685b2d89dc36a25fc6e0e7a8bce5d01a69a737469aa096ae",
+   "sha256": "a9f12d0e5a29ca61a137902f340fab497f5b86665a8ce42f13751894134aa7fa",
+   "bytes": 784525,
+   "content_digest": "cbf4d8c8c8822df7ae2cebb4dbe9e090e1804327851f388c32cdd2ef410315a4",
+   "metadata": "source.npy: 20 path strings in path-root notation (the source block of the receipt next to it); every other member byte-identical"
+  },
+  {
+   "path": "scenes/interior_0044/collision/interior_0044-rebuilt-v1.receipt.json",
+   "kind": "build receipt of the collision proxy",
+   "paper_sha256": "2f1011c11c23da168b0436d28e520e822eb67b3aa6d1f344b7be4563f4f7d98a",
+   "sha256": "b584089b8d1a92d28367c8a49a64d54b3bcab65dfdb75280a5d8c04c67f1ce8a",
+   "bytes": 267153,
+   "content_digest": "47f9ab609fe4b802bb35037027ad745e796e50b57ad2d5259343bf300ceea1c6",
+   "metadata": "9 local paths of the authoring checkout or machine: 1 to the packaged file, 8 to the file name"
+  },
+  {
+   "path": "scenes/interior_0044/collision/interior_0044-rebuilt-v2.npz",
+   "kind": "collision proxy",
+   "paper_sha256": "3da5169aad3073e5c54a0ae96dca25e47073a052240db3d6718e755f5db0a0e5",
+   "sha256": "80a304a72ed2df3b09a69138ebc3a597fa3aa4ff1c2229437c32b1aa633e8c03",
+   "bytes": 1409040,
+   "content_digest": "61642976fe301cb97e4e6a912b3e5f5a58301db602d4ab250fd8c09b3173dda8",
+   "metadata": "source.npy: 20 path strings in path-root notation (the source block of the receipt next to it); every other member byte-identical"
+  },
+  {
+   "path": "scenes/interior_0044/collision/interior_0044-rebuilt-v3.npz",
+   "kind": "collision proxy",
+   "paper_sha256": "0f120bc8a6fc45bfa2dc011635255cf9bd373e88d7b611c69fd3868ea437d8e5",
+   "sha256": "b24f3180450ecae235d773f6a18cba4ab2e34fe1039fef310603d5d8b882df44",
+   "bytes": 1141836,
+   "content_digest": "583786a9c1233422a2fe2287bd29900b6becfd31da47196fe380f29c85b8053f",
+   "metadata": "source.npy: 20 path strings in path-root notation (the source block of the receipt next to it); every other member byte-identical"
+  },
+  {
+   "path": "scenes/interior_0637/actors/2026-11-11-scene-extension/geometry-sealed-v2-box/interior_0637/receipt.json",
+   "kind": "actor geometry receipt of the campaign editor",
+   "paper_sha256": "27de97b5d4217c76640f4f4a70c31ce2c4baa936d7e94a352cc62aba721694a7",
+   "sha256": "928ed223146312a8c0f5858f737035e41abc3d3a645669352cdf23f284cd0287",
+   "bytes": 5725,
+   "content_digest": "f2bbcbd23d7ad1f6d79fb694a54cf226b326185f1c49e54ea93d41a57b1f93f2",
+   "metadata": "8 local paths of the authoring checkout or machine: 2 to the packaged file, 6 to the file name"
+  },
+  {
+   "path": "scenes/interior_0637/collision/interior_0637-sealed-v2.npz",
+   "kind": "collision proxy",
+   "paper_sha256": "f29f5a6b4aa235c885a7503ab0353361aa87e88c99dfb4721efbc6ad84317c67",
+   "sha256": "34c8e94977242edffdff3f300d4b6a451f2d034b620dad255fc62a72f6eb26ee",
+   "bytes": 313336,
+   "content_digest": "5751a1708269f592504a9f077c9a973476c31d43cfda1ca9d0410064aaa920c9",
+   "metadata": "source.npy: 20 path strings in path-root notation (the source block of the receipt next to it); every other member byte-identical"
+  },
+  {
+   "path": "scenes/interior_0637/collision/interior_0637-sealed-v2.receipt.json",
+   "kind": "build receipt of the collision proxy",
+   "paper_sha256": "23e7dc53e110020afe42ad5dd0045c46f54a2f46c64cca27471c76f564f1d9f3",
+   "sha256": "55cc7c33151b36c95a3af244e448323d84db6aedf0572018eccb962a765325c9",
+   "bytes": 432077,
+   "content_digest": "e3cbee454e576910c5371ddca2fe0e29181ec2bf4c11ecf9bb36017ba64a9a30",
+   "metadata": "2 local paths of the authoring checkout or machine: 1 to the packaged file, 1 to the file name"
+  },
+  {
+   "path": "scenes/mp3d_17DRP5sb8fy/actors/2026-10-27-campaign-editor-route-levels/geometry-fine01/mp3d_17DRP5sb8fy/receipt.json",
+   "kind": "actor geometry receipt of the campaign editor",
+   "paper_sha256": "67908536b54cbc0479ab6b0c824d100bded60392d69ef8e4b1d25c178bb156f5",
+   "sha256": "80c994175372caace13a27e3685309a9f187e131715e93bb30dbfb1305c8a427",
+   "bytes": 1648,
+   "content_digest": "82460c2a7ffb6db5517174b6de3e13ee652d2e06946751b26689ebb0a2f2b30e",
+   "metadata": "1 local paths of the authoring checkout or machine: 0 to the packaged file, 1 to the file name"
+  },
+  {
+   "path": "scenes/mp3d_17DRP5sb8fy/actors/2026-10-28-campaign-editor-human-circuits/gait-heading-alignment01.json",
+   "kind": "actor geometry receipt of the campaign editor",
+   "paper_sha256": "5e657ebadadd9b176ddd277250b9a124501a6b8230e2a1a143d3a29fd9d44504",
+   "sha256": "d6817255001bad0254e46c1eaec30793683bdad9d9fb0fb842cc93fbeab5af46",
+   "bytes": 198049,
+   "content_digest": "5ec1183e39a0bbe08819ca901f1fb8faa764f33ada895b94906341f4bc81927e",
+   "metadata": "5 local paths of the authoring checkout or machine: 0 to the packaged file, 5 to the file name"
+  },
+  {
+   "path": "scenes/mp3d_17DRP5sb8fy/actors/2026-10-28-campaign-editor-human-circuits/geometry-finer/mp3d_17DRP5sb8fy/receipt.json",
+   "kind": "actor geometry receipt of the campaign editor",
+   "paper_sha256": "af889e40834c0b64c27b3cf25c961c98bb71e1a2cdc0d6c7efa4c6ed9e897e51",
+   "sha256": "39c11983c09bd0015c7e65045ab36ab71746d3fe72584dd6d881f0295f006e02",
+   "bytes": 2685,
+   "content_digest": "12b919faa6a49492e1358409dc1d94a2eb98210a39912aaedffc1b60a4c51550",
+   "metadata": "6 local paths of the authoring checkout or machine: 1 to the packaged file, 5 to the file name"
+  },
+  {
+   "path": "scenes/mp3d_17DRP5sb8fy/collision/mp3d-fine015.npz",
+   "kind": "collision proxy",
+   "paper_sha256": "95bc6adc74b93b9672bf0263ffc78a593d9cd300186c99abfa763213528618cb",
+   "sha256": "d797d30e052e132ef37a8fe99f7586adae49fd71f15693d5bbe801028e19d45c",
+   "bytes": 1600495,
+   "content_digest": "518963b25582b7aa49e2e23da59fe156d69e0de3de069c5a2c97d15642151e88",
+   "metadata": "source.npy: 20 path strings in path-root notation (the source block of the receipt next to it); every other member byte-identical"
+  },
+  {
+   "path": "scenes/mp3d_17DRP5sb8fy/collision/mp3d_17DRP5sb8fy-rebuilt-v1.npz",
+   "kind": "collision proxy",
+   "paper_sha256": "8a9f509376f0067c253f553a0db9de75f61706cc9c704d1c9430c4ba2c22ba40",
+   "sha256": "977370161ec86274c1b5ecc92b2027ff0fba0eb4625018011cf056d2e9eb5602",
+   "bytes": 96178,
+   "content_digest": "eced2ce3149127a24f0c5314fbab660732c2fa9e1280ffefa71dc4904fe833af",
+   "metadata": "source.npy: 20 path strings in path-root notation (the source block of the receipt next to it); every other member byte-identical"
+  },
+  {
+   "path": "scenes/mp3d_17DRP5sb8fy/collision/mp3d_17DRP5sb8fy-rebuilt-v1.receipt.json",
+   "kind": "build receipt of the collision proxy",
+   "paper_sha256": "e350b013d36094781247fbdc67bcd3efe62058b60db709edeb3e704441f6bc87",
+   "sha256": "057e96bb260f7587de4632dd1d98b428a54fb7da96eb1f3229fa7f4792aea12c",
+   "bytes": 68008,
+   "content_digest": "d40b0f4c5865556d446ab36e70f03f60eb95046122c1b0ce616d5186180613d3",
+   "metadata": "9 local paths of the authoring checkout or machine: 1 to the packaged file, 8 to the file name"
+  },
+  {
+   "path": "scenes/skokloster-castle/actors/2026-11-11-scene-extension/geometry-mesh-v1b/skokloster-castle/receipt.json",
+   "kind": "actor geometry receipt of the campaign editor",
+   "paper_sha256": "053ff4e9731478def8fba510874b37de64f32ab8cae565ea07aa16bf454e996c",
+   "sha256": "70f25deac6923a3986cbad52d6e5b788966b10b6f9c358bcb69750af3c52913d",
+   "bytes": 2684,
+   "content_digest": "a8145d1215627d41f73a3832862ec4860e0ffbe4e533185cbbc636d21b63f403",
+   "metadata": "6 local paths of the authoring checkout or machine: 1 to the packaged file, 5 to the file name"
+  },
+  {
+   "path": "scenes/skokloster-castle/collision/skokloster-castle-metric-v1.npz",
+   "kind": "collision proxy",
+   "paper_sha256": "97c4f1343393a42fafb4704868906cbe51f5bc85721d30180f7f00263ea6d91e",
+   "sha256": "3e3e6e331ad2f6a8325c809467c346e1c3e42c4af7fa1fba1abf7f80b104cdf6",
+   "bytes": 227775,
+   "content_digest": "5bc841896cc0af900803cc6034237c283cf6566cf7207d4fcd558e5c4eaccd13",
+   "metadata": "source.npy: 16 path strings in path-root notation (the source block of the receipt next to it); every other member byte-identical"
+  },
+  {
+   "path": "scenes/skokloster-castle/collision/skokloster-castle-metric-v1.receipt.json",
+   "kind": "build receipt of the collision proxy",
+   "paper_sha256": "82f2f35172ebae0fcaf354540e7f90792ef1c7c384c54d326a297d9f5eb49269",
+   "sha256": "c49b2d2e002ccfe2f9b055cca39b37e0a5ec62022489167c90b33d2fba25fad8",
+   "bytes": 503436,
+   "content_digest": "f401f76211a3a3469cef4925dbcb4bbbff56e1478409e3186703c0e5eec1ca99",
+   "metadata": "2 local paths of the authoring checkout or machine: 1 to the packaged file, 1 to the file name"
+  }
+ ]
+}

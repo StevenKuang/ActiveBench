@@ -1,0 +1,49 @@
+# Optional settings of the registered methods (the --method-config of `campaign-ros`). Available names:
+# python -m activebench methods.
+schema_version: 1
+methods:
+  random: {agent: random, environment: inline, options: {}}
+  # Adapter revisions of the released MAGICIAN and ActiveGAMER (docs/METHODS.md).
+  magician-adapter-v3:
+    agent: magician-adapter-v3
+    environment: magician
+    # Released planner unchanged; adapter v3: start-anchored lattice, camera update from the executed pose.
+    version: shiyao-li/MAGICIAN@1aad178728910d0a514a7c69b09f339fa558223f+released_beam_mesh_v3
+    options: {beam_width: 10, beam_steps: 10}
+  activegamer-adapter-v2:
+    agent: activegamer-adapter-v2
+    environment: activegamer
+    # Released loop unchanged; adapter v2: the released configuration of the scene's dataset (resolved per cell).
+    version: oppo-us-research/ActiveGAMER@2b6dfebc1048cc25961823e9a6ca441fe2d03db3+published_loop_v2+activebench_fix1
+    options: {config_family: released_dataset}
+  # Public-interface adapters. The method's released loop or selector runs unchanged behind its own public entry
+  # points; the adapter translates observations, poses and the acquisition deadline only. Released safety margins
+  # are never lowered.
+  random-public-v1: {agent: random-public-v1, environment: inline, version: activebench.baselines.RandomAgent+public_interface_v1, options: {}}
+  activegs-native-loop-v1:
+    agent: activegs-native-loop-v1
+    environment: activegs
+    version: dmar-bonn/active-gs@558121a00b2eca84d9851a609e99ebb8e26ea2d8+native_loop_v1
+    options: {execution_pose_feedback: observed_pose_v1}
+  r3con-pano-native-loop-v1:
+    agent: r3con-pano-native-loop-v1
+    environment: r3con
+    version: third_party/r3con (upstream c3f5778)+confidence_pano+native_loop_v1
+    options: {execution_pose_feedback: observed_pose_v1}
+  gavis-public-api-v1:
+    agent: gavis-public-api-v1
+    environment: gavis
+    version: xsj01/gavis@85a7197ccc6dafd48feb6655706eb8dd9bef3eff+public_api_v1
+    options: {single_center_extent_fallback: true, train_iterations: 3500}
+  fisherrf-public-api-v1:
+    agent: fisherrf-public-api-v1
+    environment: fisherrf
+    version: FisherRF+public_api_v1
+    options: {}
+  # TRACE (Zheng et al., arXiv 2608.02304): ergodic horizon planning; released loop, adapter src/activebench/adapters/trace.py.
+  # Local environment `trace` (= activegs stack + TRACE's pinned requirements).
+  trace:
+    agent: trace
+    environment: trace
+    version: spikelab-jhu/trace-active-reconstruction@17364d424437958f6b7cc2247bf51262d1a77a27+published_horizon_loop_v1
+    options: {}

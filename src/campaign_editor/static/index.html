@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ActiveBench · Campaign studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/","@sparkjsdev/spark":"https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.1.0/dist/spark.module.min.js"}}</script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand"><span class="brand-mark">A<span>↗</span></span><div><strong>ActiveBench</strong><span class="subtitle">CAMPAIGN STUDIO</span></div></div>
+    <div class="project-title"><div class="project-name-row"><input id="project-name" aria-label="Campaign name" placeholder="Campaign name"><span id="save-state" class="pill">Loading…</span></div><div id="document-path" class="document-path" title="Current configuration">Opening workspace…</div></div>
+    <div class="header-actions"><button id="open-project" title="Open a configuration (Ctrl+O)">Open…</button><button id="reload-project" title="Reload the current configuration">Reload</button><button id="save-project" title="Save changes (Ctrl+S)">Save</button><button id="save-project-as" title="Save to a new configuration (Ctrl+Shift+S)">Save as…</button><button id="export-project" class="primary">Export campaign <span>↗</span></button></div>
+  </header>
+  <main class="studio">
+    <aside id="scene-sidebar" class="scene-sidebar" aria-label="Scenes sidebar">
+      <div class="section-heading"><h1>Scenes</h1><span id="scene-count" class="muted"></span></div>
+      <p class="small muted">One shared start and evaluation catalog. Four independent conditions per scene.</p>
+      <input id="scene-filter" type="search" placeholder="Find a scene…" aria-label="Find a scene">
+      <div id="scene-list" class="scene-list" role="listbox" aria-label="Campaign scenes"></div>
+      <details class="campaign-settings" open><summary>Campaign settings</summary>
+        <label>Acquisition budget <span class="input-unit"><input id="budget" type="number" min="1" step="1"><span>s</span></span></label>
+        <div class="two-columns"><label>Seed<input id="seed" type="number" min="0" step="1"></label><label>Path seed<input id="trajectory-seed" type="number" min="0" step="1"></label></div>
+        <label>Methods <span class="muted small">one ID per line</span><textarea id="methods" rows="4" spellcheck="false"></textarea></label>
+        <p id="matrix-summary" class="small"></p>
+      </details>
+      <div class="sidebar-note"><span class="dot"></span> Local workspace<p>Saved edits become a reproducible campaign bundle. Original experiments stay intact.</p></div>
+    </aside>
+    <section class="workspace">
+      <div class="workspace-heading">
+        <div class="workspace-title"><span id="scene-type" class="eyebrow">SCENE WORKSPACE</span><h2 id="scene-title">Choose a scene</h2></div>
+        <div class="workspace-actions">
+          <div class="layout-controls" role="group" aria-label="Workspace panels">
+            <button id="toggle-scenes" type="button" class="layout-toggle" aria-expanded="true" aria-controls="scene-sidebar" aria-label="Hide Scenes sidebar" title="Hide Scenes sidebar"><span aria-hidden="true" class="layout-toggle-icon">◧</span><span data-layout-label>Hide scenes</span></button>
+            <button id="toggle-inspector" type="button" class="layout-toggle" aria-expanded="true" aria-controls="inspector-sidebar" aria-label="Hide Inspector sidebar" title="Hide Inspector sidebar"><span aria-hidden="true" class="layout-toggle-icon">◨</span><span data-layout-label>Hide inspector</span></button>
+            <button id="open-simulator-preview" type="button" class="layout-toggle" aria-haspopup="dialog" aria-controls="paired-preview-dialog">Simulator preview</button>
+          </div>
+          <div class="tool-group"><button id="refresh-motion">Refresh motion</button><button id="load-geometry">Load navigation mesh</button></div>
+        </div>
+      </div>
+      <div id="difficulty-tabs" class="difficulty-tabs" aria-label="Difficulty condition">
+        <button data-difficulty="d0"><b>00</b><span>Static</span></button><button data-difficulty="d1"><b>01</b><span>Dynamic · low</span></button><button data-difficulty="d2"><b>02</b><span>Dynamic · medium</span></button><button data-difficulty="d3"><b>03</b><span>Dynamic · high</span></button>
+      </div>
+      <div class="viewport-shell">
+        <div id="viewport" tabindex="0" aria-label="Interactive three dimensional scene editor"></div>
+        <div class="viewport-toolbar"><div class="tool-group"><button id="undo-edit" title="Undo edit (Ctrl+Z)" disabled>Undo</button><button id="redo-edit" title="Redo edit (Ctrl+Shift+Z)" disabled>Redo</button><button id="tool-edit" class="active" title="Select and drag handles; WASD, Q down / E up, right drag to look, middle drag to pan, wheel to fly">Edit</button><button id="tool-heading" title="Rotate the selected camera heading">Heading</button><button id="tool-place" title="Click scene surface or ground plane to place">Place on scene</button></div><div class="tool-group"><button id="load-visual" class="active" title="Show the original 3DGS or mesh scene; retry if unavailable">Scene</button><button id="navigation-view" title="Show navigation mesh and grid over the scene">Navigation overlay</button><button id="interior-view" title="Cut the Gaussian scene ceiling and outer cloud for interior editing" hidden>Interior view</button><button id="start-view" title="View from the configured embodiment start">Start view</button><button id="selected-view" hidden title="View from the selected evaluation camera or cube face">View selected</button><button id="top-view">Top</button><button id="fit-view" title="Fit the full scene bounds">Fit</button></div></div>
+        <div id="appearance-status" class="appearance-status" role="status">Loading original scene…</div>
+        <div id="viewport-notice" class="viewport-notice">Loading editor modules…</div>
+        <div class="viewport-legend"><label id="mesh-shading-control" hidden title="Texture view displays baked scene colors; Lit uses source PBR materials. Simulator previews remain the reference.">Mesh <select id="mesh-shading" aria-label="Mesh shading"><option value="texture">Texture</option><option value="lit">Lit</option></select></label><label><input id="show-geometry" type="checkbox"><span class="legend-key geometry"></span>Navigation mesh</label><label><input id="show-paths" type="checkbox" checked><span class="legend-key actors"></span>Actors</label><label title="Show original textured actor models at native scale"><input id="show-actor-models" type="checkbox" checked>Models</label><label title="Show the drone illustration at the embodiment start"><input id="show-drone-model" type="checkbox" checked>Drone</label><label title="Show the drone collision radius: Body radius plus Contact margin"><input id="show-drone-bounds" type="checkbox" checked>Drone bounds</label><label title="Overlay the declared editing and collision envelopes"><input id="show-actor-volumes" type="checkbox">Volumes</label><label class="evaluation-master"><input id="show-evaluation" type="checkbox" aria-controls="evaluation-filters"><strong>Evaluation views</strong></label><button id="generate-regional" title="Generate and measure severe / clean cameras from the current scene's D1, D2 and D3 trajectories">Generate severe / clean</button><div id="evaluation-filters" class="evaluation-filters" hidden><label><input id="show-uniform" type="checkbox" checked><span class="legend-key uniform"></span>Uniform</label><label><input id="show-regional" type="checkbox" checked>Regional</label><label><input id="show-severe" type="checkbox" checked><span class="legend-key severe"></span>Severe</label><label><input id="show-clean" type="checkbox" checked><span class="legend-key clean"></span>Clean</label><label><input id="show-other" type="checkbox" checked><span class="legend-key other"></span>Other / unmeasured</label></div><span id="evaluation-view-status" class="evaluation-view-status" role="status">Evaluation views hidden.</span></div>
+        <div id="mode-hint" class="mode-hint">Click: select · Handle: move point · Shift+drag: whole path · Empty drag: orbit · WASD: move · Q/E: down/up · Right drag: look · Middle drag: pan · Wheel: fly</div>
+        <div class="axis-label">SCENE + EDITING HANDLES · Y UP · METRES · −Z CAMERA FORWARD</div>
+      </div>
+      <details id="interior-controls" class="interior-controls" hidden open>
+        <summary>Interior view · Gaussian scene</summary>
+        <div class="interior-grid">
+          <label class="interior-height">Cut height above floor (m)<div class="interior-height-inputs"><input id="interior-cut-height" type="range" min="0.2" max="10" step="0.05" value="1.9" aria-label="Interior cut height"><input id="interior-cut-height-number" type="number" min="0.2" max="10" step="0.05" value="1.9" aria-label="Interior cut height metres"></div></label>
+          <label class="check-label"><input id="interior-side" type="checkbox">Open near side</label>
+          <label>Section depth (m)<input id="interior-depth" type="number" min="0.01" step="0.1" value="0.8"></label>
+          <label>Side to open<select id="interior-face"><option value="auto">Camera side · auto</option><option value="x+">+X side</option><option value="x-">−X side</option><option value="z+">+Z side</option><option value="z-">−Z side</option></select></label>
+          <label class="check-label"><input id="interior-crop" type="checkbox" checked>Crop outer cloud</label>
+          <button id="interior-reset" type="button">Reset view bounds</button>
+        </div>
+        <details class="interior-advanced"><summary>Floor and crop bounds</summary><div class="interior-grid">
+          <label>Reference floor Y (m)<input id="interior-floor" type="number" step="0.05"></label>
+          <label>X min (m)<input id="interior-xmin" type="number" step="0.1"></label><label>X max (m)<input id="interior-xmax" type="number" step="0.1"></label>
+          <label>Z min (m)<input id="interior-zmin" type="number" step="0.1"></label><label>Z max (m)<input id="interior-zmax" type="number" step="0.1"></label>
+        </div></details>
+        <p id="interior-frame-status" class="small muted"></p>
+      </details>
+      <div class="timeline"><div class="timeline-transport"><button id="restart-time" title="Restart at the beginning" aria-label="Restart preview">↤</button><button id="step-back-time" title="Previous preview frame" aria-label="Previous frame">‹</button><button id="play-time" aria-label="Play trajectory preview">▶</button><button id="step-forward-time" title="Next preview frame" aria-label="Next frame">›</button></div><span class="small">Scene time</span><input id="time-slider" type="range" min="0" max="300" step="0.01" value="0" aria-label="Scene time"><input id="time-number" type="number" min="0" max="300" step="0.01" value="0" aria-label="Scene time seconds"><span class="muted">s</span><select id="playback-speed" aria-label="Playback speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><label class="timeline-loop"><input id="loop-time" type="checkbox" checked>Loop</label></div>
+      <div id="embodiment-model-status" class="small muted" role="status" hidden></div><div id="actor-model-status" class="small muted" role="status"></div><div id="motion-status" class="small muted" role="status"></div><div class="timeline-note small muted">Drag a point to edit it; Shift + drag moves the whole path. A normal body drag between waypoints adds one point. Editing pauses time.</div>
+    </section>
+    <aside id="inspector-sidebar" class="inspector" aria-label="Inspector sidebar">
+      <div class="inspector-tabs" role="tablist"><button data-tab="actors" class="active">Occluders</button><button data-tab="start">Embodiment</button><button data-tab="evaluation">Evaluation</button></div>
+      <div id="inspector-content" class="inspector-content"></div>
+    </aside>
+    <section class="activity"><div><span id="activity-led" class="dot"></span><strong id="activity-title">Starting studio</strong><span id="activity-detail" class="small muted"></span></div><button id="show-jobs">Activity <span id="job-count">0</span></button></section>
+  </main>
+  <dialog id="jobs-dialog"><div class="dialog-heading"><h2>Activity & validation</h2><button data-close-dialog aria-label="Close">×</button></div><p class="muted small">Simulator operations run in one serial queue. Sampling shortfalls and failed checks remain visible.</p><div id="job-list"></div></dialog>
+  <dialog id="actor-assets-dialog" class="actor-assets-dialog" aria-labelledby="actor-assets-title" aria-describedby="actor-assets-description"><div class="dialog-heading"><h2 id="actor-assets-title">Browse dynamic actor assets</h2><button id="close-actor-assets" data-close-dialog aria-label="Close asset browser">×</button></div><div class="metric-choice" role="tablist" aria-label="Actor asset kind"><button data-asset-gallery-kind="object" role="tab">Objects</button><button data-asset-gallery-kind="human" role="tab">Humans · rest pose</button></div><div class="actor-assets-filters"><label class="actor-assets-search-label">Search models<input id="actor-assets-search" type="search" aria-label="Search asset models" placeholder="Model name, file or source…"></label><label class="check-label"><input id="actor-assets-show-untextured" type="checkbox">Show untextured</label></div><p id="actor-assets-description" class="small muted"></p><div id="actor-assets-grid" class="actor-assets-grid" role="listbox" aria-label="Original actor asset appearances"></div><div class="actor-assets-footer"><label id="actor-assets-variant-control" hidden>Native variant<select id="actor-assets-variant" aria-label="Selected asset native variant"></select></label><p id="actor-assets-selection" class="small muted" role="status"></p><div class="button-row"><button data-close-dialog>Cancel</button><button id="use-actor-asset" class="primary">Use selected asset</button></div></div></dialog>
+  <dialog id="paired-preview-dialog" class="paired-preview-dialog" aria-labelledby="paired-preview-title" aria-describedby="paired-preview-caption paired-preview-note">
+    <div class="dialog-heading"><h2 id="paired-preview-title">Simulator preview</h2><button id="close-paired-preview" data-close-dialog aria-label="Close simulator preview">×</button></div>
+    <div class="paired-preview-tools"><button id="render-preview" class="primary">Render paired frame</button><div class="tool-group"><button id="preview-lightbox-fit" class="active" aria-pressed="true">Fit to window</button><button id="preview-lightbox-native" aria-pressed="false">100% · original pixels</button></div><span class="small muted">Click an image to switch Fit / 100%.</span></div>
+    <p id="paired-preview-caption" class="small" role="status">Render the selected evaluation camera or the embodiment start.</p>
+    <p id="paired-preview-note" class="small muted">Rendered snapshot. Edits and timeline changes do not rerender these images.</p>
+    <div id="preview-lightbox-scroll" class="preview-lightbox-scroll" tabindex="0" aria-label="Simulator preview images; scroll at original pixel size">
+      <div id="simulator-preview-empty" class="simulator-preview-empty" role="status">Render a paired frame to compare the dynamic scene, clean scene and occlusion mask.</div>
+      <div id="preview-lightbox-images" class="preview-lightbox-images">
+        <figure><img id="rgb-preview" alt="Dynamic simulator RGB preview" role="button" tabindex="0" aria-label="Toggle fit or original pixel size for simulator images" hidden><figcaption>Dynamic RGB</figcaption></figure>
+        <figure><img id="clean-preview" alt="Clean simulator RGB preview" role="button" tabindex="0" aria-label="Toggle fit or original pixel size for simulator images" hidden><figcaption>Clean RGB</figcaption></figure>
+        <figure class="mask-figure"><img id="mask-preview" alt="Measured dynamic occlusion mask" role="button" tabindex="0" aria-label="Toggle fit or original pixel size for simulator images" hidden><figcaption id="mask-caption">Occlusion mask</figcaption></figure>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="file-dialog" aria-labelledby="file-dialog-title"><div class="dialog-heading"><h2 id="file-dialog-title">Open configuration</h2><button data-close-dialog aria-label="Close">×</button></div><p id="file-dialog-description" class="small muted"></p><div id="file-roots" class="file-roots"></div><label>Browse folder<div class="file-folder-row"><button id="file-parent" title="Parent folder" aria-label="Parent folder">↑</button><input id="file-folder" aria-label="Browse folder" spellcheck="false"><button id="file-go">Go</button></div></label><div id="file-list" class="file-list" role="list" aria-label="Configuration files"></div><p id="file-list-note" class="small muted"></p><label id="file-target-label">Configuration path<input id="file-target" aria-label="Configuration path" spellcheck="false" placeholder="/path/to/project.yaml"></label><p id="file-error" class="notice error" role="alert" hidden></p><div class="button-row file-dialog-actions"><button data-close-dialog>Cancel</button><button id="confirm-file" class="primary">Open</button></div></dialog>
+  <dialog id="export-options-dialog"><div class="dialog-heading"><h2>Export a reproducible campaign</h2><button data-close-dialog aria-label="Close">×</button></div><p class="small muted">The bundle freezes configurations, trajectories and evaluation poses. Prepare references and verify start clearance before running methods. Existing exports are preserved.</p><label style="margin:18px 0">Bundle name<input id="export-name" pattern="[A-Za-z0-9][A-Za-z0-9_.-]*" aria-label="Export bundle name"></label><div class="button-row"><button data-close-dialog>Cancel</button><button id="confirm-export" class="primary">Create immutable bundle</button></div></dialog>
+  <dialog id="export-dialog"><div class="dialog-heading"><h2>Campaign exported</h2><button data-close-dialog aria-label="Close">×</button></div><p>The immutable configuration bundle contains all four conditions, evaluation settings and reproducibility metadata. Its manifest records pending reference preparation and validation.</p><code id="export-path"></code><p id="export-details" class="small muted"></p><button data-close-dialog class="primary">Done</button></dialog>
+  <div id="toast" role="status" hidden></div>
+  <script>window.addEventListener('error',e=>{const n=document.getElementById('viewport-notice');if(n){n.hidden=false;n.textContent='Editor error: '+(e.message||'module failed to load')+' · Check local network access to pinned Three.js dependencies.';}});</script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

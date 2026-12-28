@@ -1,0 +1,3 @@
+scenes/**/episodes/trajectories/** linguist-generated
+results/paper.csv linguist-generated
+docker/**/locks/** linguist-generated

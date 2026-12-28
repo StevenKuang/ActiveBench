@@ -1,0 +1,34 @@
+{
+  "stages": {
+    "paths": {
+      ".gs.ply": [
+        "val/*/*.gs.ply"
+      ]
+    },
+    "default_attributes": {
+      "is_collidable": false
+    }
+  },
+  "scene_instances": {},
+  "navmesh_instances": {
+    "scene56": "val/scene56/scene56.navmesh",
+    "scene57": "val/scene57/scene57.navmesh",
+    "scene58": "val/scene58/scene58.navmesh",
+    "scene59": "val/scene59/scene59.navmesh",
+    "scene60": "val/scene60/scene60.navmesh",
+    "scene61": "val/scene61/scene61.navmesh",
+    "scene62": "val/scene62/scene62.navmesh",
+    "scene63": "val/scene63/scene63.navmesh",
+    "scene64": "val/scene64/scene64.navmesh",
+    "scene65": "val/scene65/scene65.navmesh",
+    "interior_0516_840045": "val/interior_0516_840045/interior_0516_840045.navmesh",
+    "interior_0518_839988": "val/interior_0518_839988/interior_0518_839988.navmesh",
+    "interior_0633_840123": "val/interior_0633_840123/interior_0633_840123.navmesh",
+    "interior_0635_839968": "val/interior_0635_839968/interior_0635_839968.navmesh",
+    "interior_0637_841444": "val/interior_0637_841444/interior_0637_841444.navmesh",
+    "interior_0651_841463": "val/interior_0651_841463/interior_0651_841463.navmesh",
+    "interior_0695_841526": "val/interior_0695_841526/interior_0695_841526.navmesh",
+    "interior_0733_841584": "val/interior_0733_841584/interior_0733_841584.navmesh",
+    "interior_0759_839979": "val/interior_0759_839979/interior_0759_839979.navmesh"
+  }
+}

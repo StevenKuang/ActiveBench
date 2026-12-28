@@ -1,0 +1,102 @@
+habitat:
+  scene_path: ${HABITAT_GS_ROOT}/data/scene_datasets/gs_scenes/train/interior_0044_839926/interior_0044_839926.gs.ply
+  scene_dataset_config_file: ${HABITAT_GS_ROOT}/data/scene_datasets/gs_scenes/train_activebench_noncollide.scene_dataset_config.json
+  width: 640
+  height: 480
+  hfov: 75.1781789379499
+  enable_physics: true
+  workspace_aabb:
+  - - 0.32
+    - 0.0
+    - -24.45
+  - - 21.57
+    - 7.2
+    - -1.4
+seed: 0
+trajectory_seed: 0
+start_pose:
+- 17.56363718910319
+- 0.2550433111153157
+- -5.1776903103573595
+- -0.08377580409572781
+- 0
+motion:
+  pitch_enforcement: saturate_v1
+  speed: 0.5
+  yaw_rate_deg: 60
+  pitch_rate_deg: 60
+  body_radius_m: 0.15
+  pitch_min_deg: -90
+  pitch_max_deg: 25
+episode:
+  max_captures: 100000
+  max_sim_time: 300
+  capture_cost: 0
+  capture_interval: null
+  reconstruction_interval: 0.1
+  stream_observations: true
+  provide_depth: true
+  collision: swept3d_v1
+  clock_mode: realtime_wall_v1
+  input_mode: minimal
+  realtime:
+    scheduling: overlap
+    decision_hz: 2
+    control_hz: 100
+    rgb_hz: 10
+    imu_hz: 100
+    max_source_age_s: 300.0
+    action_ttl_s: 300.0
+    max_pending_messages: 256
+    max_pending_bytes: 8388608
+    setup_timeout_s: 120
+    cleanup_grace_s: 60.0
+    cleanup_term_s: 1
+    cleanup_kill_s: 1
+    capture_persistence_policy: causal_required_async_sensor_v1
+    evaluator_writer_max_jobs: 16
+    evaluator_writer_max_bytes: 134217728
+    evaluator_mask_storage_policy: bundle_npz_v1
+    planning_state_policy: freshest_valid_anchor_v1
+    embodiment_policy: native_optional_v1
+    legacy_drain_timeout_s: 120
+    sensor_writer_max_jobs: 32
+    sensor_writer_max_bytes: 134217728
+    sensor_writer_io_workers: 16
+    evaluator_writer_io_workers: 8
+    terminal_owner_policy: inherited_no_new_privs_v2
+    storage_writer_timing_max_events: 200000
+    pose_source_age_policy: no_upper_bound_v1
+    max_rgb_queue: 3602
+    anchor_motion_policy: anchored
+  collision_config:
+    body_radius_m: 0.15
+    contact_margin_m: 0.005
+    proxy_path: ${ACTIVEBENCH_ROOT}/scenes/interior_0044/collision/interior_0044-rebuilt-v3.npz
+    proxy_sha256: 0f120bc8a6fc45bfa2dc011635255cf9bd373e88d7b611c69fd3868ea437d8e5
+  collision_response: reject_whole_action_v1
+campaign:
+  protocol: activebench-editor-ros-v1
+  scene: interior_0044
+  has_ceiling: true
+  difficulty: d0
+distractors: []
+imu:
+  frequency: 100
+  accelerometer_noise_density: 0.002
+  gyroscope_noise_density: 0.0002
+  accelerometer_random_walk: 0.0004
+  gyroscope_random_walk: 1.0e-05
+  synthesis: causal_delayed_centered_v2
+humans: []
+editor:
+  schema: activebench_campaign_editor_v1
+  project_sha256: 76058b02219dda246764863c807795c8dfb2a025b64e1fd3aac43e75b802fb8a
+  startup_clearance_window_s: 30
+  collision_validation:
+    status: pending
+    clearance_verified: false
+    requires_prepare_collision: false
+    reasons:
+    - start_and_actor_sweeps_not_validated
+  difficulty_ordering: unmeasured; evaluate occlusion after edits

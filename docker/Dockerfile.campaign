@@ -1,0 +1,215 @@
+# ActiveBench campaign image: the gs layer plus every default-campaign baseline environment and
+# the common offline evaluator (bencheval/gsplat), so one `campaign-ros` process can launch all
+# methods from one container, as on the reference machine.
+#
+#   podman build -f docker/Dockerfile.campaign --target campaign \
+#       --build-arg BASE_IMAGE=localhost/activebench-gs-<rev> \
+#       --build-arg R3CON_IMAGE=localhost/activebench-r3con-<rev> \
+#       --build-arg ACTIVEGS_IMAGE=... --build-arg ACTIVEGAMER_IMAGE=... \
+#       --build-arg FISHERRF_IMAGE=... --build-arg GAVIS_IMAGE=... --build-arg MAGICIAN_IMAGE=... \
+#       -t activebench-campaign .
+#
+# Nothing is rebuilt for the baselines: each method's env (/opt/conda/envs/<env>), upstream
+# source (/opt/methods/<repo>) and build receipts (/opt/wheels/<name>) are copied byte-for-byte
+# from its own method image (docker/methods/<name>/Dockerfile). Environments stay separate
+# prefixes; no dependency stack is merged. RAUM (registry name raum) is added by a later
+# layer, built from RAUM's repository.
+#
+# A second target, `bench`, is the benchmark image without any method environment: the gs layer
+# and the evaluator. It reads no method image (BuildKit and Podman skip the stages a target does
+# not use), so it is the image a first user builds:
+#
+#   docker build -f docker/Dockerfile.campaign --target bench \
+#       --build-arg BASE_IMAGE=activebench-gs -t activebench .
+#
+# bencheval is built here from scripts/dependencies/bencheval-{conda-explicit,pip}.txt. gsplat
+# 1.5.3 is compiled ahead of time (gsplat.csrc, sm_75-sm_120) instead of the reference machine's
+# first-use JIT build; the build asserts that the Python files the evaluator fingerprints
+# (gsplat_runtime_identity: strategy/default.py, strategy/ops.py, rendering.py) are identical to
+# the reference env. The CUDA binary is new and not assumed bit-identical to the reference.
+#
+# TORCH_HOME: the r3con, activegs and activegamer images each point TORCH_HOME at their own
+# /data/methods/<name>/torch for one file, alexnet-owt-7be5be79.pth (LPIPS); bencheval's LPIPS
+# loads the same file. The merged image uses one TORCH_HOME whose checkpoint links to the r3con
+# copy (all three weights.json entries declare the same target and sha256).
+
+ARG BASE_IMAGE=localhost/activebench-gs:latest
+ARG R3CON_IMAGE=localhost/activebench-r3con:latest
+ARG ACTIVEGS_IMAGE=localhost/activebench-activegs:latest
+ARG ACTIVEGAMER_IMAGE=localhost/activebench-activegamer:latest
+ARG FISHERRF_IMAGE=localhost/activebench-fisherrf:latest
+ARG GAVIS_IMAGE=localhost/activebench-gavis:latest
+ARG MAGICIAN_IMAGE=localhost/activebench-magician:latest
+ARG TRACE_IMAGE=localhost/activebench-trace:latest
+ARG MICROMAMBA_URL=https://micro.mamba.pm/api/micromamba/linux-64/2.3.3
+
+FROM ${R3CON_IMAGE} AS r3con
+FROM ${ACTIVEGS_IMAGE} AS activegs
+FROM ${ACTIVEGAMER_IMAGE} AS activegamer
+FROM ${FISHERRF_IMAGE} AS fisherrf
+FROM ${GAVIS_IMAGE} AS gavis
+FROM ${MAGICIAN_IMAGE} AS magician
+FROM ${TRACE_IMAGE} AS trace
+
+# ---------------------------------------------------------------- bencheval (common evaluator)
+FROM ${BASE_IMAGE} AS bencheval-build
+ARG MICROMAMBA_URL
+ARG GSPLAT_URL=https://github.com/nerfstudio-project/gsplat.git
+ARG GSPLAT_COMMIT=937e29912570c372bed6747a5c9bf85fed877bae
+ARG TORCH_CUDA_ARCH_LIST="7.5;8.0;8.6;8.9;9.0;12.0+PTX"
+ARG BUILD_JOBS=16
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      build-essential git curl bzip2 ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+RUN curl -fsSL "${MICROMAMBA_URL}" | tar -xj -C /usr/local bin/micromamba
+COPY scripts/dependencies/bencheval-conda-explicit.txt scripts/dependencies/bencheval-pip.txt /deps/
+RUN micromamba create -y -p /opt/conda/envs/bencheval --file /deps/bencheval-conda-explicit.txt \
+ && micromamba clean -afy \
+ && /opt/conda/envs/bencheval/bin/python -c "import sys; assert sys.version.startswith('3.10.20'), sys.version"
+RUN grep -v '^gsplat==' /deps/bencheval-pip.txt > /deps/bencheval-pip-no-gsplat.txt \
+ && /opt/conda/envs/bencheval/bin/python -m pip install --no-cache-dir --no-deps \
+      --extra-index-url https://download.pytorch.org/whl/cu128 -r /deps/bencheval-pip-no-gsplat.txt \
+ && /opt/conda/envs/bencheval/bin/python -c "import torch; assert torch.__version__ == '2.8.0+cu128', torch.__version__; assert torch.version.cuda == '12.8'"
+RUN git clone --recursive "${GSPLAT_URL}" /src/gsplat \
+ && git -C /src/gsplat checkout --detach "${GSPLAT_COMMIT}" \
+ && git -C /src/gsplat submodule update --init --recursive \
+ && test "$(git -C /src/gsplat rev-parse HEAD)" = "${GSPLAT_COMMIT}"
+# Build with the env's own CUDA 12.8 toolchain (as gsplat_backend.ensure_gsplat_build_env does).
+RUN P=/opt/conda/envs/bencheval; T=$P/targets/x86_64-linux; cd /src/gsplat \
+ && PATH=$P/bin:$PATH CUDA_HOME=$P CPATH=$T/include LIBRARY_PATH=$T/lib:$P/lib \
+    TORCH_CUDA_ARCH_LIST="${TORCH_CUDA_ARCH_LIST}" MAX_JOBS="${BUILD_JOBS}" BUILD_NO_CUDA=0 \
+    $P/bin/python -m pip wheel --no-cache-dir --no-build-isolation --no-deps . -w /wheels \
+ && $P/bin/python -m pip install --no-cache-dir --no-deps /wheels/gsplat-*.whl
+RUN SP=/opt/conda/envs/bencheval/lib/python3.10/site-packages/gsplat \
+ && printf '%s  %s\n' \
+      8f9cf7d5cb02999cdb3abfb85d796e6989d5249c25ed7b08ee58538a4288a622 "$SP/strategy/default.py" \
+      b30fa9e4d60a97ec619eb54d43d158d3e9dc8102c3d971acbb46da8385b53074 "$SP/strategy/ops.py" \
+      6b5e4101035031afbb26bed7e496382c7502f9d8bc7cc9a432f290674a4d9133 "$SP/rendering.py" \
+    | sha256sum -c - \
+ && CUDA_VISIBLE_DEVICES= /opt/conda/envs/bencheval/bin/python -c "from gsplat import csrc; import gsplat, lpips; print('gsplat aot', gsplat.__version__, csrc.__file__)" \
+ && /opt/conda/envs/bencheval/bin/python -m pip check \
+ && for f in $(find "$SP" -name '*.so'); do echo "$f: $(/opt/conda/envs/bencheval/bin/cuobjdump --list-elf "$f" | grep -o 'sm_[0-9]*' | sort -u | tr '\n' ' ')"; done \
+      | tee /wheels/cuda-archs.txt \
+ && for sm in sm_75 sm_80 sm_86 sm_89 sm_90 sm_120; do grep -q "$sm" /wheels/cuda-archs.txt || { echo "missing $sm"; exit 1; }; done \
+ && /opt/conda/envs/bencheval/bin/python -m pip freeze --all > /wheels/pip-freeze-image.txt
+
+# ---------------------------------------------------------------- benchmark image (no method environment)
+# The gs layer and the evaluator: flies the methods that need no environment of their own
+# (random-public-v1 and random) on all six scenes and scores them with the common
+# reconstruction. The evaluator environment is the one the campaign image gets, from the stage above.
+FROM ${BASE_IMAGE} AS bench
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      git libgomp1 libgl1 libglx0 libopengl0 libglvnd0 libegl1 libglib2.0-0t64 \
+      libx11-6 libxcb1 libxau6 libxdmcp6 libxext6 libxfixes3 libxxf86vm1 libx11-xcb1 \
+      libxcb-glx0 libxcb-dri2-0 libxcb-shm0 libdrm2 libexpat1 libudev1 libbsd0 libmd0 libcap2 \
+      zlib1g libstdc++6 libgcc-s1 \
+ && rm -rf /var/lib/apt/lists/*
+COPY --from=bencheval-build /opt/conda/envs/bencheval /opt/conda/envs/bencheval
+COPY --from=bencheval-build /wheels /opt/wheels/bencheval
+# ActiveBench at the build context's revision (replaces the base layer's copy entirely).
+RUN rm -rf /opt/activebench && mkdir -p /opt/activebench
+COPY src /opt/activebench/src
+COPY configs /opt/activebench/configs
+COPY scenes /opt/activebench/scenes
+COPY scripts /opt/activebench/scripts
+COPY docs /opt/activebench/docs
+COPY pyproject.toml README.md THIRD_PARTY.md env.sh /opt/activebench/
+COPY docker /opt/activebench/docker
+COPY docker/entrypoint.sh /usr/local/bin/activebench-env
+# The evaluator's LPIPS loads the AlexNet weights of torchvision from TORCH_HOME; they are staged in the
+# data directory (docker/fetch_weights.py), at the path the campaign image also reads.
+RUN chmod 0755 /usr/local/bin/activebench-env \
+ && mkdir -p /opt/torch-home/hub/checkpoints \
+ && ln -s /data/methods/r3con/torch/hub/checkpoints/alexnet-owt-7be5be79.pth \
+          /opt/torch-home/hub/checkpoints/alexnet-owt-7be5be79.pth
+ENV ACTIVEBENCH_ENVS_DIR=/opt/conda/envs \
+    TORCH_HOME=/opt/torch-home
+# Import smoke (no GPU): the evaluator env loads the ahead-of-time gsplat and the ActiveBench gsplat backend.
+RUN cd /tmp && CUDA_VISIBLE_DEVICES= PYTHONPATH=/opt/activebench/src /opt/conda/envs/bencheval/bin/python -B -c \
+      "import json; from activebench.eval.gsplat_backend import gsplat_runtime_identity; print(json.dumps(gsplat_runtime_identity()['files'], sort_keys=True))"
+LABEL org.activebench.image="bench" \
+      org.activebench.methods="random-public-v1 random" \
+      org.activebench.evaluator="bencheval gsplat 1.5.3 (937e2991, AOT sm_75-sm_120)"
+
+# ---------------------------------------------------------------- campaign image
+FROM ${BASE_IMAGE} AS campaign
+ENV DEBIAN_FRONTEND=noninteractive
+# Union of the runtime system libraries the method images add to the gs layer.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      git libgomp1 libgl1 libglx0 libopengl0 libglvnd0 libegl1 libglib2.0-0t64 \
+      libx11-6 libxcb1 libxau6 libxdmcp6 libxext6 libxfixes3 libxxf86vm1 libx11-xcb1 \
+      libxcb-glx0 libxcb-dri2-0 libxcb-shm0 libdrm2 libexpat1 libudev1 libbsd0 libmd0 libcap2 \
+      zlib1g libstdc++6 libgcc-s1 \
+ && rm -rf /var/lib/apt/lists/*
+# All environments arrive in ONE layer and are deduplicated there: the envs share most of their
+# bytes (same torch/CUDA wheels; measured on the reference envs: 72.5 GiB -> 40.4 GiB). Identical
+# files become hard links (docker/dedup_hardlinks.py; contents, paths and modes unchanged); a
+# later layer could not shrink the copies. Receipt: /opt/wheels/campaign-dedup.json.
+RUN --mount=type=bind,from=r3con,source=/opt,target=/m/r3con \
+    --mount=type=bind,from=activegs,source=/opt,target=/m/activegs \
+    --mount=type=bind,from=activegamer,source=/opt,target=/m/activegamer \
+    --mount=type=bind,from=fisherrf,source=/opt,target=/m/fisherrf \
+    --mount=type=bind,from=gavis,source=/opt,target=/m/gavis \
+    --mount=type=bind,from=magician,source=/opt,target=/m/magician \
+    --mount=type=bind,from=trace,source=/opt,target=/m/trace \
+    --mount=type=bind,from=bencheval-build,source=/,target=/m/bencheval \
+    --mount=type=bind,source=docker/dedup_hardlinks.py,target=/tmp/dedup_hardlinks.py \
+    set -e; mkdir -p /opt/methods /opt/wheels; \
+    for spec in r3con:R3CON activegs:active-gs activegamer:ActiveGAMER fisherrf:FisherRF \
+                gavis:gavis magician:MAGICIAN trace:trace-active-reconstruction; do \
+      env=${spec%%:*}; repo=${spec#*:}; \
+      cp -a /m/$env/conda/envs/$env /opt/conda/envs/$env; \
+      cp -a /m/$env/methods/$repo /opt/methods/$repo; \
+      cp -a /m/$env/wheels/$env /opt/wheels/$env; \
+    done; \
+    cp -a /m/bencheval/opt/conda/envs/bencheval /opt/conda/envs/bencheval; \
+    cp -a /m/bencheval/wheels /opt/wheels/bencheval; \
+    python3 /tmp/dedup_hardlinks.py --receipt /opt/wheels/campaign-dedup.json \
+      /opt/conda/envs/r3con /opt/conda/envs/activegs /opt/conda/envs/activegamer \
+      /opt/conda/envs/fisherrf /opt/conda/envs/gavis /opt/conda/envs/magician \
+      /opt/conda/envs/trace /opt/conda/envs/bencheval
+# ActiveBench at the build context's revision (replaces the base layer's copy entirely).
+RUN rm -rf /opt/activebench && mkdir -p /opt/activebench
+COPY src /opt/activebench/src
+COPY configs /opt/activebench/configs
+COPY scenes /opt/activebench/scenes
+COPY scripts /opt/activebench/scripts
+COPY docs /opt/activebench/docs
+COPY pyproject.toml README.md THIRD_PARTY.md env.sh /opt/activebench/
+COPY docker /opt/activebench/docker
+COPY docker/entrypoint.sh /usr/local/bin/activebench-env
+RUN chmod 0755 /usr/local/bin/activebench-env /opt/activebench/docker/methods/*/smoke.sh \
+ && mkdir -p /opt/torch-home/hub/checkpoints \
+ && ln -s /data/methods/r3con/torch/hub/checkpoints/alexnet-owt-7be5be79.pth \
+          /opt/torch-home/hub/checkpoints/alexnet-owt-7be5be79.pth \
+ && git config --system --add safe.directory '*' \
+ && for repo in R3CON active-gs ActiveGAMER FisherRF gavis MAGICIAN trace-active-reconstruction; do \
+      git -C /opt/methods/$repo update-index -q --refresh || true; done \
+ && test -z "$(git -C /opt/methods/R3CON status --porcelain)" \
+ && test -z "$(git -C /opt/methods/active-gs status --porcelain)" \
+ && test -z "$(git -C /opt/methods/trace-active-reconstruction status --porcelain)" \
+ && test -z "$(git -C /opt/methods/FisherRF status --porcelain=v1 --untracked-files=normal)" \
+ && test "$(git -C /opt/methods/gavis status --porcelain=v1 --untracked-files=normal)" = " M gavis/train_utils.py"
+ENV ACTIVEBENCH_ENVS_DIR=/opt/conda/envs \
+    R3CON_REPO=/opt/methods/R3CON \
+    ACTIVEGS_REPO=/opt/methods/active-gs \
+    ACTIVEGS_WEIGHTS_DIR=/data/methods/activegs \
+    ACTIVEGAMER_REPO=/opt/methods/ActiveGAMER \
+    FISHERRF_REPO=/opt/methods/FisherRF \
+    GAVIS_REPO=/opt/methods/gavis \
+    MAGICIAN_REPO=/opt/methods/MAGICIAN \
+    TRACE_REPO=/opt/methods/trace-active-reconstruction \
+    TORCH_HOME=/opt/torch-home
+# Import smoke (no GPU): every method env loads its worker modules without habitat_sim, and the
+# evaluator env loads the AOT gsplat and the ActiveBench gsplat backend.
+RUN cd /tmp && for env in r3con activegs activegamer fisherrf gavis magician trace; do \
+      CUDA_VISIBLE_DEVICES= PYTHONPATH=/opt/activebench/src /opt/conda/envs/$env/bin/python -B -c \
+        "import sys, activebench.realtime_rpc, activebench.registry; assert 'habitat_sim' not in sys.modules; print('$env worker imports ok', sys.version.split()[0])" \
+      || exit 1; done \
+ && CUDA_VISIBLE_DEVICES= PYTHONPATH=/opt/activebench/src /opt/conda/envs/bencheval/bin/python -B -c \
+      "import json; from activebench.eval.gsplat_backend import gsplat_runtime_identity; print(json.dumps(gsplat_runtime_identity()['files'], sort_keys=True))"
+LABEL org.activebench.image="campaign" \
+      org.activebench.methods="random-public-v1 random r3con-pano-native-loop-v1 activegs-native-loop-v1 activegamer-adapter-v2 fisherrf-public-api-v1 gavis-public-api-v1 magician-adapter-v3 trace" \
+      org.activebench.evaluator="bencheval gsplat 1.5.3 (937e2991, AOT sm_75-sm_120)"

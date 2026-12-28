@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; img-src data:; media-src data:; base-uri 'none'">
+<title>ActiveBench · Replay</title>
+<link rel="icon" href="data:,">
+<style>/* viewer.css */</style>
+</head>
+<body>
+<header class="mast">
+  <div class="brand">
+    <svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+      <path d="M18 2 33 10.5v15L18 34 3 25.5v-15Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="m3.6 11 14.4 8.3L32.4 11M18 19.3v14M10 15l8-5 8 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+    ActiveBench
+  </div>
+  <h1><span id="scene"></span><span class="level" id="level"></span></h1>
+  <div class="context"><span class="recorded"></span><strong id="method"></strong><span id="inputs"></span></div>
+  <button id="about" data-icon="info" aria-label="Credits" title="Credits"></button>
+</header>
+<main>
+  <div id="loading" role="status">Opening the recorded flight…<noscript>Enable JavaScript to play this file.</noscript></div>
+  <div class="stage">
+    <section class="map card" aria-label="Exploration map">
+      <div class="bar">
+        <h2 data-icon="map">Observed surface</h2><span class="tag">Ground truth</span>
+        <div class="switch" aria-label="Map view">
+          <button id="orbit" aria-pressed="true">3D</button><button id="top" aria-pressed="false">Top</button>
+        </div>
+      </div>
+      <div id="viewport" tabindex="0" aria-label="Observed point cloud. Drag or use arrow keys to rotate. Scroll to zoom.">
+        <canvas id="surface" aria-hidden="true"></canvas>
+        <canvas id="overlay" aria-hidden="true"></canvas>
+        <div class="tools">
+          <button id="in" data-icon="plus" aria-label="Zoom in" title="Zoom in"></button>
+          <button id="out" data-icon="minus" aria-label="Zoom out" title="Zoom out"></button>
+          <button id="reset" data-icon="reset" aria-label="Reset map view" title="Reset map view"></button>
+        </div>
+        <div class="scale"><span id="meter"></span>1 m</div>
+      </div>
+    </section>
+    <aside id="panel">
+      <section class="camera card">
+        <div class="bar"><h2 data-icon="camera">Camera RGB</h2><span id="frame-info"></span></div>
+        <video playsinline muted id="rgb" aria-label="Recorded camera view" preload="auto"></video>
+        <img id="still" alt="Recorded RGB frame" hidden>
+      </section>
+      <section class="stats card" aria-label="Recorded flight statistics">
+        <dl>
+          <div><dt>Flight time</dt><dd id="time">00:00</dd></div>
+          <div><dt>Path length</dt><dd><span id="length">0.0</span> <small>m</small></dd></div>
+          <div><dt id="metric"></dt><dd><span id="value"></span><small id="unit"></small></dd></div>
+        </dl>
+        <button hidden id="results" data-icon="compare">Reconstruction &amp; scores<span data-icon="arrow"></span></button>
+      </section>
+    </aside>
+  </div>
+  <section class="transport card" aria-label="Playback controls">
+    <p id="codec" hidden>Still frames only · H.264 playback unavailable</p>
+    <div class="controls">
+      <button id="restart" data-icon="restart" aria-label="Restart" title="Play from the beginning"></button>
+      <button id="prev" data-icon="prev" aria-label="Previous frame" title="Previous frame"></button>
+      <button id="play" data-icon="play" aria-label="Play" title="Play or pause (space)"></button>
+      <button id="next" data-icon="next" aria-label="Next frame" title="Next frame"></button>
+      <span id="elapsed">00:00</span>
+      <div class="timeline">
+        <input type="range" min="0" max="1" value="0" step="any" id="progress" aria-label="Flight timeline">
+      </div>
+      <span id="duration"></span>
+      <select id="speed" aria-label="Playback speed">
+        <option value="0.5">0.5×</option><option value="1">1×</option>
+        <option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option>
+      </select>
+    </div>
+  </section>
+</main>
+<dialog id="scores" aria-labelledby="scores-title">
+  <div class="bar"><h2 id="scores-title">Reconstruction &amp; scores</h2><button class="close" data-icon="close" aria-label="Close results"></button></div>
+  <div class="dialog-body">
+    <nav id="views" class="switch" aria-label="Evaluation viewpoint"></nav>
+    <div class="pair">
+      <figure><figcaption>RAUM at 300 s</figcaption><img id="native" alt="Render of RAUM’s map at the deadline"></figure>
+      <figure><figcaption>Common offline</figcaption><img id="common" alt="Render from the common offline reconstruction"></figure>
+    </div>
+    <table aria-label="Scores averaged over evaluation views">
+      <thead><tr><th>All views</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="final-stats"></p>
+  </div>
+</dialog>
+<dialog id="details" aria-labelledby="details-title">
+  <div class="bar"><h2 id="details-title">Credits</h2><button class="close" data-icon="close" aria-label="Close credits"></button></div>
+  <div class="dialog-body">
+    <p class="credits">ActiveBench authors · Recorded in Habitat. See THIRD_PARTY.md for the scene, object and character sources. Images are resized and the surface is sampled for display. For non-commercial research and education. The code license does not apply to the recording.</p>
+    <p class="credits" id="apartment-terms">Habitat Test Scenes, ReplicaCAD’s included license and the humanoid avatar credits specify CC BY-NC 4.0. The Habitat Humanoids card lists CC BY-NC-SA 4.0. Walking motion uses CMU 10_04 from AMASS under the SMPL Body Motion File License. See ActiveBench’s THIRD_PARTY.md for sources and terms.</p>
+  </div>
+</dialog>
+<script type="application/json" id="recording">/* recording */</script>
+<script type="module">/* viewer.js */</script>
+</body>
+</html>

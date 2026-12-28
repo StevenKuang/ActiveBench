@@ -1,0 +1,5 @@
+# Packaged scene data is tracked: small collision proxies, seal patch inputs,
+# editor geometry receipts and compiled human tracks (the root .gitignore
+# excludes *.npz/*.png elsewhere). Large third-party meshes are never here.
+!*.npz
+!*.png

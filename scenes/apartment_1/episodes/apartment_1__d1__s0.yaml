@@ -1,0 +1,269 @@
+habitat:
+  scene_path: ${HABITAT_SIM_ROOT}/data/scene_datasets/habitat-test-scenes/apartment_1.glb
+  scene_dataset_config_file: default
+  width: 640
+  height: 480
+  hfov: 75.1781789379499
+  enable_physics: true
+seed: 0
+trajectory_seed: 0
+start_pose:
+- -0.22141977930476003
+- -1.3209385622580827
+- 1.5926143382268516
+- 4.71238898038469
+- 0
+distractors:
+- name: apartment_1_object_1
+  object_template: ${HABITAT_SIM_ROOT}/data/versioned_data/replica_cad_dataset/configs/objects/frl_apartment_basket.object_config.json
+  object_diag_m: 0.5376898107556121
+  trajectory:
+    type: waypoint_patrol
+    mode: loop
+    waypoints:
+    - - -0.30000000000000004
+      - -1.468813455104828
+      - -0.9750000000000001
+    - - 0.5789107916850527
+      - -1.1027683680883391
+      - -0.9750000000000001
+    - - 0.45000000000000007
+      - -1.487228786945343
+      - 0.28737230542731507
+    - - -0.30000000000000004
+      - -1.4808383345603944
+      - 0.977373242721808
+    speed: 0.08
+    phase: 0
+    face_motion: false
+motion:
+  pitch_enforcement: saturate_v1
+  speed: 0.5
+  yaw_rate_deg: 60
+  pitch_rate_deg: 60
+  body_radius_m: 0.15
+  pitch_min_deg: -90
+  pitch_max_deg: 25
+episode:
+  max_captures: 100000
+  max_sim_time: 300
+  capture_cost: 0
+  capture_interval: null
+  reconstruction_interval: 0.1
+  stream_observations: true
+  provide_depth: true
+  collision: swept3d_v1
+  clock_mode: realtime_wall_v1
+  input_mode: minimal
+  realtime:
+    scheduling: overlap
+    decision_hz: 2
+    control_hz: 100
+    rgb_hz: 10
+    imu_hz: 100
+    max_source_age_s: 300.0
+    action_ttl_s: 300.0
+    max_pending_messages: 256
+    max_pending_bytes: 8388608
+    setup_timeout_s: 120
+    cleanup_grace_s: 60.0
+    cleanup_term_s: 1
+    cleanup_kill_s: 1
+    capture_persistence_policy: causal_required_async_sensor_v1
+    evaluator_writer_max_jobs: 16
+    evaluator_writer_max_bytes: 134217728
+    evaluator_mask_storage_policy: bundle_npz_v1
+    planning_state_policy: freshest_valid_anchor_v1
+    embodiment_policy: native_optional_v1
+    legacy_drain_timeout_s: 120
+    sensor_writer_max_jobs: 32
+    sensor_writer_max_bytes: 134217728
+    sensor_writer_io_workers: 16
+    evaluator_writer_io_workers: 8
+    terminal_owner_policy: inherited_no_new_privs_v2
+    storage_writer_timing_max_events: 200000
+    pose_source_age_policy: no_upper_bound_v1
+    max_rgb_queue: 3602
+    anchor_motion_policy: anchored
+  collision_config:
+    body_radius_m: 0.15
+    contact_margin_m: 0.005
+    proxy_path: ${ACTIVEBENCH_ROOT}/scenes/apartment_1/collision/apartment_1-v5-open-v2.npz
+    proxy_sha256: a2ce05cb1e5635231c6791608964de886e94f536ce4912edc8256f53dd66725c
+  collision_response: reject_whole_action_v1
+campaign:
+  protocol: activebench-editor-ros-v1
+  scene: apartment_1
+  difficulty: d1
+  has_ceiling: true
+imu:
+  frequency: 100
+  accelerometer_noise_density: 0.002
+  gyroscope_noise_density: 0.0002
+  accelerometer_random_walk: 0.0004
+  gyroscope_random_walk: 1.0e-05
+  synthesis: causal_delayed_centered_v2
+humans:
+- appearance: female_0
+  asset: ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/female_0/female_0.urdf
+  motion: ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/female_0/female_0_motion_data_smplx.pkl
+  root_height: 0.9
+  gait_phase: 0
+  grounding:
+    schema: native_gait_skin_floor_v1
+    offsets_y_m:
+    - -0.05278729927343051
+    - -0.05088195214241308
+    - -0.04876229547393558
+    - -0.046535012568243446
+    - -0.04421731936887174
+    - -0.04166245888024968
+    - -0.03887018036982189
+    - -0.03602616415366345
+    - -0.03330668301903383
+    - -0.031072885054562665
+    - -0.02974000241546254
+    - -0.029242657599898924
+    - -0.029087836443747385
+    - -0.02944707288788353
+    - -0.0299310050942788
+    - -0.030132116006868728
+    - -0.0300857294264787
+    - -0.029537379798538706
+    - -0.027529025607923894
+    - -0.025824706225940592
+    - -0.02537142616765215
+    - -0.025884114395882334
+    - -0.027325530872237214
+    - -0.029394538017223127
+    - -0.029256514796568517
+    - -0.02912726322203936
+    - -0.028897416892515
+    - -0.028667620352790565
+    - -0.02857957789999338
+    - -0.028501334088961088
+    - -0.028642511270984425
+    - -0.028984933688644132
+    - -0.02936722032169206
+    - -0.0297679077107128
+    - -0.03020079956134598
+    - -0.03062766667784118
+    - -0.031087888821674736
+    - -0.03160453029640355
+    - -0.03199780937577416
+    - -0.03239566480027063
+    - -0.03291941457975871
+    - -0.03356309289717108
+    - -0.034193879907749636
+    - -0.03466345597028219
+    - -0.03508841978367356
+    - -0.03578296380600825
+    - -0.03643422850381777
+    - -0.03700272555512037
+    - -0.03782089436819121
+    - -0.038652409553542266
+    - -0.039288975536853565
+    - -0.040033152648653786
+    - -0.04075447602154248
+    - -0.04135329760155809
+    - -0.04202323419165903
+    - -0.04271924057717488
+    - -0.0433646085796142
+    - -0.04410139862625866
+    - -0.04480302002206891
+    - -0.04539493501829628
+    - -0.046067821340628465
+    - -0.04685246935255762
+    - -0.046932033444333596
+    - -0.04681455913605956
+    - -0.046647830632197386
+    - -0.04637036398231934
+    - -0.04604013262056452
+    - -0.04578667734154495
+    - -0.045570146694822705
+    - -0.043972541753513006
+    - -0.04125963538481998
+    - -0.03897330464126583
+    - -0.03751376957243651
+    - -0.03679358932611409
+    - -0.03662281997808126
+    - -0.03457703420662272
+    - -0.03168108999060047
+    - -0.028819672088868254
+    - -0.025524978008654272
+    - -0.022198982582362307
+    - -0.018688132659568056
+    - -0.0149467402113923
+    - -0.01135767282904623
+    - -0.008547617404102766
+    - -0.007030155401276767
+    - -0.006694894462027622
+    - -0.0070086875753679325
+    - -0.007211127317891899
+    - -0.00913387552172419
+    - -0.012151110826966263
+    - -0.015855365479366616
+    - -0.01969113014436918
+    - -0.023351184655322856
+    - -0.026616722728630915
+    - -0.02940441379485375
+    - -0.03165583859350895
+    - -0.03358866082948725
+    - -0.035089224995604885
+    - -0.035132105808527936
+    - -0.0352369187209955
+    - -0.03531449517564602
+    - -0.035393811956465925
+    - -0.03554747013603203
+    - -0.03578996767645371
+    - -0.0359786808770432
+    - -0.03610447457547562
+    - -0.0363576687908078
+    - -0.03661055647160873
+    - -0.03675836206926891
+    - -0.03704255486510916
+    - -0.037200215731852095
+    - -0.037167708641754935
+    - -0.03730921682733729
+    - -0.037648691657416994
+    - -0.0379927336429419
+    - -0.038307207420015164
+    - -0.03882629685824894
+    - -0.03892713636520619
+    - -0.03885605029179261
+    - -0.03883963202050349
+    - -0.038801268591416804
+    - -0.038818914528981535
+    - -0.03884922378904181
+    - -0.038740306505798947
+    - -0.0356892879304974
+    - -0.032817829518139566
+    - -0.030781914547854023
+    - -0.029837116220700607
+    - -0.029952463136166875
+    - -0.03094538631758347
+    asset_hashes:
+      ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/female_0/female_0.urdf: beefa71417e13eadf0e93a9689581d7ffec37586d062bb8118fda6f840f8c536
+      ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/female_0/female_0.ao_config.json: b50994d2fa9a77eed583c66e02acc220320955ffa94900605831618011834281
+      ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/female_0/female_0.glb: 7e007a0dcb79c986a4f9570234b649563669e8c200e4425f5cf70a025c12c28a
+      ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/female_0/female_0_motion_data_smplx.pkl: 601b8b210e00c73bf26e6ec9d5e2573d2e8b1f815a2e2e172fc1ae53262c69d8
+    reference_root_height_m: 0.9
+  body_radius: 0.5019077324799819
+  body_height: 1.608984037916298
+  name: apartment_1_human_1
+  trajectory:
+    type: recorded_crowd
+    path: ${ACTIVEBENCH_ROOT}/scenes/apartment_1/episodes/trajectories/d1/humans.npz
+    sha256: 5f80347b0dd0ca20617993182e284ba44ed922e6cc5f70bcaf6189b9191c5125
+    index: 0
+editor:
+  schema: activebench_campaign_editor_v1
+  project_sha256: 76058b02219dda246764863c807795c8dfb2a025b64e1fd3aac43e75b802fb8a
+  startup_clearance_window_s: 30
+  collision_validation:
+    status: pending
+    clearance_verified: false
+    requires_prepare_collision: false
+    reasons:
+    - start_and_actor_sweeps_not_validated
+  difficulty_ordering: unmeasured; evaluate occlusion after edits

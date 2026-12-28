@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ActiveBench · Metrics</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/metrics.css">
+  <script src="/metrics.js" defer></script>
+</head>
+<body>
+  <header><div><p class="eyebrow">ACTIVEBENCH / CAMPAIGN RESULTS</p><h1>Metrics and run records</h1>
+    <p>Compare common and native results separately. Missing, failed and not-applicable results remain visible.</p></div>
+    <a class="button" href="/view">Open Spark comparison ↗</a></header>
+  <main>
+    <section class="filters" aria-label="Filters">
+      <label>Round<select id="filter-round"></select></label>
+      <label>Domain<select id="filter-domain"></select></label>
+      <label>Scene<select id="filter-scene"></select></label>
+      <label>Difficulty<select id="filter-difficulty"></select></label>
+      <label>Seed<select id="filter-seed"></select></label>
+      <label>Model track<select id="filter-track"></select></label>
+      <label>Metric group<select id="filter-group"></select></label>
+      <button id="reset-filters" type="button">Reset filters</button>
+    </section>
+    <div id="load-status" role="status" aria-live="polite">Loading metrics…</div>
+    <section class="notice" id="scope-note">Overview uses equal weight per scene and shows available / expected counts. Mixed mesh and GS means are descriptive, without winner labels.</section>
+    <nav class="tabs" aria-label="Metric views">
+      <button type="button" data-tab="overview" aria-selected="true">Overview</button>
+      <button type="button" data-tab="scenes" aria-selected="false">By scene</button>
+      <button type="button" data-tab="runs" aria-selected="false">Runs</button>
+    </nav>
+    <section class="table-section" id="view-overview"><div class="section-heading"><div><h2>Overview</h2><p>Equal weight per scene. Metric availability and run completion are shown separately.</p></div><button type="button" data-export="overview">Download CSV</button></div><div class="table-wrap" id="overview-table"></div></section>
+    <section class="table-section" id="view-scenes" hidden><div class="section-heading"><div><h2>By scene methods</h2><p>Within-scene results under the current filters.</p></div><button type="button" data-export="scenes">Download CSV</button></div><div class="table-wrap" id="scenes-table"></div></section>
+    <section class="table-section" id="view-runs" hidden><div class="section-heading"><div><h2>Runs</h2><p>All statuses remain visible. Started actions count commands, not distance or coverage.</p></div><button type="button" data-export="runs">Download CSV</button></div><div class="table-wrap" id="runs-table"></div></section>
+    <details class="definitions"><summary>How to read these metrics</summary><p>Trajectory, hover and capture are action types. Completed or rejected commands are distinct from physical contacts. Missing and not-applicable values are not zero. Common reconstruction and native exports are separate measurements.</p><div id="metric-definitions"></div></details>
+  </main>
+  <footer>ActiveBench · recorded evidence, explicit applicability</footer>
+</body>
+</html>

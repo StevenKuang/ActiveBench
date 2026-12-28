@@ -1,0 +1,23 @@
+{
+  "schema": "campaign_editor_embodiment_model_v1",
+  "model_url": "drone.glb",
+  "label": "Innerscene quadcopter",
+  "source_up": "y",
+  "source_forward": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "center_m": [
+    0.0,
+    0.17,
+    0.0
+  ],
+  "bounding_radius_m": 0.4382398954583161,
+  "source_sha256": "0d38b6f44eef969fe17f0c8a54d6747b7a0efb8a3b2e9ab875221d182a6dfb12",
+  "source_bytes": 274220,
+  "source_triangles": 5036,
+  "license": "CC0-1.0",
+  "source_url": "https://www.innerscene.com/tools/library/3d-parts/quadcopter-with-flight-electronics-a25968c1",
+  "display_policy": "Uniformly center and fit the original model inside the configured body-radius sphere; camera pitch does not tilt the level drone illustration."
+}

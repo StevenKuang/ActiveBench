@@ -1,0 +1,24 @@
+{
+ "schema": "apartment_void_seal_extrude_v1",
+ "floor_h": -1.625,
+ "ceiling_h": 1.067,
+ "footprint_m2": 79.45,
+ "polygon_vertices": 15,
+ "segments": 15,
+ "void_wall_quads": 16,
+ "wall_area_m2": 54.62,
+ "ceiling_fill_m2": 6.16,
+ "floor_fill_m2": 11.1,
+ "triangles": 13834,
+ "params": {
+  "close_m": 0.15,
+  "simplify_m": 0.12,
+  "run_m": 0.1,
+  "probe_m": 0.3,
+  "margin_m": 0.05,
+  "ceil_lift_m": 0.01,
+  "fill_dilate": 2,
+  "band_m": 0.2
+ },
+ "wall_s": 0.8
+}

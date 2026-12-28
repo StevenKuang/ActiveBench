@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Campaign trajectory overviews</title>
+  <style>
+    body { margin:24px; background:#f3f5f8; color:#182433; font:16px system-ui,sans-serif; }
+    canvas { display:block; max-width:100%; height:auto; background:white; margin:20px 0; }
+    #overview-status { white-space:pre-wrap; }
+  </style>
+  <script type="importmap">
+    {"imports":{
+      "three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+      "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+      "@sparkjsdev/spark":"https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.1.0/dist/spark.module.min.js"
+    }}
+  </script>
+</head>
+<body>
+  <h1>Roofless trajectory overviews</h1>
+  <p id="overview-status">Loading overview renderer…</p>
+  <canvas id="overview-output"></canvas>
+  <script type="module" src="./overview.js"></script>
+</body>
+</html>

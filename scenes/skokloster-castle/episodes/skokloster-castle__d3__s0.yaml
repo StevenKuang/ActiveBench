@@ -1,0 +1,227 @@
+habitat:
+  scene_path: ${HABITAT_SIM_ROOT}/data/activebench_stages/skokloster-castle-metric/skokloster-castle-metric.stage_config.json
+  scene_dataset_config_file: default
+  width: 640
+  height: 480
+  hfov: 75.1781789379499
+  enable_physics: true
+seed: 0
+trajectory_seed: 0
+start_pose:
+- -4.492720584165204
+- 0.26074909598439977
+- 5.691203366344225
+- 4.71238898038469
+- 0
+distractors:
+- name: object_1
+  object_template: ${HABITAT_SIM_ROOT}/data/versioned_data/replica_cad_dataset/configs/objects/frl_apartment_vase_02.object_config.json
+  object_diag_m: 0.28441500663757324
+  trajectory:
+    type: waypoint_patrol
+    waypoints:
+    - - -1.3939374176500896
+      - 0.38542303064763817
+      - 12.400123933376095
+    - - 0.10606258234991128
+      - 0.38542303064763817
+      - 11.702198059465243
+    - - -2.006613141288432
+      - 0.38542303064763817
+      - 10.814509665783927
+    speed: 0.35
+    mode: pingpong
+    phase: 0
+    face_motion: true
+  scale: 3
+- name: object_2
+  object_template: ${HABITAT_SIM_ROOT}/data/versioned_data/replica_cad_dataset/configs/objects/frl_apartment_cup_02.object_config.json
+  object_diag_m: 0.21537020802497864
+  trajectory:
+    type: waypoint_patrol
+    waypoints:
+    - - -0.0537792561390118
+      - 0.8646445741161051
+      - 9.37051820594264
+    - - -0.11988169503323579
+      - 0.8646445741161051
+      - 8.226857888265053
+    - - -0.6619135965716266
+      - 0.8646445741161051
+      - 8.269402721183944
+    - - -0.6419064405227959
+      - 0.8646445741161051
+      - 9.413577198729056
+    speed: 0.35
+    mode: loop
+    phase: 0
+    face_motion: true
+  scale: 1
+- name: object_3
+  object_template: ${HABITAT_SIM_ROOT}/data/versioned_data/replica_cad_dataset/configs/objects/frl_apartment_indoor_plant_02.object_config.json
+  object_diag_m: 2.2174365520477295
+  trajectory:
+    type: waypoint_patrol
+    waypoints:
+    - - -3.005790168630698
+      - 0.9879863702930707
+      - 4.517342399862058
+    - - -2.2058560007169077
+      - 0.9879863702930707
+      - 7.641460814265552
+    - - -0.1899763617287427
+      - 0.9879863702930707
+      - 4.573585516658928
+    - - 0.9401032813061752
+      - 0.9879863702930707
+      - 3.9859160710007178
+    - - 1.188552252607308
+      - 0.9879863702930707
+      - 6.340769798286857
+    - - 1.6440375279111816
+      - 0.9879863702930707
+      - 7.113695492885619
+    speed: 0.35
+    mode: loop
+    phase: 0
+    face_motion: true
+- name: object_4
+  object_template: ${HABITAT_SIM_ROOT}/data/versioned_data/replica_cad_dataset/configs/objects/frl_apartment_small_appliance_01.object_config.json
+  object_diag_m: 0.6494306921958923
+  trajectory:
+    type: waypoint_patrol
+    waypoints:
+    - - -1.9323117440355315
+      - 2.860900734689638
+      - 7.169238026849584
+    - - -0.8395779304601385
+      - 2.5626740998306707
+      - 11.103059930858462
+    - - 0.7173327982690554
+      - 3.1912517783599017
+      - 10.946001114619378
+    - - 0.39661481818290945
+      - 3.0406645288828638
+      - 8.33629684542402
+    speed: 0.35
+    mode: loop
+    phase: 0
+    face_motion: true
+motion:
+  pitch_enforcement: saturate_v1
+  speed: 0.5
+  yaw_rate_deg: 60
+  pitch_rate_deg: 60
+  body_radius_m: 0.15
+  pitch_min_deg: -90
+  pitch_max_deg: 25
+episode:
+  max_captures: 100000
+  max_sim_time: 300
+  capture_cost: 0
+  capture_interval: null
+  reconstruction_interval: 0.1
+  stream_observations: true
+  provide_depth: true
+  collision: swept3d_v1
+  clock_mode: realtime_wall_v1
+  input_mode: minimal
+  realtime:
+    scheduling: overlap
+    decision_hz: 2
+    control_hz: 100
+    rgb_hz: 10
+    imu_hz: 100
+    max_source_age_s: 300
+    action_ttl_s: 300
+    max_pending_messages: 256
+    max_pending_bytes: 8388608
+    setup_timeout_s: 120
+    cleanup_grace_s: 60
+    cleanup_term_s: 1
+    cleanup_kill_s: 1
+    capture_persistence_policy: causal_required_async_sensor_v1
+    evaluator_writer_max_jobs: 16
+    evaluator_writer_max_bytes: 134217728
+    evaluator_mask_storage_policy: bundle_npz_v1
+    planning_state_policy: freshest_valid_anchor_v1
+    embodiment_policy: native_optional_v1
+    legacy_drain_timeout_s: 120
+    sensor_writer_max_jobs: 32
+    sensor_writer_max_bytes: 134217728
+    sensor_writer_io_workers: 16
+    evaluator_writer_io_workers: 8
+    terminal_owner_policy: inherited_no_new_privs_v2
+    storage_writer_timing_max_events: 200000
+    pose_source_age_policy: no_upper_bound_v1
+    max_rgb_queue: 3602
+    anchor_motion_policy: anchored
+  collision_config:
+    body_radius_m: 0.15
+    contact_margin_m: 0.005
+    proxy_path: ${ACTIVEBENCH_ROOT}/scenes/skokloster-castle/collision/skokloster-castle-metric-v1.npz
+    proxy_sha256: 97c4f1343393a42fafb4704868906cbe51f5bc85721d30180f7f00263ea6d91e
+  collision_response: reject_whole_action_v1
+campaign:
+  protocol: activebench-editor-ros-v1
+  scene: skokloster-castle
+  difficulty: d3
+  has_ceiling: true
+imu:
+  frequency: 100
+  accelerometer_noise_density: 0.002
+  gyroscope_noise_density: 0.0002
+  accelerometer_random_walk: 0.0004
+  gyroscope_random_walk: 1.0e-05
+  synthesis: causal_delayed_centered_v2
+humans:
+- name: human_1
+  asset: ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/male_1/male_1.urdf
+  motion: ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/male_1/male_1_motion_data_smplx.pkl
+  appearance: male_1
+  gait_phase: 0.2
+  trajectory:
+    type: recorded_crowd
+    path: ${ACTIVEBENCH_ROOT}/scenes/skokloster-castle/episodes/trajectories/d3/humans.npz
+    sha256: 5c21fca62e82661d32e0d8f68a1d3a6032dc6c406d258b15c6904aa27fe540b5
+    index: 0
+  body_radius: 0.5912096952120749
+  body_height: 1.6952114057540895
+  root_height: 0.9
+- name: human_2
+  asset: ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/male_3/male_3.urdf
+  motion: ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/male_3/male_3_motion_data_smplx.pkl
+  appearance: male_3
+  gait_phase: 0
+  trajectory:
+    type: recorded_crowd
+    path: ${ACTIVEBENCH_ROOT}/scenes/skokloster-castle/episodes/trajectories/d3/humans.npz
+    sha256: 5c21fca62e82661d32e0d8f68a1d3a6032dc6c406d258b15c6904aa27fe540b5
+    index: 1
+  body_radius: 0.5656627267826796
+  body_height: 1.665389771461487
+  root_height: 0.9
+- name: human_3
+  asset: ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/female_2/female_2.urdf
+  motion: ${ACTIVEBENCH_DATA}/assets/habitat_humanoids/female_2/female_2_motion_data_smplx.pkl
+  appearance: female_2
+  gait_phase: 0
+  trajectory:
+    type: recorded_crowd
+    path: ${ACTIVEBENCH_ROOT}/scenes/skokloster-castle/episodes/trajectories/d3/humans.npz
+    sha256: 5c21fca62e82661d32e0d8f68a1d3a6032dc6c406d258b15c6904aa27fe540b5
+    index: 2
+  body_radius: 0.523899647988926
+  body_height: 1.6268026781082154
+  root_height: 0.9
+editor:
+  schema: activebench_campaign_editor_v1
+  project_sha256: 665ff04838e0f4a48ae7cf7beba5ca3a658c063d054a8f5ca999dd6a4da2412d
+  startup_clearance_window_s: 30
+  collision_validation:
+    status: pending
+    clearance_verified: false
+    requires_prepare_collision: false
+    reasons:
+    - start_and_actor_sweeps_not_validated
+  difficulty_ordering: unmeasured; evaluate occlusion after edits

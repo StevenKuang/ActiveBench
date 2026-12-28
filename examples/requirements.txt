@@ -1,0 +1,4 @@
+# Runtime dependencies for the three example workers. The launcher supplies ActiveBench.
+numpy>=1.23
+Pillow>=9
+PyYAML>=6
