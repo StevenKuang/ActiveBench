@@ -6,6 +6,9 @@ def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     action = args[0] if args else None
     flags = args[1:]
+    if action == "bench":
+        from activebench.bench import main as bench
+        return bench(flags)
     if action == "demo":
         from activebench.demo import main as demo
         return demo(flags)

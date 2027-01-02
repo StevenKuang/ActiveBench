@@ -75,10 +75,10 @@ def main(argv=None, *, prog="activebench demo", recording=False):
         "Open the latest recording or use --live in a separate terminal during a flight."
         if recording else __doc__))
     if recording:
-        parser.add_argument("flight", nargs="?", type=Path, help="Episode directory or a RAUM output folder")
+        parser.add_argument("flight", nargs="?", type=Path, help="Episode, benchmark directory or RAUM output folder")
         choice = parser.add_mutually_exclusive_group()
         choice.add_argument("--last", action="store_true", help="Latest completed flight (default)")
-        choice.add_argument("--live", action="store_true", help="Follow a running flight on localhost until Ctrl+C")
+        choice.add_argument("--live", action="store_true", help="Watch a flight or a benchmark on localhost until Ctrl+C")
         parser.add_argument("--port", type=int, help="Local port for --live (default: choose an unused port)")
         parser.add_argument("--scores", type=Path, help="RAUM score directory if stored separately from this run")
     parser.add_argument("--no-browser", action="store_true", help="Print the HTML path without opening it")
@@ -87,6 +87,9 @@ def main(argv=None, *, prog="activebench demo", recording=False):
     args = parser.parse_args(argv)
     try:
         if recording:
+            benchmark = args.flight and (args.flight.expanduser() / "plan.yaml").is_file()
+            if benchmark and args.scores:
+                parser.error("A benchmark directory already contains its scores")
             if args.last and args.flight:
                 parser.error("Choose either --last or a flight path")
             if args.port is not None and (not args.live or not 1 <= args.port <= 65535):
@@ -103,7 +106,12 @@ def main(argv=None, *, prog="activebench demo", recording=False):
             if output.exists():
                 parser.error(f"{output} already exists. Choose a new file with --output.")
         name = "Apartment-D3"
-        if recording:
+        if recording and benchmark:
+            from activebench.bench_progress import Progress
+            root = args.flight.expanduser().absolute()
+            name = "benchmark-" + root.name
+            html = Progress.open(root).page()
+        elif recording:
             from activebench.flight_view import episode_path, latest_flight, prepare
             from activebench.methods import checkout, directory
             flight = (episode_path(args.flight) if args.flight

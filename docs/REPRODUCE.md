@@ -6,7 +6,7 @@ Choose the question you want to answer.
 | --- | --- | --- |
 | Can I recompute Table 1? | Checkout and Python | [Read the saved scores](#table-1) |
 | What happens in one new 300 s flight? | GPU setup and evaluation data | [Run a campaign](#evaluation-data) |
-| Can I evaluate my own agent? | An external factory and its environment | [Use the example catalog](../examples/README.md#evaluate-a-method) |
+| Can I evaluate my own agent? | An external factory and its environment | [Benchmark your method](../examples/README.md#evaluate-a-method) |
 | How did RAUM deliver sensor data in the paper? | The two repositories | [RAUM reproduction](https://github.com/StevenKuang/RAUM/blob/main/docs/INSTALL.md#score-a-flight) |
 
 ## Table 1

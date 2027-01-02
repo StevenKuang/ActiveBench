@@ -154,14 +154,18 @@ def run_command(args, env, log=None):
             subprocess.run(args, env=env, check=True)
         else:
             log.parent.mkdir(parents=True, exist_ok=True)
-            if not log.exists():
+            # Ctrl+C belongs to the coordinating CLI. The attached container
+            # must finish its current stage and observe the shared pause file.
+            managed = bool(env.get("ACTIVEBENCH_BENCH_PAUSE"))
+            if not managed and not log.exists():
                 print(f"Log: {log}", flush=True)
             with log.open("a") as output:
-                subprocess.run(args, env=env, check=True, stdout=output, stderr=subprocess.STDOUT)
+                options = dict(start_new_session=True, stdin=subprocess.DEVNULL) if managed else {}
+                subprocess.run(args, env=env, check=True, stdout=output, stderr=subprocess.STDOUT, **options)
     except FileNotFoundError as e:
         raise SystemExit(f"Could not start {e.filename}. Check the installation prerequisites.") from e
     except subprocess.CalledProcessError as e:
-        if log:
+        if log and not (e.returncode == 130 and env.get("ACTIVEBENCH_BENCH_PAUSE")):
             with log.open(errors="replace") as stream:
                 sys.stderr.writelines(deque(stream, maxlen=15))
             print(f"See {log} for the full error.", file=sys.stderr)

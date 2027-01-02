@@ -147,6 +147,60 @@ A plan must use its requested revision and the original camera anchor.
 
 ## Evaluate a method
 
+The standard benchmark tests your agent on **six scenes × four dynamic levels × three passes**. Each pass repeats the same 24 episodes at seed 0. The world keeps moving during computation, so the route can change between passes. Each flight has 300 s of wall time.
+
+From the ActiveBench checkout, preview the schedule without building an image, downloading assets or launching a flight.
+
+```bash
+activebench bench --method ../my_agent --dry-run
+```
+
+Use the [GPU setup](../docs/DEPLOYMENT.md#what-you-need) with enough storage for the recordings and offline maps. Request [access to the evaluation data](../docs/REPRODUCE.md#evaluation-data) before the first run. If the references are missing, supply a read token for the installer. To prepare all plans without starting a flight, run this in Bash.
+
+```bash
+(
+  read -rsp 'Hugging Face read token: ' HF_TOKEN
+  echo
+  export HF_TOKEN
+  activebench bench --method ../my_agent --out first --prepare-only
+)
+```
+
+If the references are already installed, omit the token. The launcher prepares the benchmark image, scenes, evaluator weights and references. Only the data installer receives the token. By default your agent uses the image’s simulator Python in a separate worker process. To use your own [container environment](#inside-the-container), add `--agent-python /work/agent/bin/python`. Both `--agent-options @options.yaml` and inline JSON work as in `activebench check`.
+
+### Subsets and resume
+
+Start the prepared benchmark or continue a paused one by name. The launcher restores the method, Python path, options and selected episodes from its saved plan.
+
+```bash
+activebench bench --resume first
+```
+
+You can also start a fresh run directly by omitting `--prepare-only` and `--resume` and choosing a new name. A full benchmark budgets six hours for acquisition alone. Flight and scoring jobs run sequentially. To test the full scoring path with a single 300 s flight, use all three filters.
+
+```bash
+activebench bench --method ../my_agent --scene apartment_1 \
+  --level d1 --passes 1 --out one-flight
+```
+
+Each omitted filter keeps its default. For example, `--scene apartment_1` alone still schedules four levels and three passes. The shorter `activebench run --seconds` trial is separate.
+
+The output directory is `work/benchmarks/NAME`, or `$ACTIVEBENCH_WORK_DIR/benchmarks/NAME` if you set a work directory. Default runs create a new timestamped name.
+
+- `plan.yaml` records the method and all scheduled flights. Each `pass-N/` has a frozen campaign per scene with the [standard outputs](../docs/REPRODUCE.md#output-layout).
+- `results.csv` keeps a row for every planned flight, including pending and failed flights. Follow the campaign path for diagnostics, regional scores and native-map results where available.
+- `summary.json` reports valid counts, observed surface coverage (%) and common-backend PSNR (dB), SSIM and LPIPS. Scores average valid flights within each pass, then weight the available pass means equally. The sample standard deviation needs at least two pass means.
+
+### Watch and pause
+
+The terminal shows how many flights have finished and how many evaluations have completed. Each pass visits one scene at a time. Scores appear when the whole scene group has a report, so the valid count can lag behind evaluation. Redirected logs use plain text.
+
+Press **Ctrl+C once** and wait for `Paused`. The active check, flight or scoring job finishes first. This can take several minutes. The command exits with status 130 and prints the resume command. Keep the same work directory and source files. Finished jobs are skipped, and failed attempts stay in the count. A forced kill can leave unfinished output that the launcher will refuse to overwrite.
+
+To follow all passes in another terminal, run `activebench view work/benchmarks/first --live`. Closing the [monitor](../docs/VIEWER.md#monitor-a-benchmark) leaves the benchmark running. Use a new output name after editing the method or changing settings.
+
+### Coverage on a saved flight
+
 A short flight tests integration. With the [reference data](../docs/REPRODUCE.md#install-the-reference-views)
 installed, set `RUN` to an existing Apartment 1 episode directory. The
 following command writes `coverage.json` there. Use a copy if you need to
@@ -156,7 +210,9 @@ preserve an earlier diagnostic.
 activebench coverage --samples work/export/evaluation/prepared/assets/surface/apartment_1.npz "$RUN"
 ```
 
-For the full protocol, prepare [the container worker](#inside-the-container)
+### Manual campaign catalogs
+
+To group several methods in one campaign, prepare [the container worker](#inside-the-container)
 and install the reference views. This example freezes three 300 s flights
 without starting them.
 

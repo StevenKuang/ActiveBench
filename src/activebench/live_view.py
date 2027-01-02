@@ -258,6 +258,27 @@ class Viewer:
         return self.replay
 
 
+class BenchmarkViewer:
+    """Use the flight viewer's loopback transport without touching sensor data."""
+
+    def __init__(self, path):
+        from activebench.bench_progress import Progress
+        self.path = path
+        self.progress = Progress.open(path)
+        self.lock = threading.Lock()
+        self.token = "/" + secrets.token_urlsafe(24) + "/"
+        self.html = self.progress.page(live=True).encode()
+        self.updated = 0
+        self.snapshot = None
+
+    def update(self, since):
+        now = time.monotonic()
+        if self.snapshot is None or now - self.updated >= 1:
+            self.snapshot = self.progress.read()
+            self.updated = now
+        return self.snapshot
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -296,7 +317,7 @@ class Handler(BaseHTTPRequestHandler):
                 print(f"Live view: {exc}", flush=True)
                 data = b'{"status":"error"}'
             return self.send(data, "application/json")
-        if request.path == viewer.token + "replay":
+        if request.path == viewer.token + "replay" and isinstance(viewer, Viewer):
             try:
                 with viewer.lock:
                     data = viewer.recording()
@@ -311,7 +332,10 @@ class Handler(BaseHTTPRequestHandler):
 def serve(flight, *, port=0, browser=True):
     if flight and not flight.expanduser().is_dir():
         raise ValueError(f"No flight directory at {flight}. Omit the path to wait for the next flight.")
-    viewer = Viewer(flight)
+    if flight and (flight.expanduser() / "plan.yaml").is_file():
+        viewer = BenchmarkViewer(flight.expanduser().absolute())
+    else:
+        viewer = Viewer(flight)
     with ThreadingHTTPServer(("127.0.0.1", port), Handler) as server:
         server.viewer = viewer
         url = f"http://127.0.0.1:{server.server_port}{viewer.token}"

@@ -648,6 +648,72 @@ def test_unsupported_predeclared_preserves_denominator_and_continues(tmp_path, m
         plan(tmp_path/'other', unsupported_cells={'unknown': reason})
 
 
+def test_managed_pause_finishes_one_flight_then_resumes(tmp_path, monkeypatch):
+    from activebench import realtime_campaign as campaign
+    roster = plan(tmp_path)
+    calls = []
+    request = tmp_path / '.pause'
+    monkeypatch.setenv('ACTIVEBENCH_BENCH_PAUSE', str(request))
+
+    def launch(command, check):
+        calls.append(command)
+        if len(calls) == 1:
+            request.touch()
+        return completed_acquisition(command, check)
+
+    with pytest.raises(campaign._PauseRequested):
+        execute_campaign(roster, tmp_path, run=launch)
+    paths = [tmp_path/'cells'/cell['key'] for cell in roster['cells']]
+    assert [json.loads((p/'status.json').read_text())['acquisition'] for p in paths] == ['completed', 'planned']
+    first = (paths[0]/'launch-claim.json').read_bytes()
+    assert not (paths[1]/'launch-claim.json').exists()
+    request.unlink()
+    rows = execute_campaign(roster, tmp_path, run=launch)
+    assert len(calls) == 2 and all(r['acquisition'] == 'completed' for r in rows)
+    assert first == (paths[0]/'launch-claim.json').read_bytes()
+
+
+def test_managed_pause_waits_for_current_scorer(tmp_path, monkeypatch):
+    from activebench import realtime_campaign as campaign
+    roster = offline_roster(tmp_path, monkeypatch)
+    calls = []
+    request = tmp_path / '.pause'
+    monkeypatch.setenv('ACTIVEBENCH_BENCH_PAUSE', str(request))
+
+    def retrain(mirror, *args, **kwargs):
+        calls.append(mirror)
+        if len(calls) == 1:
+            request.touch()
+        offline_stage_receipt(mirror, kwargs['backend'])
+
+    def score():
+        return campaign.execute_offline(roster, tmp_path, stages=SimpleNamespace(
+            run_coverage=lambda *a: None, run_retrain=retrain),
+            source_check=lambda: {'source': 'hash'}, gpu_check=lambda: [])
+
+    with pytest.raises(campaign._PauseRequested):
+        score()
+    paths = [tmp_path/'cells'/cell['key']/'status.json' for cell in roster['cells']]
+    assert [json.loads(path.read_text())['offline_reconstruction'] for path in paths] == ['completed', 'not_requested']
+    request.unlink()
+    assert all(r['offline_reconstruction'] == 'completed' for r in score())
+    assert len(calls) == len(set(calls)) == 2
+
+
+def test_managed_pause_has_no_premature_report(tmp_path, monkeypatch):
+    from activebench import realtime_campaign as campaign
+    roster = plan(tmp_path)
+    prepare_campaign(roster, tmp_path)
+    request = tmp_path / '.pause'
+    monkeypatch.setenv('ACTIVEBENCH_BENCH_PAUSE', str(request))
+    monkeypatch.setattr(campaign, 'source_identity', lambda: {'source': 'hash'})
+    monkeypatch.setattr(campaign, 'write_campaign_report', lambda *a, **k: pytest.fail('Not a final group'))
+    request.touch()
+    assert campaign.main(['--resume', '--out-dir', str(tmp_path), '--execute']) == 130
+    assert not (tmp_path/'report/results.json').exists()
+    assert not list(tmp_path.glob('cells/*/launch-claim.json'))
+
+
 def test_unsupported_never_checks_gpu_or_launches(tmp_path):
     roster = plan(tmp_path, unsupported_cells={
         'room__dynamic__s0__random': 'missing input', 'room__dynamic__s0__activegs': 'missing input'})

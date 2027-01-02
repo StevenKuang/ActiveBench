@@ -1,5 +1,5 @@
 #!/bin/bash
-# Inside an ActiveBench image: the protocol of the paper's campaign, one group (one scene at one level) at a time.
+# Inside an ActiveBench image: the paper campaign protocol, one scene per group.
 # docs/REPRODUCE.md ("Run the paper's campaign") is the reference; this script only issues its commands.
 #
 #   docker/paper.sh install [SCENE...]            fetch, check and install the evaluation package into /work
@@ -9,6 +9,8 @@
 #   docker/paper.sh score  SCENE LEVEL            common reconstruction and scoring of the flown cells, then the table
 #   docker/paper.sh table  SCENE [LEVEL]          the scores of the group, or of all scored levels of the scene
 #   docker/paper.sh all    SCENE LEVEL [METHOD...]  freeze, fly, score
+#   docker/paper.sh execute SCENE LEVEL            run a frozen group and score serially (activebench bench)
+# LEVEL may also be "all" for D0 through D3 in one campaign at seed 0.
 #
 # METHOD: names of the paper's roster; default: every roster method whose environment this image has
 # (the image built by 'docker/activebench.sh build' has random-public-v1; the campaign image has all eight
@@ -27,7 +29,7 @@ ENVS=${ACTIVEBENCH_ENVS_DIR:-/opt/conda/envs}
 # The roster of the paper's baselines and the environment each runs in (- : the simulator environment).
 ROSTER="random-public-v1:- r3con-pano-native-loop-v1:r3con gavis-public-api-v1:gavis fisherrf-public-api-v1:fisherrf
 magician-adapter-v3:magician activegs-native-loop-v1:activegs activegamer-adapter-v2:activegamer trace:trace"
-usage() { sed -n '2,18p' "${BASH_SOURCE[0]}"; }
+usage() { sed -n '2,20p' "${BASH_SOURCE[0]}"; }
 die() { echo "$*" >&2; exit 1; }
 
 available_methods() {
@@ -52,6 +54,11 @@ export_of() {   # the installed export that holds a group's episode
 
 freeze() {
   local scene=$1 level=$2; shift 2
+  local -a conditions=("$level") seeds=()
+  if [ "$level" = all ]; then
+    read -r -a conditions <<< "$LEVELS"
+    seeds=(--seeds 0)
+  fi
   local methods="$*" export_dir root by_scene name python
   local catalog="${ACTIVEBENCH_PAPER_METHOD_CONFIG:-$ROOT/configs/methods.yaml}"
   if [[ " $methods " == *" raum "* && -z "${ACTIVEBENCH_PAPER_METHOD_CONFIG:-}" ]]; then
@@ -59,7 +66,7 @@ freeze() {
   fi
   [ -f "$catalog" ] || die "method configuration is missing: $catalog"
   catalog=$(realpath "$catalog")
-  export_dir=$(export_of "$scene" "$level")
+  export_dir=$(export_of "$scene" "${conditions[0]}")
   root="$ROOTS/${scene}__${level}"
   [ ! -e "$root" ] || die "$root exists: a frozen root is not changed (fly and score resume it; see --help for another root)"
   [ -n "$methods" ] || methods=$(available_methods)
@@ -75,7 +82,7 @@ freeze() {
   # shellcheck disable=SC2086  # the method names are separate arguments
   "$SIM_PY" -m activebench campaign-ros --configs-dir "$export_dir/configs" \
       --methods $methods --method-config "$catalog" \
-      --scenes "$scene" --conditions "$level" --out-dir "$root" \
+      --scenes "$scene" --conditions "${conditions[@]}" "${seeds[@]}" --out-dir "$root" \
       --habitat-python "$SIM_PY" --ros-python "$SIM_PY" --habitat-python-by-scene "$by_scene" \
       --assets-dir "$export_dir/evaluation/prepared/assets" --regional-dir "$export_dir/evaluation/prepared/regional" \
       --offline-backend gsplat --offline-iterations 3000 --offline-resolution 640x480 \
@@ -122,6 +129,9 @@ case "$COMMAND" in
     "$SIM_PY" scripts/install_evaluation.py status --dest "$WORK" ;;
   freeze) [ $# -ge 2 ] || { usage >&2; exit 2; }; freeze "$@" ;;
   fly) [ $# -eq 2 ] || { usage >&2; exit 2; }; fly "$@" ;;
+  # campaign-ros --resume --execute already acquires pending cells before
+  # scoring. Keep the existing lock, interruption and terminal-cell rules.
+  execute) [ $# -eq 2 ] || { usage >&2; exit 2; }; OFFLINE_JOBS=1 score "$@" ;;
   score) [ $# -eq 2 ] || { usage >&2; exit 2; }; score "$@" ;;
   all) [ $# -ge 2 ] || { usage >&2; exit 2; }; freeze "$@"; fly "$1" "$2"; score "$1" "$2" ;;
   table)

@@ -764,6 +764,17 @@ def _save_status(plan, root, path, status):
         write_progress(plan, root)
 
 
+class _PauseRequested(Exception):
+    """The host will resume the frozen campaign before admitting another job."""
+
+
+def _pause_point():
+    # Only the managed benchmark sets this path. Never sample it in the flight loop.
+    request = os.environ.get('ACTIVEBENCH_BENCH_PAUSE')
+    if request and Path(request).is_file():
+        raise _PauseRequested
+
+
 def execute_campaign(plan, out_dir, *, run=subprocess.run, source_check=source_identity,
                      gpu_check=gpu_compute_apps, max_new_acquisitions=None, machine_check=None):
     if max_new_acquisitions is not None and (type(max_new_acquisitions) is not int or max_new_acquisitions <= 0):
@@ -777,6 +788,7 @@ def execute_campaign(plan, out_dir, *, run=subprocess.run, source_check=source_i
     newly_started = 0
     terminal = ('completed', 'failed', 'interrupted', 'blocked_not_started', 'unsupported_not_started')
     for cell in plan['cells']:
+        _pause_point()
         folder = Path(out_dir) / 'cells' / cell['key']
         status_path = folder / 'status.json'
         status = json.loads(status_path.read_text())
@@ -1166,6 +1178,7 @@ def execute_offline(plan, out_dir, *, stages=None, source_check=source_identity,
 
     def admit(cell, status):
         """Decide one cell before launch; True means launch it now (status set to running)."""
+        _pause_point()
         status_path = root/'cells'/cell['key']/'status.json'
         with lock:
             if status.get('offline_reconstruction') in ('completed', 'failed', 'blocked_acquisition'):
@@ -1383,6 +1396,7 @@ def execute_native_evaluations(plan, out_dir, *, stages=None, source_check=sourc
             raise ValueError('regional assets changed before native scoring')
     blocked = None
     for cell, status in zip(cells, statuses):
+        _pause_point()
         folder = root/'cells'/cell['key']
         status_path = folder/'status.json'
         state = status.get('native_final_evaluation')
@@ -1582,6 +1596,7 @@ def main(argv=None):
             from activebench.campaign_output import campaign_lock, write_progress
             with campaign_lock(args.out_dir):
                 report = None
+                paused = False
                 try:
                     statuses = execute_campaign(plan, args.out_dir,
                         **({'max_new_acquisitions': args.acquisition_limit} if args.acquisition_limit is not None else {}))
@@ -1592,7 +1607,9 @@ def main(argv=None):
                     concurrency = {k: v for k, v in (('jobs', args.offline_jobs),
                                                      ('min_free_gib', args.offline_min_free_gib))
                                    if v not in (None, 1)}
+                    _pause_point()
                     offline = execute_offline(plan, args.out_dir, **concurrency)
+                    _pause_point()
                     native = execute_native_evaluations(plan, args.out_dir)
                     report = write_campaign_report(plan, args.out_dir)
                     return 1 if (any(item['acquisition'] != 'completed' or item.get('comparable') is False
@@ -1600,8 +1617,13 @@ def main(argv=None):
                         or any(item.get('offline_reconstruction') == 'failed' for item in offline)
                         or any(item.get('native_final_evaluation') == 'failed' for item in native)
                         or (report is not None and report['eval_error_count'])) else 0
+                except _PauseRequested:
+                    # A clean pause has no final group report. Re-enter through
+                    # load_resume and let the existing stage owners skip finished work.
+                    paused = True
+                    return 130
                 finally:
-                    if args.acquisition_limit is None and report is None and plan['offline_recipe'].get('benchmark_metrics'):
+                    if not paused and args.acquisition_limit is None and report is None and plan['offline_recipe'].get('benchmark_metrics'):
                         # A failed post-acquisition stage must not erase the
                         # terminal acquisition/collision/exposure evidence.
                         from activebench.campaign_output import TERMINAL

@@ -45,6 +45,8 @@ commands:
   doctor           check the flight environment and optionally one method
   results          summarize recorded paper scores without running a flight
   check            test an external agent locally: activebench check examples/minimal_agent
+  bench            benchmark your agent: --method ../my_agent [--dry-run] (6 scenes × 4 levels × 3 passes)
+                   Ctrl+C pauses between jobs. Continue with activebench bench --resume NAME
   run --method     fly a packaged scene headlessly: --method activegs --scene apartment_1 --level d1
   run              fly one episode: --config EPISODE.yaml --agent NAME --out NEW_DIRECTORY
   campaign-ros     a real-time campaign: freeze a plan, fly it, reconstruct and score, report
@@ -52,7 +54,7 @@ commands:
   evaluate         common reconstruction and scores of recorded episodes
   eval-shared      scores of saved reconstructions on shared evaluation views
   browse           web viewer of a campaign root
-  view             replay a flight or follow one with --live (--rviz for the ROS viewer)
+  view             replay a flight or monitor a flight or benchmark with --live (--rviz for the ROS viewer)
   editor           the campaign editor, a browser application
   editor-campaign  verify, prepare and run a campaign exported by the editor
   campaign         historical synchronous campaign

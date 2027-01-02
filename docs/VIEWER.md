@@ -6,7 +6,22 @@
 | The CLI and the bundled Apartment D3 recording | `activebench demo` |
 | A flight running on this machine | `activebench view --live` in another terminal |
 | A finished recording | `activebench view` or `activebench view runs/NAME` |
+| All passes of an external method | `activebench view work/benchmarks/NAME --live` |
 | A scored campaign | `activebench browse work/roots/apartment_1__d0` |
+
+## Monitor a benchmark
+
+After [starting a benchmark](../examples/README.md#evaluate-a-method), use the directory printed by `activebench bench`. For a run named `first`, open another terminal and run
+
+```bash
+activebench view work/benchmarks/first --live
+```
+
+Each cell is one scene, level and pass. **Flown** means the flight finished. **Done** means valid scores are available. Switch to **Coverage** or **PSNR** to see observed surface coverage (%) or common-backend PSNR (dB). Select a cell for both values or the location of a failure log.
+
+The monitor reads status files and the score table. It refreshes every two seconds while the tab is visible. It runs separately and reads no images or 3D models. Ctrl+C in the viewer terminal closes the monitor. Ctrl+C in the benchmark terminal [requests a pause](../examples/README.md#watch-and-pause).
+
+Omit `--live` for a snapshot. To save it, use `activebench view work/benchmarks/first --output progress.html --no-browser`.
 
 ## Read the map
 

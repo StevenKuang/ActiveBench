@@ -12,6 +12,7 @@ license = {text = "MIT"}
 dependencies = [
   "numpy>=1.23",
   "PyYAML>=6.0",
+  "tqdm>=4.64",
   "matplotlib>=3.6"
 ]
 
@@ -40,6 +41,7 @@ include = ["activebench", "activebench.*", "campaign_editor", "campaign_editor.*
 [tool.setuptools.data-files]
 "share/activebench" = ["THIRD_PARTY.md"]
 "share/activebench/webdemo" = [
+  "webdemo/benchmark.html",
   "webdemo/playback.js", "webdemo/flight.html.in", "webdemo/flight.js", "webdemo/flight.css"
 ]
 "share/activebench/webdemo/apartment" = [

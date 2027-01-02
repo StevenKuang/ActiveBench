@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'">
+<title>ActiveBench · Benchmark</title>
+<link rel="icon" href="data:,">
+<style>
+/* viewer.css */
+body { max-width: 1220px; --good: #80dbc1; --bad: #ffa0a1; --saved: #9dc5ff }
+#run { color: var(--text); overflow-wrap: anywhere }
+#state { color: var(--orange); font-weight: 600 }
+#stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; padding: 22px 24px }
+dt { color: var(--muted); font-size: 13px }
+dd { font-size: clamp(24px, 3.2vw, 36px); font-weight: 600; letter-spacing: -.045em }
+dd small { color: var(--muted); font-weight: 400; font-size: .54em; letter-spacing: 0 }
+#rail { display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: var(--edge); margin: 0 24px }
+#rail span { transition: width .3s ease }
+#current, #details { padding: 18px 24px; color: var(--muted); overflow-wrap: anywhere }
+#current { color: var(--text); font-weight: 540 }
+#schedule { margin-top: 16px }
+#matrix { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); padding: 0 16px 16px; gap: 12px }
+table { width: 100%; margin: 0; border-collapse: separate; table-layout: fixed; border-spacing: 4px }
+caption { padding: 9px; color: var(--text); font-size: 13px; font-weight: 620; background: #23272e; border-radius: 6px }
+th, td { padding: 0; border: 0; text-align: center }
+th { font-weight: 500; font-size: 12px; color: var(--muted); height: 28px }
+tbody th { color: var(--text); text-align: left; font-size: 13px; font-weight: 520; overflow-wrap: anywhere }
+td button { display: block; width: 100%; height: 44px; font-size: 12px; font-weight: 570; border-radius: 6px; font-variant-numeric: tabular-nums }
+td button:hover, td [aria-pressed=true] { box-shadow: inset 0 0 0 1px currentColor }
+.Pending { color: #777e88; background: #21242a }
+.Scored { color: var(--good); background: #21423c }
+.Flying, .Scoring, .Native { color: var(--orange); background: #513327 }
+.Captured, .Evaluated { color: var(--saved); background: #263a54 }
+.Failed { color: var(--bad); background: #4a2d36 }
+#details { border-top: 1px solid var(--edge); min-height: 57px; font-size: 13px }
+@media(min-width: 965px) {
+  #matrix:not(.many) { display: flex }
+  #matrix:not(.many) table { flex: 4; width: 0 }
+  #matrix:not(.many) table:first-child { flex: 6.4 }
+  #matrix:not(.many) table:first-child tr>:first-child { width: 37% }
+  #matrix:not(.many) table:not(:first-child) tr>:first-child { display: none }
+  #matrix.many { grid-template-columns: repeat(auto-fit,minmax(366px,1fr)) }
+  .many tr>:first-child { width: 33% }
+}
+@media(max-width: 964px) {
+  #matrix { display: block }
+  table + table { margin-top: 20px }
+  tr>:first-child { width: 34% }
+}
+@media(max-width: 640px) {
+  #stats { grid-template-columns: 1fr 1fr; padding: 14px }
+  #rail { margin-inline: 14px }
+  #matrix { padding: 0 6px 12px }
+  #current, #details { padding: 14px; font-size: 13px }
+  .bar { flex-wrap: wrap; height: auto; padding: 12px }
+  .switch button { padding-inline: 8px }
+  tr>:first-child { width: 31% }
+  tbody th, td button { font-size: 11px }
+}
+@media(max-width: 380px) { td button { font-size: 10px } table { border-spacing: 2px 4px } }
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="brand">
+    <svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+      <path d="M18 2 33 10.5v15L18 34 3 25.5v-15Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="m3.6 11 14.4 8.3L32.4 11M18 19.3v14M10 15l8-5 8 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+    ActiveBench
+  </div>
+  <h1 id="run"></h1>
+  <div class="context"><span id="state"></span><span id="updated"></span></div>
+</header>
+<main>
+  <section class="card" aria-label="Progress">
+    <dl id="stats"></dl>
+    <div id="rail" aria-hidden="true"></div>
+    <div id="current" role="status"></div>
+  </section>
+  <section class="card" id="schedule">
+    <div class="bar">
+      <h2>Flights</h2>
+      <div class="switch" aria-label="Cell contents">
+        <button data-mode="phase">Status</button>
+        <button data-mode="coverage">Coverage</button>
+        <button data-mode="psnr">PSNR</button>
+      </div>
+    </div>
+    <div id="matrix"></div>
+    <div id="details"></div>
+  </section>
+</main>
+<script>
+"use strict";
+const live = /* live */false;
+let data = /* data */null;
+const el = id => document.getElementById(id);
+function add(parent, tag, text) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  parent.append(node);
+  return node;
+}
+const switches = document.querySelectorAll("[data-mode]");
+const cells = [];
+const labels = {Pending:"—", Captured:"Flown", Flying:"Flying", Scoring:"Scoring", Native:"Native", Evaluated:"Ready", Scored:"Done", Failed:"Failed"};
+let mode = "phase", picked = null;
+const name = r => "Pass " + r.pass_number + " · " + r.scene + " · " + r.level.toUpperCase();
+function detail(row) {
+  let line = name(row) + " · " + row.phase;
+  if (row.coverage != null) line += " · Coverage " + row.coverage.toFixed(1) + "% · Common PSNR " + row.psnr.toFixed(2) + " dB";
+  if (row.warning) line += " · Check evaluation log";
+  if (row.phase === "Failed" || row.warning) line += " · logs/" + row.pass_number + "-" + row.scene + ".log";
+  return line;
+}
+function build() {
+  el("matrix").classList.toggle("many", data.passes > 3);
+  const levels = [...new Set(data.rows.map(r => r.level))];
+  let table, tr, previous;
+  data.rows.forEach((row, i) => {
+    if (previous?.pass_number !== row.pass_number) {
+      table = add(el("matrix"), "table");
+      add(table, "caption", "Pass " + row.pass_number);
+      const head = add(add(table,"thead"),"tr");
+      add(head, "th", "Scene");
+      for (const l of levels) add(head, "th", l.toUpperCase());
+      table = add(table, "tbody");
+      previous = null;
+    }
+    if (previous?.scene !== row.scene) {
+      tr = add(table, "tr");
+      const scene = add(tr, "th");
+      scene.scope = "row";
+      scene.title = row.scene;
+      const [first, ...rest] = row.scene.split("_");
+      scene.append(first);
+      if (rest.length) scene.append("_", document.createElement("wbr"), rest.join("_"));
+    }
+    const b = add(add(tr, "td"), "button");
+    b.onclick = () => { picked = i; render(); };
+    cells.push(b);
+    previous = row;
+  });
+}
+function render() {
+  const active = data.rows.find(r => ["Flying","Scoring","Native"].includes(r.phase));
+  const finished = data.valid + data.failed === data.total;
+  const saved = data.rows.filter(r => r.captured && !["Scored","Failed"].includes(r.phase)).length;
+  el("state").textContent = finished ? "Finished" : data.pause ? (active ? "Pausing" : "Paused") : active ? "Running" : "Waiting";
+  el("run").textContent = data.method;
+  el("current").textContent = active ? name(active) + " · " + active.phase :
+    finished ? "All flights accounted for" : data.pause ? "Paused between jobs" :
+    saved ? "Waiting for evaluation" : "Waiting for the next flight";
+  el("stats").replaceChildren();
+  for (const [label, value] of [["Flown",data.captured],["Scored",data.valid],["Failed",data.failed],
+                                ["Pending",data.rows.filter(r => r.phase==="Pending").length]]) {
+    const block = add(el("stats"), "div");
+    add(block,"dt",label);
+    const v = add(block,"dd",String(value));
+    if (label === "Scored") v.style.color = "var(--good)";
+    if (label === "Failed" && value) v.style.color = "var(--bad)";
+    if (label === "Flown" || label === "Scored") add(v,"small"," / " + data.total);
+  }
+  el("rail").replaceChildren();
+  for (const [n,color] of [[data.valid,"good"],[data.failed,"bad"],[saved,"saved"],[active && !active.captured ? 1 : 0,"orange"]]) {
+    const bar = add(el("rail"),"span");
+    bar.style.width = 100*n/data.total + "%";
+    bar.style.background = "var(--" + color + ")";
+  }
+  for (const b of switches) b.setAttribute("aria-pressed", b.dataset.mode === mode);
+  data.rows.forEach((row,i) => {
+    const b = cells[i];
+    b.className = row.phase;
+    b.setAttribute("aria-pressed", picked === i);
+    b.textContent = mode === "phase" || row[mode] == null ? labels[row.phase] :
+      row[mode].toFixed(mode === "coverage" ? 1 : 2) + (mode === "coverage" ? "%" : "");
+    b.title = detail(row);
+    b.setAttribute("aria-label", b.title);
+  });
+  const last = picked == null ? data.rows.filter(r => r.phase === "Scored").pop() : data.rows[picked];
+  el("details").hidden = !last;
+  if (last) el("details").textContent = (picked == null ? "Last score · " : "") + detail(last);
+}
+for (const b of switches) b.onclick = () => { mode = b.dataset.mode; render(); };
+build();
+render();
+el("updated").textContent = live ? "Live" : "Snapshot";
+let busy = false;
+async function poll() {
+  if (busy || document.hidden) return;
+  busy = true;
+  try {
+    const r = await fetch("frame?0", {cache:"no-store"});
+    if (!r.ok) throw new Error();
+    const next = await r.json();
+    if (next.rows?.length !== cells.length) throw new Error();
+    data = next;
+    render();
+    el("updated").textContent = "Live · " + new Date().toLocaleTimeString();
+  } catch {
+    el("updated").textContent = "Disconnected";
+  } finally { busy = false; }
+}
+if (live) {
+  setInterval(poll, 2000);
+  document.addEventListener("visibilitychange",poll);
+}
+</script>
+</body>
+</html>
